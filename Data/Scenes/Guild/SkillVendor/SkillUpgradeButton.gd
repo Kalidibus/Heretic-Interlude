@@ -48,7 +48,7 @@ func _on_pressed() -> void:
 			current_level += 1
 		
 			skill_level_label.text = str(current_level)
-			CharacterChanges.LearnSkill(char_id, skill_id)
+			CharacterChanges.LearnSkill(PlayerData.party[char_id], skill_id)
 			
 			UnlockNodes()
 

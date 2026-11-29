@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://n2cldbd5a5hn"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_om015"]
+
+[resource]
+script = ExtResource("1_om015")
+skill_id = &"cleric-s001"
+skill_name = "Bounty"
+skill_description = "Heals an allied unit."
+skill_type = 1
+skill_target = 2
+skill_action = &"cleric-s001"
+skill_max_level = 5
+skill_mp_level_scaling = 1.0
+skill_book = 6
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

@@ -240,7 +240,7 @@ func take_damage (damage, type):
 	CombatGUI.TakeDamageGUI(self)
 	CombatGUI.UpdateStats(self, stats[stat.HP], stats[stat.MP])
 	
-	if stats[stat.HP] <= 0: 
+	if stats[stat.HP] <= 0:
 		dies()
 	return int(adjusteddamage)
 
@@ -249,7 +249,8 @@ func get_healed (heal_amount:int):
 	stats[stat.HP] = min(stats[stat.MAXHP], stats[stat.HP])
 	
 	CombatGUI.UpdateStats(self, stats[stat.HP], stats[stat.MP])
-
+	return true
+	
 #bonus to inflict is a percent chance advantage at inflicting the ailment.
 func AttemptStatusAilment(type, amount, time, bonus_to_inflict):
 	var rng = Globals.RNG()

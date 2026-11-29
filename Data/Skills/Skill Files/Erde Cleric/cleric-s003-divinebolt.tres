@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://dv1gnsuq5r15t"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_68hv3"]
+
+[resource]
+script = ExtResource("1_68hv3")
+skill_id = &"cleric-s003"
+skill_name = "Divine Bolt"
+skill_description = "A Virtuos aspected attack, dealing moderate damage."
+skill_type = 1
+skill_target = 1
+skill_action = &"cleric-s003"
+skill_max_level = 5
+skill_mp_level_scaling = 1.0
+skill_book = 6
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

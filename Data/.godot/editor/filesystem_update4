@@ -1,12 +1,18 @@
-res://Scenes/PauseMenu/EquipmentBlock.gd
-res://Scenes/PauseMenu/EquipmentBlock.tscn
-res://Assets/UI/Heretic_Theme.tres
-res://Shaders/Pulse.gdshader
-res://Shaders/Vignette.gdshader
-res://Scenes/Guild/CharacterCreate.gd
-res://Classes/Fortress/Fortress.tscn
-res://Scenes/PauseMenu/PartyMenu.gd
-res://Items/Item Files/b0002-salvagedarmour.tres
-res://PlayerData/CharacterChanges.gd
 res://Scenes/PauseMenu/PauseMenu.tscn
-res://Scenes/PauseMenu/PauseMenu.gd
+res://Assets/UI/Heretic_Theme.tres
+res://Shaders/Vignette.gdshader
+res://Shaders/Pulse.gdshader
+res://Scenes/Battle Scenes/ActionQueue.gd
+res://Skills/Skill Files/Erde Cleric/cleric-s001-bounty.tres
+res://Skills/Skill Files/Erde Cleric/cleric-s001-bounty.gd
+res://Scenes/Battle Scenes/Entity.gd
+res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
+res://Skills/Skill Files/Erde Cleric/cleric-s002-fullblessing.tres
+res://Skills/Skill Files/Erde Cleric/cleric-s002-fullblessing.gd
+res://Classes/Erde Cleric/Erde Cleric.gd
+res://Skills/Skill Files/Erde Cleric/cleric-s003-divinebolt.gd
+res://Skills/Skill Files/Erde Cleric/cleric-s005-naturalrevile.tres
+res://Skills/Skill Files/Erde Cleric/cleric-s003-divinebolt.tres
+res://Skills/Skill Files/Erde Cleric/cleric-s005-naturalrevile.gd
+res://Skills/Skill Files/Erde Cleric/cleric-s004-Resurrect.tres
+res://Skills/Skill Files/Erde Cleric/cleric-s004-resurrect.gd
