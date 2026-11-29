@@ -17,3 +17,8 @@ res://Classes/Erde Cleric/Erde Cleric.gd
 res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s004-Resurrect.tres
 res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s005-naturalrevile.tres
 res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s004-resurrect.gd
+res://Classes/Samurai/Samurai.gd
+res://Classes/War Mage/War Mage.gd
+res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s001-crimsonrush.gd
+res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s001.tres
+res://Skills/Skills.gd

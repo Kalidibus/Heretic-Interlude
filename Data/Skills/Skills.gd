@@ -26,7 +26,7 @@ enum target {
 	BACK_DEAD_ALLIES = 20,
 	ALL_DEAD_ALLIES = 21
 }
-enum tags {RAISE = 0}
+enum tags {RAISE = 0, COMBO = 1}
 
 
 @export var skill_id: StringName
