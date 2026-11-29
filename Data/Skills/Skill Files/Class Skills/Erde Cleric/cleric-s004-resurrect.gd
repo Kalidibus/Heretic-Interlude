@@ -1,5 +1,5 @@
 extends SkillActions
-var skill_action_id: StringName = &"cleric-s001"
+var skill_action_id: StringName = &"cleric-s004"
 
 var mpcost:int = 0
 

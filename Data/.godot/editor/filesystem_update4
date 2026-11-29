@@ -2,17 +2,18 @@ res://Scenes/PauseMenu/PauseMenu.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/Vignette.gdshader
 res://Shaders/Pulse.gdshader
-res://Scenes/Battle Scenes/ActionQueue.gd
-res://Skills/Skill Files/Erde Cleric/cleric-s001-bounty.tres
-res://Skills/Skill Files/Erde Cleric/cleric-s001-bounty.gd
-res://Scenes/Battle Scenes/Entity.gd
-res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
-res://Skills/Skill Files/Erde Cleric/cleric-s002-fullblessing.tres
-res://Skills/Skill Files/Erde Cleric/cleric-s002-fullblessing.gd
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s001-poisonarrow.tres
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s002-burningarrow.tres
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s003-bladedvolley.tres
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s004-platecrusher.tres
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s005-isolateprey.tres
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s001-poisonarrow.gd
+res://Classes/Shade Hunter/Shade Hunter.gd
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s002-burningarrow.gd
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s003-bladedvolley.gd
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s004-platecrusher.gd
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s005-isolateprey.gd
 res://Classes/Erde Cleric/Erde Cleric.gd
-res://Skills/Skill Files/Erde Cleric/cleric-s003-divinebolt.gd
-res://Skills/Skill Files/Erde Cleric/cleric-s005-naturalrevile.tres
-res://Skills/Skill Files/Erde Cleric/cleric-s003-divinebolt.tres
-res://Skills/Skill Files/Erde Cleric/cleric-s005-naturalrevile.gd
-res://Skills/Skill Files/Erde Cleric/cleric-s004-Resurrect.tres
-res://Skills/Skill Files/Erde Cleric/cleric-s004-resurrect.gd
+res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s004-Resurrect.tres
+res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s005-naturalrevile.tres
+res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s004-resurrect.gd

@@ -14,5 +14,5 @@ skill_max_level = 5
 skill_mp_cost = 30
 skill_mp_level_scaling = 1.0
 skill_general_modifier = 0.7
-skill_book = 4
+skill_book = 6
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

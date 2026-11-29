@@ -39,32 +39,3 @@ var stat_scaling = {
 		stat.HATE: stat_scale.D
 	}
 var job_description = "The Redeemer is a healer capable of powerful restorations. \n\nThe party can safely soak massive damage with minimal fear while a Redeemer is present, as they are one of the most powerful healing Vocations known. \n\nTheir high focus on healing leaves them unable to contribute much to offense."
-
-func _ready():
-	skill_list = {
-		skillid.Erde04: {skill.name: "Resurrect",
-			skill.desc: "Raises one ally from the dead.",
-			skill.max_level: 5,
-			skill.parent_unlock_level: 1,
-			skill.current_level: 0}
-		}
-
-#SKILLS
-
-
-func Resurrect():
-	if MPCheck(50) == false: return
-	else: CombatGUI.AllyTargetList("Raise")
-func Raise(target): #any function that revives needs to be called Raise so it doesn't get canceled by the auto-queue
-	if target.stats[stat.HP] != 0:
-		#CloseTurn(str(target.charname) + " is not dead!")
-		CloseTurn()
-		
-	else:
-		var heal =  Stat(stat.FTH) * 4 * (1 + (0.1 *skill_list[skillid.Erde04][skill.current_level]))
-		Revive(target, heal)
-		MPCost(50)
-		#CloseTurn(str(charname) + " blesses " + str(target.charname) + " with the bounty of the forest, healing her for " + str(heal) + " HP!")
-		CloseTurn()
-		
-	

@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_0y51u")
 skill_id = &"cleric-s004"
+skill_name = "Resurrect"
 skill_description = "Raises one ally from the dead."
 skill_type = 1
 skill_target = 18
@@ -12,4 +13,5 @@ skill_action = &"cleric-s004"
 skill_max_level = 5
 skill_mp_cost = 50
 skill_mp_level_scaling = 1.0
+skill_book = 6
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

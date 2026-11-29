@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://bys54q4ekxsbk"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_mcl5e"]
+
+[resource]
+script = ExtResource("1_mcl5e")
+skill_id = &"shade-s005"
+skill_name = "Isolate Prey"
+skill_description = "Target weak links in the enemies lines. Moderate piercing damage that scales with SPD. Deal bonus damage for each status ailment on target."
+skill_type = 1
+skill_target = 1
+skill_action = &"shade-s005"
+skill_max_level = 5
+skill_mp_cost = 20
+skill_mp_level_scaling = 1.0
+skill_book = 7
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"
