@@ -1,5 +1,4 @@
 extends SkillActions
-@onready var skillfile: SkillClass = SkillDict.skills_by_id.get(&"S0003")
 var skill_action_id: StringName = &"s0003a"
 
 func combat_start(passive_owner:Entity, party:Array, enemies:Array):

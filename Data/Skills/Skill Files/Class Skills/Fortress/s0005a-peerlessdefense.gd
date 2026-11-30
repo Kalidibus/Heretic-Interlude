@@ -1,7 +1,6 @@
 extends SkillActions
 
 var skill_action_id: StringName = &"s0005a"
-var mpcost:int = 0
 
 func combat_start(passive_owner:Entity, party:Array, enemies:Array):
 	var skillfile: SkillClass = SkillDict.skills_by_id.get(&"s0005")

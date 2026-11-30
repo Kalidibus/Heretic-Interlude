@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://pdimuajlwsim"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_k48fo"]
+
+[resource]
+script = ExtResource("1_k48fo")
+skill_id = &"fist-s005"
+skill_action = &"fist-s005"
+skill_name = "Lunatic Spirit"
+skill_book = 5
+skill_description = "Greatly raises STR and SPD for 3 turns, but reduces DEF."
+skill_type = 1
+skill_mp_cost = 20
+skill_tags = Array[int]([1])
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

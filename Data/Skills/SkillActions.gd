@@ -9,6 +9,9 @@ var MODIFIER: float = 1 #use this as a general modifier value for tweaking damag
 var defending: bool = false
 var firststrike: bool = false
 
+var skillfile: SkillClass
+var mpcost:int = 0
+
 #Scripts that are to be called during phases of routine combat
 func queue(): 
 	pass
@@ -46,3 +49,52 @@ func on_revived(action: ActionResult):
 
 #Unique Scripts - Always check if there's a way to incorporate the skill into a standard effect above rather than creating new checks every time anything happens.
 #For example: "On crit" should be a subcheck on "on_hit" instead of a whole new thing. 
+
+
+#General Actions
+#Checks MPcost from file and queues attack on single enemy
+func QueueNoTarget(skill_action_id: StringName):
+	skillfile = SkillDict.skills_by_id.get(skill_action_id)
+	MODIFIER = skillfile.skill_general_modifier
+	mpcost = skillfile.skill_mp_cost #saves for execute()
+	
+	if skillowner.MPCheck(skillfile) == false: return 
+	else: CombatGUI.QueueAction(skillowner, self)
+
+func QueueSingleEnemy(skill_action_id: StringName):
+	skillfile = SkillDict.skills_by_id.get(skill_action_id)
+	MODIFIER = skillfile.skill_general_modifier
+	mpcost = skillfile.skill_mp_cost #saves for execute()
+	
+	if skillowner.MPCheck(skillfile) == false: return 
+	else: CombatGUI.TargetList(self)
+
+func QueueSingleAlly():
+	pass
+
+func DamageSingleEnemy(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
+	var actionowner :Entity = actionfromqueue.owner
+	var target :Entity = actionfromqueue.target
+
+	var adjusteddamage : ActionResult = await actionowner.Damage(target, (damage * MODIFIER), skillfile.skill_damage_type)
+	
+	actionowner.MPCost(mpcost)
+	
+	if not adjusteddamage.missed: actionowner.CombatGUI.BattleLog(actionowner.charname + " hits " + target.charname + " for " + str(adjusteddamage.damage) + " damage!")
+	
+	return adjusteddamage
+
+func DamageAllEnemies(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
+	var actionowner :Entity = actionfromqueue.owner
+	var adjusteddamage : ActionResult
+	
+	actionowner.MPCost(mpcost)
+
+	for target in skillowner.get_enemy_targets():
+		if target.stats[Entity.stat.HP] != 0:
+			adjusteddamage = await actionowner.Damage(target, (damage * MODIFIER), skillfile.skill_damage_type)
+		actionowner.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
+		await skillowner.get_tree().create_timer(0.5).timeout
+	
+	#note this only returns data on the last hit. May not be useful.
+	return adjusteddamage

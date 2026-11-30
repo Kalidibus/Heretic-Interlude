@@ -1,7 +1,7 @@
 extends SkillActions
 
 var skill_action_id: StringName = &"felmage-s03"
-var mpcost:int = 0
+
 
 
 func queue():

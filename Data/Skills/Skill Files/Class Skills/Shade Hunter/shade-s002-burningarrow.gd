@@ -1,7 +1,6 @@
 extends SkillActions
 
 var skill_action_id: StringName = &"shade-s002"
-var mpcost:int = 0
 
 
 func queue():

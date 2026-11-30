@@ -1,7 +1,6 @@
 extends SkillActions
 
 var skill_action_id: StringName = &"felmage-s10"
-var mpcost:int = 0
 
 var round_count = 0
 var one_strike_per_round:Array[Entity] = []

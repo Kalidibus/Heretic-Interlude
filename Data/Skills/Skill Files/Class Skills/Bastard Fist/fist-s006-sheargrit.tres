@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://bex0cd5jg17ab"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_2nl02"]
+
+[resource]
+script = ExtResource("1_2nl02")
+skill_id = &"fist-s006"
+skill_action = &"fist-s006"
+skill_name = "Shear Grit"
+skill_book = 5
+skill_description = "Recover a percentage of missing health."
+skill_type = 1
+skill_mp_cost = 30
+skill_tags = Array[int]([1])
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

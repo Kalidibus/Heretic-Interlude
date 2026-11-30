@@ -1,7 +1,6 @@
 extends SkillActions
 
 var skill_action_id: StringName = &"s0008a"
-var mpcost:int = 0
 
 func queue():
 	var skillfile: SkillClass = SkillDict.skills_by_id.get(&"s0008")

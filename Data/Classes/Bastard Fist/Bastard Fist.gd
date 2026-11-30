@@ -79,20 +79,7 @@ func _ready():
 		}
 
 #SKILLS
-func CrimsonRush():
-	if MPCheck(15) == false: return
-	else: CombatGUI.TargetList("CrimsonRush2")
-func CrimsonRush2(target):
-	var damage = (stats[stat.STR] + stats[stat.SPD])/4
-	combo = "CrimsonRush"
-	MPCost(15)
-	var result: ActionResult
-	for number in range(3):
-		result = target.take_damage(damage, damage_type.IMPACT)
-		if not result.missed: CombatGUI.BattleLog(str(charname) + " has attacked " + str(target.charname) + " for " + str(result.damage) + " damage!")
-		##await AurasCheck(result)
-		await get_tree().create_timer(0.5).timeout
-	CloseTurn()
+
 
 func BastardSpirit():
 	if MPCheck(15) == false: return
@@ -114,20 +101,7 @@ func LunaticSpirit2():
 	BattleLog(str(charname) + " draws upon her Lunatic Spirit. STR and SPD Increased! DEF Decreased.")
 	CloseTurn()
 
-func ScarletSun():
-	if combo != "CrimsonRush":
-		CombatGUI.BattleLog("Combo not ready!")
-		return
-	if MPCheck(20) == false: return
-	else: CombatGUI.TargetList("ScarletSun2")
-func ScarletSun2(target):
-	var damage = stats[stat.STR] + stats[stat.SPD]* 1.2
-	var adjusteddamage = target.take_damage(damage, damage_type.IMPACT)
-	MPCost(20)
-	combo = "ScarletSun"
-	BattleLog(str(charname) + " has attacked " + str(target.charname) + " for " + str(adjusteddamage) + " damage!")
-	#AurasCheck(adjusteddamage)
-	CloseTurn()
+
 
 func VermillionDance():
 	if combo != "ScarletSun":

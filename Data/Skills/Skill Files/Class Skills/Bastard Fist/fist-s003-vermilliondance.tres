@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://pn4cd2wjiwn"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_fwk6l"]
+
+[resource]
+script = ExtResource("1_fwk6l")
+skill_id = &"fist-s003"
+skill_action = &"fist-s003"
+skill_name = "Vermillion Dance"
+skill_book = 5
+skill_description = "This final formation unleashes the true power of the Bastard Fists
+[COMBO] - \"Crimson Combo: [3]\""
+skill_type = 1
+skill_target = 3
+skill_mp_cost = 30
+skill_general_modifier = 1.4
+skill_tags = Array[int]([1])
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"
