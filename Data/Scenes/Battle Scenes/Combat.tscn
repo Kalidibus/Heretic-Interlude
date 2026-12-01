@@ -219,49 +219,6 @@ unique_name_in_owner = true
 [node name="Enemies" type="Node" parent="Combatants" unique_id=128457516]
 unique_name_in_owner = true
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1353468964]
-custom_minimum_size = Vector2(600, 0)
-offset_right = 600.0
-offset_bottom = 280.0
-size_flags_horizontal = 3
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1224206575]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="BattleLog_ScrollCont" type="ScrollContainer" parent="MarginContainer/MarginContainer" unique_id=171967858]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 250)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 8
-size_flags_stretch_ratio = 0.25
-follow_focus = true
-horizontal_scroll_mode = 3
-vertical_scroll_mode = 3
-script = ExtResource("3_sdkss")
-
-[node name="BattleLog" type="VBoxContainer" parent="MarginContainer/MarginContainer/BattleLog_ScrollCont" unique_id=2090027565]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="Panel2" type="Panel" parent="MarginContainer" unique_id=2121664802]
-show_behind_parent = true
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1264743066]
-modulate = Color(0.332881, 0.332881, 0.332881, 1)
-show_behind_parent = true
-layout_mode = 2
-theme = ExtResource("6_jafx1")
-
 [node name="CombatGUI" type="MarginContainer" parent="." unique_id=806338064]
 unique_name_in_owner = true
 anchors_preset = 15
@@ -363,6 +320,50 @@ alignment = 1
 [node name="CharaSplash" type="Sprite2D" parent="CombatGUI" unique_id=37113731]
 z_index = -1
 position = Vector2(3000, 511)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1353468964]
+custom_minimum_size = Vector2(600, 0)
+offset_right = 600.0
+offset_bottom = 280.0
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1224206575]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="BattleLog_ScrollCont" type="ScrollContainer" parent="MarginContainer/MarginContainer" unique_id=171967858]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.25
+follow_focus = true
+horizontal_scroll_mode = 3
+script = ExtResource("3_sdkss")
+
+[node name="BattleLog" type="VBoxContainer" parent="MarginContainer/MarginContainer/BattleLog_ScrollCont" unique_id=2090027565]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="MarginContainer" unique_id=2121664802]
+show_behind_parent = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1264743066]
+modulate = Color(0.332881, 0.332881, 0.332881, 1)
+show_behind_parent = true
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("6_jafx1")
 
 [node name="Camera2D" parent="." unique_id=132847012 instance=ExtResource("8")]
 

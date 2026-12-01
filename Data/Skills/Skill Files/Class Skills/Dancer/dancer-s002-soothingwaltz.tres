@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://sqtxmq48t7ys"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_i5l7f"]
+
+[resource]
+script = ExtResource("1_i5l7f")
+skill_id = &"dancer-s002"
+skill_action = &"dancer-s002"
+skill_name = "Soothing Waltz"
+skill_book = 8
+skill_description = "Applies a regen effect to the whole party."
+skill_type = 1
+skill_target = 4
+skill_mp_cost = 30
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

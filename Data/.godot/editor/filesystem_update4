@@ -2,55 +2,26 @@ res://Scenes/PauseMenu/PauseMenu.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/Vignette.gdshader
 res://Shaders/Pulse.gdshader
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s002-scarletsun.tres
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s003-vermilliondance.tres
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s004-bastardspirit.tres
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s005-lunaticspirit.tres
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s006-sheargrit.tres
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s002-scarletsun.gd
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s003-vermilliondance.gd
-res://Classes/Bastard Fist/Bastard Fist.gd
-res://Skills/SkillActions.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s01-felbolt.gd
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s001-crimsonrush.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s001-bounty.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s002-fullblessing.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s003-divinebolt.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s005-naturalrevile.gd
 res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s004-bastardspirit.gd
+res://Classes/Bastard Fist/Bastard Fist.gd
 res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s005-lunaticspirit.gd
 res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s006-sheargrit.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0001a-taunt.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s02-deepbolt.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s03-levinbolt.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s04-infernobolt.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0004a-vanguard.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s05-felstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0005a-peerlessdefense.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s06-deepstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0006a-bastion.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s07-levinstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0007a-shieldtremor.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s08-infernalstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0008a-embolden.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s09-felpact.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0009a-ire.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s10-gatheringstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0010a-vanguardcrush.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s11-repressedmalice.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0011a-fortifyfront.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0012a-fortifyback.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0013a-skullsplitter.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0014a-debilatio.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0015a-shrapnelburst.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0016a-perfectshell.gd
-res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s001-poisonarrow.gd
-res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s002-burningarrow.gd
-res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s003-bladedvolley.gd
-res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s004-platecrusher.gd
-res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s005-isolateprey.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s004-resurrect.gd
+res://Skills/SkillActions.gd
+res://Scenes/Battle Scenes/Combat.tscn
+res://Scenes/Battle Scenes/UI/battle_log_scroll_cont.gd
+res://Scenes/Battle Scenes/UI/CombatGUI.gd
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s001-raptorsamba.tres
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s002-soothingwaltz.tres
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s003-invigoratinggalliard.tres
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s004-whirlingblades.tres
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s001-raptorsamba.gd
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s002-soothingwaltz.gd
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s003-invigoratinggalliard.gd
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s004-whirlingblades.gd
 res://Skills/Skills.gd
-res://Skills/Skill Files/Class Skills/Illusionist/s0003a-deceit.gd
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s001-crimsonrush.tres
-res://Skills/Skill Files/Monster Skills/pylon-s01.gd
+res://Classes/Dancer/Dancer.gd
+res://Classes/Bastard Fist/SkillTree-BastardFist.tscn
+res://Classes/JobDictionary.gd
+res://Classes/Samurai/Samurai.gd
+res://Classes/Illusionist/Illusionist.gd
+res://Classes/War Mage/War Mage.gd

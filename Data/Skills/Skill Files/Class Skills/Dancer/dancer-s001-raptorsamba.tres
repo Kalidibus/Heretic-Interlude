@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://cjvg7tmf8hsqs"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_j3r2f"]
+
+[resource]
+script = ExtResource("1_j3r2f")
+skill_id = &"dancer-s001"
+skill_action = &"dancer-s001"
+skill_name = "Raptor Samba"
+skill_book = 8
+skill_description = "Increases Party-wide Strength"
+skill_type = 1
+skill_target = 4
+skill_mp_cost = 30
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://jfx6ve5oxbpr"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_m38ic"]
+
+[resource]
+script = ExtResource("1_m38ic")
+skill_id = &"dancer-s004"
+skill_action = &"dancer-s004"
+skill_name = "Whirling Blades"
+skill_book = 8
+skill_description = "Slashing damage to all front line enemies."
+skill_type = 1
+skill_target = 5
+stat_scaling = Array[int]([12])
+skill_damage_type = 2
+skill_mp_cost = 30
+skill_general_modifier = 2.0
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

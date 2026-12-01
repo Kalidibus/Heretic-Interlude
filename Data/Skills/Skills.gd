@@ -36,6 +36,7 @@ enum tags {RAISE = 0, COMBO = 1}
 @export_multiline var skill_description: String = "placeholder"
 @export var skill_type: type 
 @export var skill_target: target
+@export var stat_scaling: Array[Entity.stat] = []
 
 @export var skill_damage_type: Entity.damage_type = Entity.damage_type.IMPACT
 @export var skill_max_level: int = 5

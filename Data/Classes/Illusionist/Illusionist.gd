@@ -8,41 +8,43 @@ var MISTBORNE_active_count = 0
 var SHAPESINTHEFOG = true
 var DECEIT: int = 0
 
+
+#STATS
 var starting_stats = {
-		stat.HP: 80,
-		stat.MAXHP: 80,
-		stat.MP: 120,
-		stat.MAXMP: 120,
+		stat.HP: 100,
+		stat.MP: 80,
+		stat.MAXHP: 100,
+		stat.MAXMP: 80,
 		stat.STR: 70,
-		stat.DEX: 70,
-		stat.DEF: 50,
-		stat.INT: 25,
-		stat.FTH: 60,
+		stat.DEX: 50,
+		stat.DEF: 20,
+		stat.INT: 20,
+		stat.FTH: 30,
 		stat.RES: 50,
-		stat.EVD: 120,
-		stat.ACC: 70,
-		stat.SPD: 60,
+		stat.ACC: 40,
+		stat.EVD: 40,
+		stat.SPD: 70,
 		stat.CRIT: 10,
 		stat.CRITDMG: 1.5
 		}
 var stat_scaling = {
-		stat.HP: stat_scale.A,
-		stat.MP: stat_scale.B,
-		stat.MAXHP: stat_scale.A,
-		stat.MAXMP: stat_scale.B,
-		stat.STR: stat_scale.D,
-		stat.DEX: stat_scale.D,
+		stat.HP: stat_scale.B,
+		stat.MP: stat_scale.C,
+		stat.MAXHP: stat_scale.B,
+		stat.MAXMP: stat_scale.C,
+		stat.STR: stat_scale.A,
+		stat.DEX: stat_scale.B,
 		stat.DEF: stat_scale.B,
-		stat.INT: stat_scale.A,
-		stat.FTH: stat_scale.B,
-		stat.RES: stat_scale.B,
-		stat.EVD: stat_scale.S,
+		stat.INT: stat_scale.D,
+		stat.FTH: stat_scale.D,
+		stat.RES: stat_scale.C,
 		stat.ACC: stat_scale.B,
-		stat.SPD: stat_scale.S,
+		stat.EVD: stat_scale.B,
+		stat.SPD: stat_scale.A,
 		stat.CRIT: stat_scale.F,
 		stat.CRITDMG: stat_scale.F,
-		stat.HATE: stat_scale.S
-}
+		stat.HATE: stat_scale.C
+	}
 var job_description = "The Illusionist Vocation channels the art of silver mist to protect the party with high Evasion. \n\nFocusing on a variety of ways to confuse enemies and help the party avoid fatal blows, the Illusionist is an unconventional, but highly effective tank in the right encounter. Evading attacks grants the Illusionist a resource called [b]Deceit[/b] which allows for the execution of potent Confusing abilities. \n\nEnemies that are highly resistant to blind or confusion may have an easier time finding their mark against an Illusionist."
 
 func _ready():

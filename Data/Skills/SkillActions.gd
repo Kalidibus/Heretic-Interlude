@@ -84,6 +84,21 @@ func DamageSingleEnemy(actionfromqueue:ActionforQueue, damage :int) -> ActionRes
 	
 	return adjusteddamage
 
+func DamageOneRow(actionfromqueue:ActionforQueue, damage :int, row:Entity.row_line) -> ActionResult:
+	var actionowner :Entity = actionfromqueue.owner
+	var adjusteddamage : ActionResult
+	
+	actionowner.MPCost(mpcost)
+
+	for target in skillowner.get_enemy_targets():
+		if target.row == row and target.stats[Entity.stat.HP] != 0:
+			adjusteddamage = await actionowner.Damage(target, (damage * MODIFIER), skillfile.skill_damage_type)
+		actionowner.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
+		await skillowner.get_tree().create_timer(0.5).timeout
+	
+	#note this only returns data on the last hit. May not be useful.
+	return adjusteddamage
+
 func DamageAllEnemies(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
 	var actionowner :Entity = actionfromqueue.owner
 	var adjusteddamage : ActionResult
@@ -98,3 +113,10 @@ func DamageAllEnemies(actionfromqueue:ActionforQueue, damage :int) -> ActionResu
 	
 	#note this only returns data on the last hit. May not be useful.
 	return adjusteddamage
+
+func HealOneAlly(actionfromqueue:ActionforQueue, amount :int) -> void:
+	if actionfromqueue.target.stats[Entity.stat.HP] == 0:
+		actionfromqueue.owner.CombatGUI.BattleLog("This target must be raised from the dead first")
+	else:
+		actionfromqueue.target.get_healed(amount)
+		actionfromqueue.owner.MPCost(mpcost)
