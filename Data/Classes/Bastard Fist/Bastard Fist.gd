@@ -3,23 +3,7 @@ extends Entity
 var skill_book: SkillDict.books = SkillDict.books.BASTARD_FIST
 
 #STATS
-var starting_stats = {
-		stat.HP: 100,
-		stat.MP: 80,
-		stat.MAXHP: 100,
-		stat.MAXMP: 80,
-		stat.STR: 70,
-		stat.DEX: 50,
-		stat.DEF: 20,
-		stat.INT: 20,
-		stat.FTH: 30,
-		stat.RES: 50,
-		stat.ACC: 40,
-		stat.EVD: 40,
-		stat.SPD: 70,
-		stat.CRIT: 10,
-		stat.CRITDMG: 1.5
-		}
+
 var stat_scaling = {
 		stat.HP: stat_scale.B,
 		stat.MP: stat_scale.C,

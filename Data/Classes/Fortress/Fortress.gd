@@ -3,23 +3,6 @@ extends Entity
 var skill_book: SkillDict.books = SkillDict.books.FORTRESS
 
 #STATS
-var starting_stats = {
-		stat.HP: 24,
-		stat.MAXHP: 24,
-		stat.MP: 50,
-		stat.MAXMP: 50,
-		stat.STR: 8,
-		stat.DEX: 6,
-		stat.DEF: 10,
-		stat.INT: 7,
-		stat.FTH: 7,
-		stat.RES: 6,
-		stat.EVD: 6,
-		stat.ACC: 20,
-		stat.SPD: 25,
-		stat.CRIT: 10,
-		stat.CRITDMG: 1.5
-		}
 var stat_scaling = {
 		stat.HP: stat_scale.A,
 		stat.MP: stat_scale.C,

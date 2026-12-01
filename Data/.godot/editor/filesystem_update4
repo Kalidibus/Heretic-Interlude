@@ -25,3 +25,7 @@ res://Classes/JobDictionary.gd
 res://Classes/Samurai/Samurai.gd
 res://Classes/Illusionist/Illusionist.gd
 res://Classes/War Mage/War Mage.gd
+res://Classes/Erde Cleric/Erde Cleric.gd
+res://Classes/Fel Mage/Fel Mage.gd
+res://Classes/Fortress/Fortress.gd
+res://Classes/Shade Hunter/Shade Hunter.gd

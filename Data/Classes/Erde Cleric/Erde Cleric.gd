@@ -3,23 +3,6 @@ extends Entity
 var skill_book: SkillDict.books = SkillDict.books.REDEEMER
 
 #STATS
-var starting_stats = {
-		stat.HP: 75,
-		stat.MAXHP: 75,
-		stat.MP: 125,
-		stat.MAXMP: 125,
-		stat.STR: 45,
-		stat.DEX: 20,
-		stat.DEF: 50,
-		stat.INT: 75,
-		stat.FTH: 125,
-		stat.RES: 100,
-		stat.ACC: 50,
-		stat.EVD: 20,
-		stat.SPD: 75,
-		stat.CRIT: 10,
-		stat.CRITDMG: 1.5
-	}
 var stat_scaling = {
 		stat.HP: stat_scale.B,
 		stat.MP: stat_scale.A,

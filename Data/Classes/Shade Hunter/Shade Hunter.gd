@@ -3,23 +3,6 @@ extends Entity
 var skill_book: SkillDict.books = SkillDict.books.SHADE_HUNTER
 
 #STATS
-var starting_stats = {
-		stat.HP: 60,
-		stat.MP: 60,
-		stat.MAXHP: 60,
-		stat.MAXMP: 60,
-		stat.STR: 50,
-		stat.DEX: 80,
-		stat.DEF: 20,
-		stat.INT: 30,
-		stat.FTH: 30,
-		stat.RES: 50,
-		stat.ACC: 80,
-		stat.EVD: 40,
-		stat.SPD: 100,
-		stat.CRIT: 10,
-		stat.CRITDMG: 1.5
-	}
 var stat_scaling = {
 		stat.HP: stat_scale.B,
 		stat.MP: stat_scale.B,
