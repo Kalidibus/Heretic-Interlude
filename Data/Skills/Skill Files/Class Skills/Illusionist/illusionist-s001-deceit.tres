@@ -4,8 +4,10 @@
 
 [resource]
 script = ExtResource("1_ddi74")
-skill_id = &"s0003"
-skill_name = "Accumulate Deceit [Passive]"
-skill_description = "Accumulate stacks of DECEIT upon successfully dodging an attack [Passive["
+skill_id = &"illusionist-s001"
+skill_action = &"illusionist-s001"
+skill_name = "Accumulate Deceit"
 skill_book = 10
+skill_description = "Accumulate stacks of DECEIT upon successfully dodging an attack [Passive["
+stat_scaling = Array[int]([10])
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

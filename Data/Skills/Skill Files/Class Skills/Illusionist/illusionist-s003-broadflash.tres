@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://divto63dj3s6i"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_yc1o5"]
+
+[resource]
+script = ExtResource("1_yc1o5")
+skill_id = &"illusionist-s003"
+skill_action = &"illusionist-s003"
+skill_name = "Broad Flash"
+skill_book = 10
+skill_description = "Emits a broad flash of light from eyespots. Moderate chance of inflicting blind on enemy party."
+skill_type = 1
+skill_target = 3
+stat_scaling = Array[int]([10])
+skill_mp_cost = 20
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

@@ -78,6 +78,9 @@ func LevelUp(charid):
 	#increase XP needed for next level
 	PlayerData.party[charid]["xpneeded"] = int(PlayerData.party[charid]["xpneeded"]*1.5)
 	
+	#get Ruinous Citrine for skill upgrading
+	CharacterChanges.AddtoInventory(&"c0005", 1)
+	
 	#increase stats
 	for n in stats:
 		if n == Entity.stat.CRIT or n == Entity.stat.CRITDMG or n == Entity.stat.HATE: pass

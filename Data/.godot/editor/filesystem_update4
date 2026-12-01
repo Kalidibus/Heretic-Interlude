@@ -29,3 +29,21 @@ res://Classes/Erde Cleric/Erde Cleric.gd
 res://Classes/Fel Mage/Fel Mage.gd
 res://Classes/Fortress/Fortress.gd
 res://Classes/Shade Hunter/Shade Hunter.gd
+res://PlayerData/CharacterChanges.gd
+res://Scenes/Guild/CharacterCreate.gd
+res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
+res://PlayerData/PlayerData.tscn
+res://Skills/Skill Files/Class Skills/Illusionist/s0003-deceit.tres
+res://Skills/Skill Files/Class Skills/Illusionist/s0003a-deceit.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s002-ocularflash.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s002-ocularflash.tres
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s003-broadflash.tres
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s003-broadflash.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s004-coldmist.tres
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s004-coldmist.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s005-falseform.tres
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s005-falseform.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s006-undineaura.tres
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s006-undineaura.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s007-treacherousstrike.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s007-treacherousstrike.tres

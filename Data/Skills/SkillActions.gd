@@ -75,7 +75,10 @@ func QueueSingleAlly():
 func DamageSingleEnemy(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
 	var actionowner :Entity = actionfromqueue.owner
 	var target :Entity = actionfromqueue.target
-
+	
+	#skip everything if enemy is already dead
+	if target.stats[Entity.stat.HP] ==0: return ActionResult.new()
+	
 	var adjusteddamage : ActionResult = await actionowner.Damage(target, (damage * MODIFIER), skillfile.skill_damage_type)
 	
 	actionowner.MPCost(mpcost)

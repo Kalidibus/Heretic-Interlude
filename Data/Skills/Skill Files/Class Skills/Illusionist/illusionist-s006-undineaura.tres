@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://bolv103ivf5l4"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_e38j4"]
+
+[resource]
+script = ExtResource("1_e38j4")
+skill_id = &"illusionist-s006"
+skill_action = &"illusionist-s006"
+skill_name = "Undine Aura"
+skill_book = 10
+skill_description = "Enemies become wary of the shifting shapes in the mist. Reduces enemy Crit Rate substantially. If Mistborne is active, also reduce enemy ACC."
+skill_type = 1
+skill_target = 3
+stat_scaling = Array[int]([10])
+skill_mp_cost = 30
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

@@ -4,7 +4,7 @@ class_name SkillUpgradeButton
 var current_level
 var max_level
 @onready var cost_item = &"c0005"
-var cost_amount = 5
+var cost_amount = 1
 var skill_id
 var char_id
 var parent_required_level

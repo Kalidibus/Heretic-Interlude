@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://myogtunmvr4p"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_oyls4"]
+
+[resource]
+script = ExtResource("1_oyls4")
+skill_id = &"illusionist-s002"
+skill_action = &"illusionist-s002"
+skill_name = "Ocular Flash"
+skill_book = 10
+skill_description = "Emits a focused flash of light from eyespots. High chance of inflicting blind on one enemy."
+skill_type = 1
+skill_target = 1
+stat_scaling = Array[int]([10])
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"
