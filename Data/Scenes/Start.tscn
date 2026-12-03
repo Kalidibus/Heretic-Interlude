@@ -60,7 +60,7 @@ offset_left = 474.0
 offset_top = 354.0
 offset_right = 627.0
 offset_bottom = 385.0
-text = "DEBUG [learn skill]"
+text = "DEBUG [Get Items]"
 
 [node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1751402634]
 visible = false

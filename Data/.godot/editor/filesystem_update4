@@ -1,15 +1,10 @@
-res://Scenes/ItemShop/ItemShopMenu.tscn
+res://Scenes/Start.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Items/Items.gd
-res://Scenes/ItemShop/ItemShopMenu.gd
-res://Items/ItemDict.gd
-res://Items/Item Files/Blueprints/BP0001-dancer.tres
-res://Scenes/Guild/CharacterCreate.gd
-res://Scenes/Start.tscn
-res://Scenes/Guild/Unlocks.tscn
+res://Scenes/Start.gd
 res://Scenes/Guild/CharacterCreate.tscn
-res://Enemies/Arid/Regular/mon_misalignment.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Scenes/Global System/Globals.gd
+res://Shaders/Greyscale.gdshader
+res://Shaders/new_script.gd
+res://Scenes/Guild/CharacterCreate.gd
+res://Scenes/Grayout.gdshader

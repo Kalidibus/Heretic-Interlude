@@ -59,8 +59,14 @@ func _on_debug_pressed() -> void:
 
 
 func _on_button_pressed() -> void:
-	CharacterChanges.remove_equipment("0", &"h0001", "head")
-
+	CharacterChanges.AddtoInventory(&"c0001", 50)
+	CharacterChanges.AddtoInventory(&"c0002", 50)
+	CharacterChanges.AddtoInventory(&"c0003", 50)
+	CharacterChanges.AddtoInventory(&"c0004", 50)
+	CharacterChanges.AddtoInventory(&"c0005", 50)
+	CharacterChanges.AddtoInventory(&"i0001", 3)
+	CharacterChanges.AddtoInventory(&"bp0001-dancer", 1)
+	print(PlayerData.inventory)
 
 func _on_refractory_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/ItemShop/ItemShopMenu.tscn")

@@ -1,6 +1,7 @@
 extends Node
 
 @onready var unlock_resource: StringName = &"c0000"
+@onready var grayscale_shader: Shader = preload("res://Shaders/Greyscale.gdshader")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,7 +66,7 @@ func _on_create_char_button_pressed() -> void:
 	CharacterChanges.add_equipment(newcharid, &"b0001", "roster")
 	CharacterChanges.add_equipment(newcharid, &"w0001", "roster")
 	CharacterChanges.AddtoInventory(&"c0005", 1)
-	CharacterChanges.AddtoInventory(&"bp0001-dancer", 1)
+
 
 	
 	#pay hiring price
@@ -148,9 +149,11 @@ func CheckUnlocked(index):
 	if not PlayerData.IsClassUnlocked(index): 
 		%CreateCharButton.disabled = true
 		%CreateCharButton.text = "Class is not Unlocked!"
+		%CharaSplash.material.set_shader_parameter("grayout_enabled", true)
 	else: 
 		%CreateCharButton.disabled = false
 		%CreateCharButton.text = "Create a new Character"
+		%CharaSplash.material.set_shader_parameter("grayout_enabled", false)
 
 
 func _on_adjust_party_pressed() -> void:
