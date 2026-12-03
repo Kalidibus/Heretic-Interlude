@@ -1,10 +1,10 @@
+Label
+MarginContainer
+HBoxContainer
 VBoxContainer
 ScrollContainer
-MarginContainer
 Button
 PopupMenu
-Label
-HBoxContainer
 Control
 Container
 TextureRect

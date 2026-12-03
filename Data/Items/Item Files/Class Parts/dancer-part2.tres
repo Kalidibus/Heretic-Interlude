@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://bvbb7jacytyik"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_0d8bm"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_7yksn"]
+
+[resource]
+script = ExtResource("2_7yksn")
+item_id = &"dancer-part2"
+item_type = 6
+item_subtype = 14
+item_name = "Bone of Dancer"
+description = "The Bone of a Dancer"
+item_rarity = 2
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

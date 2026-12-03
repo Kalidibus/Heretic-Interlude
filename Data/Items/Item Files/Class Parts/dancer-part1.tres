@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://m7usm0ynakl2"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_3mj88"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_betuk"]
+
+[resource]
+script = ExtResource("2_betuk")
+item_id = &"dancer-part1"
+item_type = 6
+item_subtype = 14
+item_name = "Blood of Dancer"
+description = "The Blood of a Dancer"
+item_rarity = 2
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

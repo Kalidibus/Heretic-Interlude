@@ -7,7 +7,8 @@ enum type {
   armour = 2,
   accessory = 3,
   loot = 4,
-  blueprint = 5
+  blueprint = 5,
+  other = 6
 }
 
 enum subtype {
@@ -79,3 +80,4 @@ enum uses {
 
 @export var requirements_to_build: Dictionary[StringName, int] = {}
 @export var class_unlocks: String
+@export var item_unlocks: StringName

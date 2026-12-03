@@ -6,8 +6,9 @@ func _ready():
 	loot_table = {
 		&"c0001": 55,
 		&"c0002": 15,
-		&"c0003": 15,
-		&"c0004": 15}
+		&"c0003": 20,
+		&"bp0001a-dancer": 10,
+		&"bp0001b-dancer": 10}
 	roll_count = Globals.ROLL_COUNT
 	
 	enemy = true

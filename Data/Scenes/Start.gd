@@ -66,6 +66,10 @@ func _on_button_pressed() -> void:
 	CharacterChanges.AddtoInventory(&"c0005", 50)
 	CharacterChanges.AddtoInventory(&"i0001", 3)
 	CharacterChanges.AddtoInventory(&"bp0001-dancer", 1)
+	CharacterChanges.AddtoInventory(&"bp0001a-dancer", 1)
+	CharacterChanges.AddtoInventory(&"bp0001b-dancer", 1)
+	CharacterChanges.AddtoInventory(&"bp0001c-dancer", 1)
+	CharacterChanges.AddtoInventory(&"bp0001d-dancer", 1)
 	print(PlayerData.inventory)
 
 func _on_refractory_pressed() -> void:

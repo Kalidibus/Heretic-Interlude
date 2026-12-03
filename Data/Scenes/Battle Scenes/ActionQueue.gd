@@ -24,7 +24,7 @@ func PlayRound():
 			n.owner.status.erase(Entity.status_effects.STUN)
 			%CombatGUI.BattleLog(n.owner.charname + " misses their turn...")
 			await get_tree().create_timer(0.5).timeout
-		elif n.target != null and n.target.dead == true and SkillDict.skills_by_id.get(n.action.skill_action_id).skill_tags.has(SkillClass.tags.RAISE) == false:
+		elif n.target != null and n.target.dead == true: # and SkillDict.skills_by_id.get(n.action.skill_action_id).skill_tags.has(SkillClass.tags.RAISE) == false:
 			%CombatGUI.BattleLog("Nothing to target...")
 			await get_tree().create_timer(0.5).timeout
 		else: 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://ddce0284rtg4"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_wopmm"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_2gock"]
+
+[resource]
+script = ExtResource("2_2gock")
+item_id = &"dancer-part4"
+item_type = 6
+item_subtype = 14
+item_name = "Neurons of Dancer"
+description = "The Neurons of a Dancer"
+item_rarity = 2
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

@@ -9,11 +9,14 @@ item_id = &"bp0001-dancer"
 item_type = 5
 item_subtype = 18
 item_name = "[Concept] Dancer"
-description = "A mere concept of a new manifestation."
+description = "Manifests the concept of [Dancer]. Enables creating units from a new class. The Dancer is a whirlwind of blades, exceling at party support."
 sell_value = 100
 item_rarity = 2
 requirements_to_build = Dictionary[StringName, int]({
-&"c0000": 1
+&"dancer-part1": 1,
+&"dancer-part2": 1,
+&"dancer-part3": 1,
+&"dancer-part4": 1
 })
 class_unlocks = "5"
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

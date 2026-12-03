@@ -4,10 +4,11 @@ func _ready():
 	charname = "Brain Rot"
 	reward_xp = Globals.RNG_range(20, 35)
 	loot_table = {
-		&"c0001": 15,
+		&"c0001": 55,
 		&"c0002": 15,
-		&"c0003": 15,
-		&"c0004": 15}
+		&"c0003": 20,
+		&"bp0001c-dancer": 10,
+		&"bp0001d-dancer": 10}
 	roll_count = Globals.ROLL_COUNT
 	
 	enemy = true

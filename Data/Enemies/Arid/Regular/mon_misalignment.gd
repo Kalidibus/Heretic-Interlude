@@ -8,7 +8,7 @@ func _ready():
 		&"h0002": 15,
 		&"b0002": 15,
 		&"r0001": 10,
-		&"bp0001": 5}
+		&"bp0001-dancer": 5}
 	roll_count = Globals.ROLL_COUNT
 	
 	enemy = true

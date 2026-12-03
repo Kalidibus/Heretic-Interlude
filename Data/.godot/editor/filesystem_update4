@@ -8,3 +8,25 @@ res://Shaders/Greyscale.gdshader
 res://Shaders/new_script.gd
 res://Scenes/Guild/CharacterCreate.gd
 res://Scenes/Grayout.gdshader
+res://Scenes/ItemShop/ItemShopMenu.tscn
+res://Scenes/ItemShop/ItemShopMenu.gd
+res://Scenes/Guild/UnlockGuiBox.gd
+res://Scenes/Guild/UnlockGUIBox.tscn
+res://Scenes/ItemShop/UnlockGUIBox.tscn
+res://Scenes/ItemShop/BuildRequirement.tscn
+res://Scenes/ItemShop/UnlockGuiBox.gd
+res://Scenes/Guild/Unlocks.tscn
+res://Items/Item Files/Blueprints/BP0001-dancer.tres
+res://Items/Item Files/Class Parts/dancer-part1.tres
+res://Items/Items.gd
+res://Items/Item Files/Class Parts/dancer-part2.tres
+res://Items/Item Files/Class Parts/dancer-part3.tres
+res://Items/Item Files/Class Parts/dancer-part4.tres
+res://Items/Item Files/Blueprints/BP0001a-dancer.tres
+res://Items/Item Files/Blueprints/BP0001b-dancer.tres
+res://Items/Item Files/Blueprints/BP0001c-dancer.tres
+res://Items/Item Files/Blueprints/BP0001d-dancer.tres
+res://Enemies/Arid/Regular/mon_pylon.gd
+res://Enemies/Arid/Regular/mon_brainrot.gd
+res://Enemies/Arid/Regular/mon_misalignment.gd
+res://Scenes/Battle Scenes/ActionQueue.gd

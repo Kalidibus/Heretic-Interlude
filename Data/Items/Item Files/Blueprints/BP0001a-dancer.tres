@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://t1tcfixvtpp8"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_yeqfn"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_ly3p4"]
+
+[resource]
+script = ExtResource("2_ly3p4")
+item_id = &"bp0001a-dancer"
+item_type = 5
+item_subtype = 18
+item_name = "[Concept] Blood of a Dancer"
+description = "Crafts the Blood of a Dancer"
+sell_value = 100
+item_rarity = 2
+requirements_to_build = Dictionary[StringName, int]({
+&"c0001": 5,
+&"c0002": 5,
+&"c0003": 5,
+&"c0004": 5
+})
+item_unlocks = &"dancer-part1"
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

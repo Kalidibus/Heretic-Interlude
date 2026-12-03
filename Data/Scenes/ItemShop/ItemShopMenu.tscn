@@ -5,6 +5,13 @@
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="2_jtac6"]
 
 [node name="ItemShopMenu" type="MarginContainer" unique_id=1121141750]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 script = ExtResource("1_jtac6")
@@ -33,33 +40,46 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MainMenu/HBoxContainer" unique_id=2022076473]
 layout_mode = 2
 
+[node name="BuyButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1830534273]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_jtac6")
+text = "Buy"
+
+[node name="SellButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1563272470]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_jtac6")
+text = "Sell"
+
 [node name="ReturnButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=742265887]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_jtac6")
 text = "Return to the Main Screen"
 
-[node name="Select_and_Stats" type="MarginContainer" parent="HBoxContainer" unique_id=219785759]
+[node name="BluePrintList" type="MarginContainer" parent="HBoxContainer" unique_id=219785759]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/margin_top = 80
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Select_and_Stats" unique_id=819323509]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/BluePrintList" unique_id=819323509]
 layout_mode = 2
 
-[node name="Job" type="HBoxContainer" parent="HBoxContainer/Select_and_Stats/VBoxContainer2" unique_id=2131524589]
+[node name="Job" type="HBoxContainer" parent="HBoxContainer/BluePrintList/VBoxContainer2" unique_id=2131524589]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=600318629]
+[node name="Label" type="Label" parent="HBoxContainer/BluePrintList/VBoxContainer2/Job" unique_id=600318629]
 layout_mode = 2
 text = "Concept Categories: "
 
-[node name="BackButton" type="Button" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=1123637973]
+[node name="BackButton" type="Button" parent="HBoxContainer/BluePrintList/VBoxContainer2/Job" unique_id=1123637973]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_jtac6")
 text = "<-"
 
-[node name="OptionButton" type="OptionButton" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=691030576]
+[node name="OptionButton" type="OptionButton" parent="HBoxContainer/BluePrintList/VBoxContainer2/Job" unique_id=691030576]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_jtac6")
@@ -83,33 +103,51 @@ popup/item_7/id = 7
 popup/item_8/text = "War Mage"
 popup/item_8/id = 8
 
-[node name="ForwardButton" type="Button" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=398120917]
+[node name="ForwardButton" type="Button" parent="HBoxContainer/BluePrintList/VBoxContainer2/Job" unique_id=398120917]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_jtac6")
 text = "->"
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Select_and_Stats/VBoxContainer2" unique_id=895539726]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/BluePrintList/VBoxContainer2" unique_id=895539726]
 layout_mode = 2
 theme_override_constants/margin_top = 100
 theme_override_constants/margin_bottom = 100
 
-[node name="scroll" type="ScrollContainer" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/MarginContainer" unique_id=1842585809]
+[node name="scroll" type="ScrollContainer" parent="HBoxContainer/BluePrintList/VBoxContainer2/MarginContainer" unique_id=1842585809]
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 2
 vertical_scroll_mode = 2
 
-[node name="ItemContainer" type="VBoxContainer" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/MarginContainer/scroll" unique_id=164689465]
+[node name="ItemContainer" type="VBoxContainer" parent="HBoxContainer/BluePrintList/VBoxContainer2/MarginContainer/scroll" unique_id=164689465]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CreateCharButton" type="Button" parent="HBoxContainer/Select_and_Stats/VBoxContainer2" unique_id=1804547625]
-unique_name_in_owner = true
-visible = false
+[node name="ItemDisplayMarginCont" type="MarginContainer" parent="HBoxContainer" unique_id=379012502]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="ItemDisplay" type="VBoxContainer" parent="HBoxContainer/ItemDisplayMarginCont" unique_id=2074783786]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="HBoxContainer/ItemDisplayMarginCont/ItemDisplay" unique_id=552263879]
+layout_mode = 2
+text = "ITEM NAME"
+
+[node name="ItemDescription" type="Label" parent="HBoxContainer/ItemDisplayMarginCont/ItemDisplay" unique_id=1138745390]
+layout_mode = 2
+text = "ITEM DESCRIPTION"
+
+[node name="BuildButton" type="Button" parent="HBoxContainer/ItemDisplayMarginCont/ItemDisplay" unique_id=640600491]
+layout_mode = 2
+size_flags_horizontal = 0
 theme = ExtResource("2_jtac6")
-text = "Create a new Character"
+text = "Manifest Concept"
 
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
