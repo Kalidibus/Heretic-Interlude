@@ -141,17 +141,23 @@ func win():
 	QuestManager.BattleWon()
 	
 	#Get Loot
+	var total_loot: Dictionary[StringName, int] = {}
+	
 	for n in %Enemies.get_children():
 		var loot = n.LootRolls()
-		for i in loot:
-			CharacterChanges.AddtoInventory(i, loot[i])
-	
+		for item_id: StringName in loot:
+			var quantity: int = loot[item_id]
+			total_loot[item_id] = total_loot.get(item_id, 0) + quantity
+			CharacterChanges.AddtoInventory(item_id, quantity)
+			
 	#Gain XP
 	var total_xp = 0
 	for n in %Enemies.get_children():
 		total_xp += n.reward_xp
 	for n in PlayerData.party:
 		CharacterChanges.GainXP(n, total_xp)
+	
+	show_total_loot(total_loot)
 	
 	#Update MP / HP
 	for n in PlayerData.party:
@@ -165,6 +171,20 @@ func win():
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
 	get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+
+func show_total_loot(total_loot: Dictionary) -> void:
+	if total_loot.is_empty():
+		Globals.system_message("Nothing Found...")
+		return
+
+	var lines: PackedStringArray = ["CLAIMED:"]
+
+	for item_id: StringName in total_loot:
+		var item: ItemClass = ItemDict.get_item(item_id)
+		var item_name: String = item.item_name if item != null else str(item_id)
+		lines.append("%s x%d" % [item_name, total_loot[item_id]])
+
+	Globals.system_message("\n".join(lines))
 
 func lose():
 	Globals.system_message("Evil has managed to triumph. The Sea of Revalations overflows upon this earth unchecked")

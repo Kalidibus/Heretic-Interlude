@@ -65,6 +65,7 @@ func _on_create_char_button_pressed() -> void:
 	CharacterChanges.add_equipment(newcharid, &"b0001", "roster")
 	CharacterChanges.add_equipment(newcharid, &"w0001", "roster")
 	CharacterChanges.AddtoInventory(&"c0005", 1)
+	CharacterChanges.AddtoInventory(&"bp0001-dancer", 1)
 
 	
 	#pay hiring price

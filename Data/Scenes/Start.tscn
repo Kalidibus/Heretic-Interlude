@@ -142,6 +142,11 @@ layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Guild"
 
+[node name="Refractory" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=992134431]
+layout_mode = 2
+theme = ExtResource("3_4ibb0")
+text = "Go to Refractory"
+
 [node name="SaveButton" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=224357115]
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
@@ -187,9 +192,10 @@ mouse_filter = 2
 [connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/Dungeon" to="." method="_on_OptionsButton_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/HireButton" to="." method="_on_hire_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/Refractory" to="." method="_on_refractory_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_Button3_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/debug" to="." method="_on_debug_pressed"]

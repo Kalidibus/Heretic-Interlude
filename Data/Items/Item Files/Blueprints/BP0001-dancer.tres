@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://dfckf8mxm2btg"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_4cimn"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_o71ib"]
+
+[resource]
+script = ExtResource("2_o71ib")
+item_id = &"bp0001-dancer"
+item_type = 5
+item_subtype = 18
+item_name = "[Concept] Dancer"
+description = "A mere concept of a new manifestation."
+sell_value = 100
+item_rarity = 2
+requirements_to_build = Dictionary[StringName, int]({
+&"c0000": 1
+})
+class_unlocks = "5"
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

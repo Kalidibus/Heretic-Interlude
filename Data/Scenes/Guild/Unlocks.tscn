@@ -1,13 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://eml63b22l883"]
+[gd_scene format=3 uid="uid://eml63b22l883"]
 
-[ext_resource type="Script" path="res://Scenes/Guild/Unlocks.gd" id="1_f0qpl"]
+[ext_resource type="Script" uid="uid://vt2eyqvtte2y" path="res://Scenes/Guild/Unlocks.gd" id="1_f0qpl"]
 [ext_resource type="Texture2D" uid="uid://f8qvvoa8gywk" path="res://Assets/UI/Selector.png" id="2_7hd1r"]
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="3_n1sur"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0mqv"]
 bg_color = Color(0.17, 0.158525, 0.1445, 1)
 
-[node name="CharUnlocks" type="MarginContainer"]
+[node name="CharUnlocks" type="MarginContainer" unique_id=1186189927]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,59 +19,59 @@ theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 script = ExtResource("1_f0qpl")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1588156382]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="MainMenu" type="VBoxContainer" parent="HBoxContainer"]
+[node name="MainMenu" type="VBoxContainer" parent="HBoxContainer" unique_id=1867232187]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MainMenu"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MainMenu" unique_id=1965746604]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("2_7hd1r")
 stretch_mode = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MainMenu"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MainMenu" unique_id=1565907450]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MainMenu"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MainMenu" unique_id=1651211209]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MainMenu/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MainMenu/HBoxContainer" unique_id=563721801]
 layout_mode = 2
 
-[node name="Givestuff" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer"]
+[node name="Givestuff" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1231414452]
 layout_mode = 2
 theme = ExtResource("3_n1sur")
 text = "Give me stuff!"
 
-[node name="Takestuff" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer"]
+[node name="Takestuff" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=955043864]
 layout_mode = 2
 theme = ExtResource("3_n1sur")
 text = "Remove Stuff instead"
 
-[node name="ReturnButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer"]
+[node name="ReturnButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=20289081]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_n1sur")
 text = "Back"
 
-[node name="Select_and_Stats" type="MarginContainer" parent="HBoxContainer"]
+[node name="Select_and_Stats" type="MarginContainer" parent="HBoxContainer" unique_id=1184593300]
 layout_mode = 2
 theme_override_constants/margin_top = 80
 
-[node name="ListBox" type="VBoxContainer" parent="HBoxContainer/Select_and_Stats"]
+[node name="ListBox" type="VBoxContainer" parent="HBoxContainer/Select_and_Stats" unique_id=130241271]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Description" type="Control" parent="HBoxContainer"]
+[node name="Description" type="Control" parent="HBoxContainer" unique_id=841668481]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Description"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Description" unique_id=487255347]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,60 +81,60 @@ grow_vertical = 2
 size_flags_vertical = 4
 theme_override_constants/margin_left = 30
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Description/MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Description/MarginContainer" unique_id=71291480]
 layout_mode = 2
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 50
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Description/MarginContainer/MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Description/MarginContainer/MarginContainer" unique_id=738440847]
 layout_mode = 2
 theme_override_constants/margin_right = 800
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer" unique_id=823238378]
 visible = false
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer" unique_id=96773970]
 layout_mode = 2
 bbcode_enabled = true
 text = "[b]Vocation:[/b]
 "
 fit_content = true
 
-[node name="job_name_display" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+[node name="job_name_display" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1803625860]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 bbcode_enabled = true
 fit_content = true
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+[node name="RichTextLabel3" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer" unique_id=241901357]
 layout_mode = 2
 bbcode_enabled = true
 text = "[b]Description:[/b]
 "
 fit_content = true
 
-[node name="job_description_display" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+[node name="job_description_display" type="RichTextLabel" parent="HBoxContainer/Description/MarginContainer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1501297703]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
 fit_content = true
 
-[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/Description/MarginContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/Description/MarginContainer" unique_id=235689588]
 z_index = -1
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_e0mqv")
 
-[node name="CharaSplashBox" type="Control" parent="HBoxContainer"]
+[node name="CharaSplashBox" type="Control" parent="HBoxContainer" unique_id=1554863410]
 layout_mode = 2
 
-[node name="CharaSplash" type="TextureRect" parent="HBoxContainer/CharaSplashBox"]
+[node name="CharaSplash" type="TextureRect" parent="HBoxContainer/CharaSplashBox" unique_id=138233209]
 unique_name_in_owner = true
-layout_mode = 2
+layout_mode = 0
 offset_left = -796.224
 offset_right = -10.0
 offset_bottom = 980.0

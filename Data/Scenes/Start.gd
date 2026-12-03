@@ -60,3 +60,7 @@ func _on_debug_pressed() -> void:
 
 func _on_button_pressed() -> void:
 	CharacterChanges.remove_equipment("0", &"h0001", "head")
+
+
+func _on_refractory_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/ItemShop/ItemShopMenu.tscn")

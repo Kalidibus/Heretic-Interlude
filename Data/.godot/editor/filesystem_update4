@@ -1,49 +1,15 @@
-res://Scenes/PauseMenu/PauseMenu.tscn
+res://Scenes/ItemShop/ItemShopMenu.tscn
 res://Assets/UI/Heretic_Theme.tres
-res://Shaders/Vignette.gdshader
 res://Shaders/Pulse.gdshader
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s004-bastardspirit.gd
-res://Classes/Bastard Fist/Bastard Fist.gd
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s005-lunaticspirit.gd
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s006-sheargrit.gd
-res://Skills/SkillActions.gd
-res://Scenes/Battle Scenes/Combat.tscn
-res://Scenes/Battle Scenes/UI/battle_log_scroll_cont.gd
-res://Scenes/Battle Scenes/UI/CombatGUI.gd
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s001-raptorsamba.tres
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s002-soothingwaltz.tres
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s003-invigoratinggalliard.tres
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s004-whirlingblades.tres
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s001-raptorsamba.gd
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s002-soothingwaltz.gd
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s003-invigoratinggalliard.gd
-res://Skills/Skill Files/Class Skills/Dancer/dancer-s004-whirlingblades.gd
-res://Skills/Skills.gd
-res://Classes/Dancer/Dancer.gd
-res://Classes/Bastard Fist/SkillTree-BastardFist.tscn
-res://Classes/JobDictionary.gd
-res://Classes/Samurai/Samurai.gd
-res://Classes/Illusionist/Illusionist.gd
-res://Classes/War Mage/War Mage.gd
-res://Classes/Erde Cleric/Erde Cleric.gd
-res://Classes/Fel Mage/Fel Mage.gd
-res://Classes/Fortress/Fortress.gd
-res://Classes/Shade Hunter/Shade Hunter.gd
-res://PlayerData/CharacterChanges.gd
+res://Shaders/Vignette.gdshader
+res://Items/Items.gd
+res://Scenes/ItemShop/ItemShopMenu.gd
+res://Items/ItemDict.gd
+res://Items/Item Files/Blueprints/BP0001-dancer.tres
 res://Scenes/Guild/CharacterCreate.gd
-res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
-res://PlayerData/PlayerData.tscn
-res://Skills/Skill Files/Class Skills/Illusionist/s0003-deceit.tres
-res://Skills/Skill Files/Class Skills/Illusionist/s0003a-deceit.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s002-ocularflash.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s002-ocularflash.tres
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s003-broadflash.tres
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s003-broadflash.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s004-coldmist.tres
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s004-coldmist.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s005-falseform.tres
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s005-falseform.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s006-undineaura.tres
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s006-undineaura.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s007-treacherousstrike.gd
-res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s007-treacherousstrike.tres
+res://Scenes/Start.tscn
+res://Scenes/Guild/Unlocks.tscn
+res://Scenes/Guild/CharacterCreate.tscn
+res://Enemies/Arid/Regular/mon_misalignment.gd
+res://Scenes/Battle Scenes/Combat.gd
+res://Scenes/Global System/Globals.gd

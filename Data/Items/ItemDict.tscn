@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuygk1sl8ww2a" path="res://Items/ItemDict.gd" id="1_vjw20"]
 [ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_5anu7"]
-[ext_resource type="Resource" uid="uid://dbfddx3cphr3h" path="res://Items/Item Files/w0001-corrodedwep.tres" id="3_3d4n2"]
+[ext_resource type="Resource" uid="uid://dbfddx3cphr3h" path="res://Items/Item Files/Weapons/w0001-corrodedwep.tres" id="3_3d4n2"]
 
 [node name="ItemDict" type="Node" unique_id=809527278]
 script = ExtResource("1_vjw20")

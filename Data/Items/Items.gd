@@ -1,11 +1,62 @@
 class_name ItemClass
 extends Resource
 
-enum type {one_handed_weapon, two_handed_weapon, armour, accessory, loot}
-enum subtype {sword, shield, axe, polearm, arcana, hammer, stave, glaive, head, body, gloves, pants, ring, necklace, component, consumable, augments, key}
-enum slot {none, head, body, main_hand, off_hand, gloves, pants, necklace, ring}
-enum rarity {common, uncommon, rare, legendary}
-enum uses {none = 0, everywhere = 1, field_only = 2, combat_only = 3}
+enum type {
+  one_handed_weapon = 0,
+  two_handed_weapon = 1,
+  armour = 2,
+  accessory = 3,
+  loot = 4,
+  blueprint = 5
+}
+
+enum subtype {
+  sword = 0,
+  shield = 1,
+  axe = 2,
+  polearm = 3,
+  arcana = 4,
+  hammer = 5,
+  stave = 6,
+  glaive = 7,
+  head = 8,
+  body = 9,
+  gloves = 10,
+  pants = 11,
+  ring = 12,
+  necklace = 13,
+  component = 14,
+  consumable = 15,
+  augments = 16,
+  key = 17,
+  blueprint = 18
+}
+
+enum slot {
+  none = 0,
+  head = 1,
+  body = 2,
+  main_hand = 3,
+  off_hand = 4,
+  gloves = 5,
+  pants = 6,
+  necklace = 7,
+  ring = 8
+}
+
+enum rarity {
+  common = 0,
+  uncommon = 1,
+  rare = 2,
+  legendary = 3
+}
+
+enum uses {
+  none = 0,
+  everywhere = 1,
+  field_only = 2,
+  combat_only = 3
+}
 
 @export var item_id: StringName
 @export var item_type: type
@@ -25,3 +76,6 @@ enum uses {none = 0, everywhere = 1, field_only = 2, combat_only = 3}
 # These are IDs for abilities/traits that your game code will resolve.
 @export var granted_ability_ids: Dictionary[SkillClass, int] = {}
 #@export var passive_trait_ids: Array[StringName] = []
+
+@export var requirements_to_build: Dictionary[StringName, int] = {}
+@export var class_unlocks: String
