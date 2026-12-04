@@ -46,7 +46,7 @@ func on_damaged(action: ActionResult):
 		one_strike_per_round.append(target)
 		var adjusteddamage = await skillowner.Damage(target, skillowner.Stat(Entity.stat.INT) * MODIFIER, Entity.damage_type.LEVIN)
 		actionowner.CombatGUI.BattleLog("A bolt from the thunderhead hits "+target.charname + " for " + str(adjusteddamage.damage) + " damage!")
-		await actionowner.get_tree().create_timer(0.5).timeout
+		await actionowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 
 func on_turn_end(actionfromqueue: ActionforQueue):
 	one_strike_per_round = []

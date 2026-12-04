@@ -16,5 +16,5 @@ func execute(actionfromqueue):
 		e.StatMod(Entity.stat.DEX, 25, 3)
 		e.StatMod(Entity.stat.DEF, 25, 3)
 		owner.CombatGUI.BattleLog(owner.charname + " invigorates " + e.charname + "! Physical damage and defenses bolstered!")
-		await owner.get_tree().create_timer(0.5).timeout
+		await owner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	owner.CloseTurn()

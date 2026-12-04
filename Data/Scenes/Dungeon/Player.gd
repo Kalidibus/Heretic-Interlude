@@ -7,7 +7,7 @@ extends Node3D
 @onready var left: = $RayLeft
 
 #adjust this to change movement speed on map
-@onready var spd: = Globals.PLAY_SPEED
+@onready var spd: = Globals.WALK_SPEED
 
 var encounterRNG = 0
 var num = RandomNumberGenerator.new()

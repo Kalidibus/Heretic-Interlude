@@ -37,7 +37,6 @@ func GetTree():
 func ClearTree():
 	for n in %ScrollContainer.get_children():
 		n.free()
-	#await get_tree().create_timer(0.01).timeout
 
 	return
 

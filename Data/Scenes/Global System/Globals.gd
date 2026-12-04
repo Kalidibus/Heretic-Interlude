@@ -6,11 +6,14 @@ extends Node
 var camera = null
 
 const GRID_SIZE = 2
-const PLAY_SPEED = 0.3 #lower is faster
+const PLAY_SPEED = 0.5 #lower is faster. Controls time between actions in combat
+const WALK_SPEED = 0.3 #lower is faster. Controls speed of walking in dungeon
 const ENCOUNTER_RATE = 5 #higher is more encounters
 
 const BASE_MISS_CHANCE = 10 #higher is fighters miss more often.
 const ROLL_COUNT = 2 #the base number of times the enemy loot table is rolled on.
+const BASE_INN_COST: float = 10
+const XP_MODIFIER: float = 0.5
 
 var mappos
 var maprotation

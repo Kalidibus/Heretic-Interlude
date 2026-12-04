@@ -22,6 +22,6 @@ func execute(actionfromqueue :ActionforQueue):
 		if target.stats[Entity.stat.HP] != 0 and target.row == Entity.row_line.BACK:
 			var adjusteddamage = await actionowner.Damage(target, actionowner.Stat(Entity.stat.SPD) * MODIFIER, Entity.damage_type.SLASH)
 			actionowner.CombatGUI.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
-			await actionowner.get_tree().create_timer(0.5).timeout
+			await actionowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	actionowner.CombatGUI.BattleLog("The volley concludes...")
 	actionowner.CloseTurn()

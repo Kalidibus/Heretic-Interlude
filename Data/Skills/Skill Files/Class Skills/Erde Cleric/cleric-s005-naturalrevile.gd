@@ -23,6 +23,6 @@ func execute(actionfromqueue :ActionforQueue):
 			var adjusteddamage = await actionowner.Damage(target, actionowner.Stat(Entity.stat.FTH) * MODIFIER, Entity.damage_type.ERDE)
 			actionowner.CombatGUI.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
 			target.StatMod(Entity.stat.SPD, 0.6, 3)
-			await actionowner.get_tree().create_timer(0.5).timeout
+			await actionowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	actionowner.CombatGUI.BattleLog("The storm abates...")
 	actionowner.CloseTurn()

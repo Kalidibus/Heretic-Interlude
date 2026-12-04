@@ -92,12 +92,13 @@ func DamageOneRow(actionfromqueue:ActionforQueue, damage :int, row:Entity.row_li
 	var adjusteddamage : ActionResult
 	
 	actionowner.MPCost(mpcost)
-
+	
 	for target in skillowner.get_enemy_targets():
 		if target.row == row and target.stats[Entity.stat.HP] != 0:
 			adjusteddamage = await actionowner.Damage(target, (damage * MODIFIER), skillfile.skill_damage_type)
-		actionowner.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
-		await skillowner.get_tree().create_timer(0.5).timeout
+			actionowner.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
+			await skillowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
+
 	
 	#note this only returns data on the last hit. May not be useful.
 	return adjusteddamage
@@ -108,11 +109,12 @@ func DamageAllEnemies(actionfromqueue:ActionforQueue, damage :int) -> ActionResu
 	
 	actionowner.MPCost(mpcost)
 
+
 	for target in skillowner.get_enemy_targets():
 		if target.stats[Entity.stat.HP] != 0:
 			adjusteddamage = await actionowner.Damage(target, (damage * MODIFIER), skillfile.skill_damage_type)
-		actionowner.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
-		await skillowner.get_tree().create_timer(0.5).timeout
+			actionowner.BattleLog(target.charname + " is hit for " + str(adjusteddamage.damage) + " damage!")
+			await skillowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	
 	#note this only returns data on the last hit. May not be useful.
 	return adjusteddamage

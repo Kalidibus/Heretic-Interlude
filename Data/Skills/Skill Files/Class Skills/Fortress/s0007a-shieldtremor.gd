@@ -21,5 +21,5 @@ func execute(actionfromqueue :ActionforQueue):
 			var damage_dealt :ActionResult = await actionowner.Damage(target, actionowner.Stat(Entity.stat.DEF)/0.5, Entity.damage_type.IMPACT)
 			target.StatMod(Entity.stat.STR, 30, 1)
 			CombatGUI.BattleLog(target.charname + " is hit for " + str(damage_dealt.damage) + " damage! STR Decreased!")
-			await actionowner.get_tree().create_timer(0.5).timeout
+			await actionowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	actionowner.CloseTurn()

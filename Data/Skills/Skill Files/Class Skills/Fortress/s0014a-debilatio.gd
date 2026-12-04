@@ -22,7 +22,7 @@ func execute(actionfromqueue :ActionforQueue):
 		if target.stats[Entity.stat.HP] != 0:
 			var damage_dealt = await actionowner.Damage(target, actionowner.Stat(Entity.stat.DEF) * 1.8, Entity.damage_type.IMPACT)
 			CombatGUI.BattleLog(target.charname + " is hit for " + str(damage_dealt.damage) + " damage!")
-			await actionowner.get_tree().create_timer(0.5).timeout
+			await actionowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 
 	if skillowner.resources[&"IRE"] == 3: 
 		skillowner.resources.erase(&"IRE")

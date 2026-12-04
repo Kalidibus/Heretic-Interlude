@@ -136,7 +136,7 @@ func CheckWin(): #checked each turn by the ActionQueue
 			return true
 
 func win():
-	Globals.system_message("MANIFESTATIONS SLAIN")
+	#Globals.system_message("MANIFESTATIONS SLAIN")
 	%Menu.visible = false
 	QuestManager.BattleWon()
 	
@@ -151,9 +151,12 @@ func win():
 			CharacterChanges.AddtoInventory(item_id, quantity)
 			
 	#Gain XP
-	var total_xp = 0
+	var total_xp :int = 0
 	for n in %Enemies.get_children():
 		total_xp += n.reward_xp
+		
+	total_xp = int(total_xp * Globals.XP_MODIFIER)
+		
 	for n in PlayerData.party:
 		CharacterChanges.GainXP(n, total_xp)
 	

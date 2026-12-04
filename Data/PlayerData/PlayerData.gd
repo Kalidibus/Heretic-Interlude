@@ -6,18 +6,12 @@ var party_order = []
 var inventory: Dictionary[StringName, int] = {}
 var unlocked_classes = ["0", "1", "2", "3", "4"] #this needs to be changed to an enum in the Job dictionary and referenced against that here. 
 
-var base_inn_cost: float = 10
+
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
-func InnCost():
-	var costmod = 0
-	for n in PlayerData.party:
-		costmod += PlayerData.party[n]["level"]
-		print(costmod)
-	return  int(base_inn_cost * costmod)
 	
 func GetInvItemQty(itemid):
 	if not inventory.has(itemid):

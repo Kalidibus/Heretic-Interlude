@@ -12,7 +12,8 @@ func execute(actionfromqueue :ActionforQueue):
 	
 	for number in range(3):
 		await DamageSingleEnemy(actionfromqueue, damage)
-		await skillowner.get_tree().create_timer(0.5).timeout
+		if not number == 2: #needed to prevent extra timer doubling up after attacks.
+			await skillowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	
 	skillowner.resources[&"crimsoncombo"] = 1
 	

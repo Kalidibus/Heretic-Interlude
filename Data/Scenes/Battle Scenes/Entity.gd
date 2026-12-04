@@ -341,7 +341,7 @@ func MPCost(MPcost):
 
 func CloseTurn():
 	CombatGUI.ClearSecondMenu()
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	emit_signal("turn_complete")
 
 func dies():
