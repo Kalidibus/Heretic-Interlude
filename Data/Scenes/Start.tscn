@@ -92,7 +92,7 @@ offset_left = 474.0
 offset_top = 400.0
 offset_right = 639.0
 offset_bottom = 431.0
-text = "DEBUG [Get 5 dregs]"
+text = "DEBUG [Get 15 dregs]"
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=195400426]
 layout_mode = 2
@@ -145,6 +145,10 @@ patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
 
+[node name="Spacer2" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1139350224]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
 [node name="HireButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1275060388]
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
@@ -159,6 +163,10 @@ text = "Go to Refractory"
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Inn"
+
+[node name="Spacer" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2134497445]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
 
 [node name="SaveButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=224357115]
 layout_mode = 2
@@ -176,19 +184,14 @@ layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "[DEBUG] PauseMenu"
 
+[node name="Spacer3" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1376557853]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
 [node name="QuitButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2063258075]
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Exit"
-
-[node name="debug" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1131401652]
-visible = false
-layout_mode = 2
-theme = ExtResource("3_4ibb0")
-text = "DEBUG"
-
-[node name="Control" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1425088943]
-layout_mode = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=196322013]
 
@@ -213,4 +216,3 @@ mouse_filter = 2
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_Button3_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/debug" to="." method="_on_debug_pressed"]

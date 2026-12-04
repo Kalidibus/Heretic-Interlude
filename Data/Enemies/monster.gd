@@ -6,6 +6,8 @@ var loot_table #should always add up to 100
 var roll_count
 var target
 
+var money_drop: float = 0.5
+
 func _ready():
 	enemy = true
 	weapontype = damage_type.IMPACT
@@ -41,6 +43,8 @@ func LootRolls():
 				else: earned_loot[n] = 1
 				break
 		count += 1
+	var rng = Globals.RNG()
+	earned_loot[&"c0000"] = int(rng * money_drop)
 	return earned_loot
 
 func DecideTarget():

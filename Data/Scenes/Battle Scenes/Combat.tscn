@@ -333,10 +333,10 @@ theme_override_constants/margin_bottom = 15
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1224206575]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
 [node name="BattleLog_ScrollCont" type="ScrollContainer" parent="MarginContainer/MarginContainer" unique_id=171967858]
 unique_name_in_owner = true

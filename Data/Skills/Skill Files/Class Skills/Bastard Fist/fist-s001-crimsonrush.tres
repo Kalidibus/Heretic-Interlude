@@ -12,7 +12,6 @@ skill_description = "Strikes an opponent with a flurry of blows. Scales with SPD
 [COMBO] - \"Crimson Combo: [1]\""
 skill_type = 1
 skill_target = 1
-skill_mp_cost = 15
-skill_general_modifier = 0.8
+skill_mp_cost = 5
 skill_tags = Array[int]([1])
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

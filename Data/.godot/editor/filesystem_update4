@@ -7,3 +7,9 @@ res://Shaders/Grayout.gdshader
 res://Scenes/InnShop/InnShopMenu.gd
 res://Scenes/PauseMenu/PartyMenu.tscn
 res://PlayerData/PlayerData.gd
+res://Scenes/Start.tscn
+res://Scenes/Start.gd
+res://Classes/Bastard Fist/Bastard Fist.tscn
+res://Enemies/monster.gd
+res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s001-crimsonrush.tres
+res://Scenes/Battle Scenes/Combat.tscn
