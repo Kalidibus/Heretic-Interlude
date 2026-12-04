@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://f8qvvoa8gywk" path="res://Assets/UI/Selector.png" id="1_in4rb"]
 [ext_resource type="Script" uid="uid://btlqldk663dcu" path="res://Scenes/ItemShop/ItemShopMenu.gd" id="1_jtac6"]
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="2_jtac6"]
+[ext_resource type="Texture2D" uid="uid://bqnnujxuhq3jf" path="res://Assets/NPCs/Amalgamate.png" id="2_ngth6"]
 
 [node name="ItemShopMenu" type="MarginContainer" unique_id=1121141750]
 anchors_preset = 15
@@ -12,9 +13,14 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 50
+theme_override_constants/margin_left = 500
 theme_override_constants/margin_top = 50
 script = ExtResource("1_jtac6")
+
+[node name="Amalgamate" type="Sprite2D" parent="." unique_id=1474194036]
+position = Vector2(327, 551)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_ngth6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1958811515]
 layout_mode = 2

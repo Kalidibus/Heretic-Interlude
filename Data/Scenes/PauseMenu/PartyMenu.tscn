@@ -31,29 +31,30 @@ theme_override_constants/margin_top = 45
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1626625883]
+[node name="SkillsandEquip" type="VBoxContainer" parent="HBoxContainer" unique_id=1626625883]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1656357043]
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/SkillsandEquip" unique_id=1656357043]
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="SkillsButton" type="Button" parent="HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1999591487]
+[node name="SkillsButton" type="Button" parent="HBoxContainer/SkillsandEquip/HBoxContainer2" unique_id=1999591487]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme = ExtResource("2_dgqep")
 text = "Skills"
 
-[node name="EquipmentButton" type="Button" parent="HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1049608616]
+[node name="EquipmentButton" type="Button" parent="HBoxContainer/SkillsandEquip/HBoxContainer2" unique_id=1049608616]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme = ExtResource("2_dgqep")
 text = "Equipment"
 
-[node name="Holder" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1953464566]
+[node name="Holder" type="MarginContainer" parent="HBoxContainer/SkillsandEquip" unique_id=1953464566]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -61,8 +62,8 @@ size_flags_vertical = 3
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer/Holder" unique_id=1058528637]
+[node name="Panel" type="Panel" parent="HBoxContainer/SkillsandEquip/Holder" unique_id=1058528637]
 layout_mode = 2
 
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/HBoxContainer2/SkillsButton" to="." method="_on_skills_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/HBoxContainer2/EquipmentButton" to="." method="_on_equipment_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/SkillsandEquip/HBoxContainer2/SkillsButton" to="." method="_on_skills_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/SkillsandEquip/HBoxContainer2/EquipmentButton" to="." method="_on_equipment_button_pressed"]

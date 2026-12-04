@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cfnl4klgbq4bl"]
+
+[ext_resource type="Script" uid="uid://c313kayutpyqw" path="res://Scenes/InnShop/InnShopMenu.gd" id="1_vq0m6"]
+[ext_resource type="Texture2D" uid="uid://bqnnujxuhq3jf" path="res://Assets/NPCs/Amalgamate.png" id="2_ds4nb"]
+[ext_resource type="Texture2D" uid="uid://f8qvvoa8gywk" path="res://Assets/UI/Selector.png" id="3_bro2v"]
+[ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="4_wgxf4"]
+
+[node name="InnShopMenu" type="MarginContainer" unique_id=1121141750]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 500
+theme_override_constants/margin_top = 50
+script = ExtResource("1_vq0m6")
+
+[node name="Amalgamate" type="Sprite2D" parent="." unique_id=1474194036]
+position = Vector2(327, 551)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_ds4nb")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1958811515]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainMenu" type="VBoxContainer" parent="HBoxContainer" unique_id=1578546504]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MainMenu" unique_id=737184615]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_bro2v")
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MainMenu" unique_id=1094920115]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MainMenu" unique_id=1984082820]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MainMenu/HBoxContainer" unique_id=2022076473]
+layout_mode = 2
+
+[node name="RestButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1830534273]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_wgxf4")
+text = "Rest"
+
+[node name="SellButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1563272470]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_wgxf4")
+text = "Sell"
+
+[node name="ReturnButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=742265887]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_wgxf4")
+text = "Return to the Main Screen"
+
+[node name="BluePrintList" type="MarginContainer" parent="HBoxContainer" unique_id=219785759]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 80
+
+[node name="MenuContainer" type="VBoxContainer" parent="HBoxContainer/BluePrintList" unique_id=819323509]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/RestButton" to="." method="_on_rest_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

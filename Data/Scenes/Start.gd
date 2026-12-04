@@ -1,14 +1,6 @@
 extends MarginContainer
 
 func _ready():
-	#SaveandLoad.load_file()
-	
-	#DEBUG SECTION:
-	CharacterChanges.AddtoInventory(&"c0000", 15)
-	CharacterChanges.AddtoInventory(&"c0001", 15)
-	CharacterChanges.AddtoInventory(&"c0002", 15)
-	CharacterChanges.AddtoInventory(&"c0003", 15)
-	CharacterChanges.AddtoInventory(&"c0004", 15)
 	%Dungeon.grab_focus()
 
 func _on_StartButton_pressed():
@@ -74,3 +66,11 @@ func _on_button_pressed() -> void:
 
 func _on_refractory_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/ItemShop/ItemShopMenu.tscn")
+
+
+func _on_button_2_pressed() -> void:
+	CharacterChanges.AddtoInventory(&"c0000", 5)
+
+
+func _on_inn_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/InnShop/InnShopMenu.tscn")
