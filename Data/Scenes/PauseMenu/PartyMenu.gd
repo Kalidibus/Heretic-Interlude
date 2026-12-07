@@ -1,5 +1,7 @@
 extends MarginContainer
 
+signal added
+
 @onready var partyblock = preload("res://Scenes/PauseMenu/PartyBlock.tscn")
 @onready var skills_menu = preload("res://Scenes/PauseMenu/SkillsMenu.tscn")
 @onready var equip_menu = preload("res://Scenes/PauseMenu/EquipMenu.tscn")
@@ -12,13 +14,19 @@ var current_char: String
 func _ready() -> void:
 	await AddBlocks()
 	await LoadSkillsMenu()
-
+	
 	%SkillsButton.disabled = true
 	%EquipmentButton.disabled = false
 
 	FillCharInfo(PlayerData.party_order.front())
 	current_char = PlayerData.party_order.front()
-
+	
+	emit_signal(&"added")
+	
+func hide_buttons():
+	print("try to hide")
+	for n in %PartyBlockHolder.get_children():
+		n.hide_buttons()
 func AddBlocks():
 	for n in %PartyBlockHolder.get_children():
 		n.queue_free()
@@ -64,6 +72,7 @@ func AddBlocks():
 			
 		
 		%PartyBlockHolder.add_child(block)
+		print("added")
 	return
 
 func _on_skills_button_pressed() -> void:

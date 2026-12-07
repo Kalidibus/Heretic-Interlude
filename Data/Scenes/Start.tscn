@@ -94,6 +94,14 @@ offset_right = 639.0
 offset_bottom = 431.0
 text = "DEBUG [Get 15 dregs]"
 
+[node name="Button3" type="Button" parent="DebugMenu" unique_id=566225204]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 446.0
+offset_right = 648.0
+offset_bottom = 477.0
+text = "DEBUG [Get 15 dregs]"
+
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=195400426]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -207,6 +215,7 @@ mouse_filter = 2
 [connection signal="pressed" from="DebugMenu/StartButton" to="." method="_on_StartButton_pressed"]
 [connection signal="pressed" from="DebugMenu/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="DebugMenu/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="DebugMenu/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Dungeon" to="." method="_on_OptionsButton_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/HireButton" to="." method="_on_hire_button_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Refractory" to="." method="_on_refractory_pressed"]

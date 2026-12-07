@@ -17,9 +17,12 @@ func load_party():
 
 	var menu = load("res://Scenes/PauseMenu/PartyMenu.tscn")
 
-	var inst_menu = menu.instantiate()
+	var inst_menu = await menu.instantiate()
 	inst_menu.get_node("%SkillsandEquip").visible = false
 	%MenuContainer.add_child(inst_menu)
+
+	await Signal(inst_menu, &"added")
+	await inst_menu.hide_buttons()
 
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")

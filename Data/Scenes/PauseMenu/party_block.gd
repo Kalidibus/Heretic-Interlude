@@ -8,6 +8,12 @@ var charid
 func _ready() -> void:
 	pass
 
+func hide_buttons():
+	%PositionContainer.visible = false
+	%DirectionContainer.visible = false
+	%CharSelectButton.visible = false
+	%StatContainer.visible = false
+
 func _on_position_button_pressed() -> void:
 	if %PositionButton.text == "FRONT":
 		%PositionButton.text = "BACK"

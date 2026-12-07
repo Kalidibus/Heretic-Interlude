@@ -187,7 +187,17 @@ func show_total_loot(total_loot: Dictionary) -> void:
 		var item_name: String = item.item_name if item != null else str(item_id)
 		lines.append("%s x%d" % [item_name, total_loot[item_id]])
 
-	Globals.system_message("\n".join(lines))
+	#Globals.system_message("\n".join(lines))
+
+	var popup = load("res://Scenes/Global System/EndOfCombat.tscn")
+
+	var message = popup.instantiate()
+	message.load_party()
+	message.add_loot("\n".join(lines))
+	add_child(message)
+	message.focusOK()
+	await Signal(message, "confirmation")
+	remove_child(message)
 
 func lose():
 	Globals.system_message("Evil has managed to triumph. The Sea of Revalations overflows upon this earth unchecked")

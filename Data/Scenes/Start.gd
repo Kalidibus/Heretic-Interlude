@@ -80,3 +80,14 @@ func _on_inn_pressed() -> void:
 		Globals.system_message("Create a Party first.")
 	else:
 		get_tree().change_scene_to_file("res://Scenes/InnShop/InnShopMenu.tscn")
+
+
+func _on_button_3_pressed() -> void:
+	var popup = load("res://Scenes/Global System/EndOfCombat.tscn")
+
+	var message = popup.instantiate()
+	message.load_party()
+	add_child(message)
+	message.focusOK()
+	await Signal(message, "confirmation")
+	remove_child(message)

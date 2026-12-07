@@ -1,28 +1,17 @@
-res://Scenes/Start.tscn
+res://Scenes/Global System/EndOfCombat.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Scenes/Global System/Globals.gd
-res://PlayerData/PlayerData.gd
-res://Scenes/Battle Scenes/ActionQueue.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s005-naturalrevile.gd
-res://Scenes/Battle Scenes/Entity.gd
-res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s001-crimsonrush.gd
-res://Skills/Skill Files/Monster Skills/misalign-s01.gd
-res://Skills/Skill Files/Monster Skills/misalign-s02.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s05-felstorm.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s06-deepstorm.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s07-levinstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0007a-shieldtremor.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s08-infernalstorm.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/s10-gatheringstorm.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0014a-debilatio.gd
-res://Skills/Skill Files/Class Skills/Fortress/s0015a-shrapnelburst.gd
-res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s003-bladedvolley.gd
-res://Skills/SkillActions.gd
-res://Scenes/Guild/SkillVendor/SkillTreeMenu.gd
-res://Scenes/Dungeon/Player.gd
-res://Scenes/InnShop/InnShopMenu.gd
+res://Scenes/Global System/EndofCombat.gd
+res://Scenes/PauseMenu/PartyMenu.tscn
 res://Scenes/Battle Scenes/Combat.gd
+res://Scenes/Start.gd
+res://Scenes/Start.tscn
+res://Scenes/PauseMenu/party_block.gd
+res://Scenes/PauseMenu/PartyMenu.gd
+res://Scenes/PauseMenu/PartyBlock.tscn
+res://Scenes/InnShop/InnShopMenu.tscn
+res://Scenes/InnShop/InnShopMenu.gd
+res://Scenes/Battle Scenes/Combat.tscn
