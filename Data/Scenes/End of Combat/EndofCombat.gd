@@ -52,36 +52,46 @@ func _ready() -> void:
 	reward_XP()
 		
 func reward_XP() -> void:
+	var xp_reward: int = Globals.queuedxp
+
 	for n in PlayerData.party:
-		CharacterChanges.GainXP(n, Globals.queuedxp)
+		CharacterChanges.GainXP(n, xp_reward)
 
-	for n in %PartyContainer.get_children():
-		var xp_bar: Range = n.get_node("%XPBar")
-		var total_xp_to_gain: float = xp_bar.value + Globals.queuedxp
+	var party_members := %PartyContainer.get_children()
 
-		while total_xp_to_gain >= xp_bar.max_value:
-			var threshold: float = xp_bar.max_value
+	for i in party_members.size():
+		process_member_xp(party_members[i], xp_reward)
 
-			await animate_xp_segment(xp_bar, xp_bar.value, threshold, n)
-
-			total_xp_to_gain -= threshold
-			xp_bar.value = 0
-			xp_bar.max_value *= Globals.XP_LEVELLING_CURVE_MODIFIER
-
-			var current_level := int(n.get_node("%Lv").text)
-			n.get_node("%Lv").text = str(current_level + 1)
-
-		if total_xp_to_gain > 0:
-			await animate_xp_segment(
-				xp_bar,
-				xp_bar.value,
-				xp_bar.value + total_xp_to_gain,
-				n
-			)
-		
-		await get_tree().create_timer(0.2).timeout
+		if i < party_members.size() - 1:
+			await get_tree().create_timer(0.2).timeout
 
 	Globals.queuedxp = 0
+
+
+func process_member_xp(n: Node, xp_reward: int) -> void:
+	var xp_bar: Range = n.get_node("%XPBar")
+	var total_xp_to_gain: float = xp_bar.value + xp_reward
+
+	while total_xp_to_gain >= xp_bar.max_value:
+		var threshold: float = xp_bar.max_value
+
+		await animate_xp_segment(xp_bar, xp_bar.value, threshold, n)
+
+		total_xp_to_gain -= threshold
+		xp_bar.value = 0
+		xp_bar.max_value = int(xp_bar.max_value * Globals.XP_LEVELLING_CURVE_MODIFIER)
+
+		var current_level := int(n.get_node("%Lv").text)
+		n.get_node("%Lv").text = str(current_level + 1)
+		n.get_node("%XPtolevel").text = str(int(xp_bar.max_value))
+		
+	if total_xp_to_gain > 0:
+		await animate_xp_segment(
+			xp_bar,
+			xp_bar.value,
+			xp_bar.value + total_xp_to_gain,
+			n
+		)
 
 func add_loot():
 	if Globals.queuedloot.is_empty():

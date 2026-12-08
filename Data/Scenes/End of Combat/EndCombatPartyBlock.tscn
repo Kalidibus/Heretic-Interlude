@@ -10,6 +10,7 @@
 
 [node name="EndCombatPartyBlock" type="MarginContainer" unique_id=971432310]
 scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1340618766]
 layout_mode = 2

@@ -104,10 +104,10 @@ text = "DEBUG [popup end combat screen]"
 
 [node name="Button4" type="Button" parent="DebugMenu" unique_id=208298399]
 layout_mode = 0
-offset_left = 474.0
-offset_top = 446.0
-offset_right = 648.0
-offset_bottom = 477.0
+offset_left = 473.0
+offset_top = 501.0
+offset_right = 647.0
+offset_bottom = 532.0
 text = "DEBUG [fill party]"
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=195400426]
