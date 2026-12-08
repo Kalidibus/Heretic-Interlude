@@ -53,11 +53,13 @@ func RemovefromInventory(item: StringName , qty: int):
 func GainXP(charid, xp):
 	charid = str(charid)
 	PlayerData.party[charid]["xp"] += xp
+	PlayerData.party[charid]["totalxp"] += xp
 	LevelUpCheck(charid)
 
 func LoseXP(charid, xp):
 	charid = str(charid)
 	PlayerData.party[charid]["xp"] -= xp
+	PlayerData.party[charid]["totalxp"] -= xp
 
 func LevelUpCheck(charid):
 	var xp = PlayerData.party[charid]["xp"]
@@ -66,8 +68,9 @@ func LevelUpCheck(charid):
 
 	if xp >= xpneeded:
 		LevelUp(charid)
+		return true
 	else:
-		return
+		return false
 
 func LevelUp(charid):
 	var stats = PlayerData.party[charid]["stats"]
@@ -76,7 +79,10 @@ func LevelUp(charid):
 	#increase Level
 	PlayerData.party[charid]["level"] += 1 
 	#increase XP needed for next level
-	PlayerData.party[charid]["xpneeded"] = int(PlayerData.party[charid]["xpneeded"]*1.5)
+	PlayerData.party[charid]["xpneeded"] = int(PlayerData.party[charid]["xpneeded"]*Globals.XP_LEVELLING_CURVE_MODIFIER)
+	
+	#reset xp for next level
+	PlayerData.party[charid]["xp"] = 0
 	
 	#get Ruinous Citrine for skill upgrading
 	CharacterChanges.AddtoInventory(&"c0005", 1)
@@ -92,7 +98,7 @@ func LevelUp(charid):
 	
 	#check for multiple level ups in case of huge XP gain
 	LevelUpCheck(charid)
-	Globals.system_message(PlayerData.party[charid]["name"] + " has reached level " + str(PlayerData.party[charid]["level"]))
+	#Globals.system_message(PlayerData.party[charid]["name"] + " has reached level " + str(PlayerData.party[charid]["level"]))
 	
 
 func LearnSkill(character, skill_id, skill_level: int = 1):

@@ -86,3 +86,48 @@ func _on_button_3_pressed() -> void:
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
 	get_tree().change_scene_to_file("res://Scenes/Global System/EndOfCombat.tscn")
+
+
+func _on_button_4_pressed() -> void:
+	var newcharid
+	var user_entered_name = "Fortress"
+	var user_selected_job = "0"
+		
+	
+	#look at current roster. Look at the last Character ID created and add +1 for the new character. Checks for empty roster. 
+	if PlayerData.roster.size() == 0:
+		newcharid = 0
+	else:
+		newcharid = int(PlayerData.roster.keys()[-1]) + 1
+	
+	#main function to add the new character using the Character ID generated above.
+	PlayerData.roster[str(newcharid)] = {
+		"name" = str(user_entered_name),
+		"char_id" = str(newcharid),
+		"job_id" = str(user_selected_job),
+		"job_name" = JobDict.JobName(user_selected_job),
+		"level" = 1,
+		"row" = Entity.row_line.FRONT,
+		"xp" = 0,
+		"totalxp" = 0,
+		"xpneeded" = Globals.STARTING_XP_NEEDED,
+		"gear_statmods" = {},
+		"stats" = JobDict.Starting_Stats(user_selected_job),
+		"known_skills" = [],
+		"skill_levels" = {},
+		"equipment" = {
+		},
+		"status" = {},
+		"combatlabel" = null,
+		"combatnode" = null
+	}
+	#give starting equipment
+	CharacterChanges.add_equipment(newcharid, &"h0001", "roster")
+	CharacterChanges.add_equipment(newcharid, &"b0001", "roster")
+	CharacterChanges.add_equipment(newcharid, &"w0001", "roster")
+	CharacterChanges.AddtoInventory(&"c0005", 1)
+	var char_string = str(newcharid)
+	#PlayerData.party[char_string["char_id"]] = PlayerData.roster[char_string["char_id"]]
+	#PlayerData.party_order.append(char_string["char_id"])
+	#
+	#CharacterChanges.LearnSkill(PlayerData.party[char_string], &"s0002", 1)

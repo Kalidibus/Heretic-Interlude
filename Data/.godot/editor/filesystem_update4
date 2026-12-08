@@ -1,20 +1,13 @@
-res://Scenes/Global System/EndOfCombat.tscn
+res://Scenes/End of Combat/EndCombatPartyBlock.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Scenes/PauseMenu/PartyBlock.tscn
-res://Scenes/PauseMenu/party_block.gd
-res://Scenes/PauseMenu/PartyMenu.gd
-res://Scenes/End of Combat/EndCombatPartyBlock.tscn
-res://Scenes/Global System/EndofCombat.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Scenes/Global System/Globals.gd
-res://Scenes/Global System/SystemNotification.tscn
-res://Scenes/Start.tscn
-res://Scenes/Start.gd
 res://Scenes/End of Combat/EndOfCombat.tscn
-res://Skills/Skill Files/Class Skills/Fortress/s0004-vanguard.tres
-res://Skills/Skill Files/Class Skills/Fortress/s0004a-vanguard.gd
 res://Scenes/End of Combat/EndofCombat.gd
+res://PlayerData/CharacterChanges.gd
+res://Scenes/Guild/CharacterCreate.gd
+res://Scenes/Global System/Globals.gd
+res://Scenes/Start.gd
+res://Scenes/Start.tscn

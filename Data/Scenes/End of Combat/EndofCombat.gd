@@ -1,6 +1,5 @@
 extends MarginContainer
 
-var current_node
 
 func _ready() -> void:
 	for n in %PartyContainer.get_children():
@@ -16,10 +15,12 @@ func _ready() -> void:
 		block.get_node("%Class").text = char["job_name"]
 		block.get_node("%XP").text = str(char["xp"])
 		block.get_node("%XPtolevel").text = str(char["xpneeded"])
-		block.get_node("%Lv").text = "Lv. " + str(char["level"])
+		block.get_node("%Lv").text = str(char["level"])
 		block.get_node("%TextureRect").texture = load(JobDict.JobProfile(char["job_id"])) 
 		
-		
+		block.get_node("%XPBar").max_value = char["xpneeded"]
+		block.get_node("%XPBar").value = char["xp"]		
+
 		var HP = PlayerData.GetStat(n, Entity.stat.HP)
 		var HPmax = PlayerData.GetStat(n, Entity.stat.MAXHP)
 		var MP = PlayerData.GetStat(n, Entity.stat.MP)
@@ -31,8 +32,7 @@ func _ready() -> void:
 		block.get_node("%HPBar").value = HP
 		block.get_node("%MPBar").max_value = MPmax
 		block.get_node("%MPBar").value = MP
-		block.get_node("%XPBar").max_value = char["xpneeded"]
-		block.get_node("%XPBar").value = char["xp"]
+
 		
 		block.get_node("%STR_stat").text = str(PlayerData.GetStat(n, Entity.stat.STR))
 		block.get_node("%DEF_stat").text = str(PlayerData.GetStat(n, Entity.stat.DEF))
@@ -57,12 +57,28 @@ func reward_XP() -> void:
 
 	for n in %PartyContainer.get_children():
 		var xp_bar: Range = n.get_node("%XPBar")
-		var tween := create_tween()
+		var total_xp_to_gain: float = xp_bar.value + Globals.queuedxp
+
+		while total_xp_to_gain >= xp_bar.max_value:
+			var threshold: float = xp_bar.max_value
+
+			await animate_xp_segment(xp_bar, xp_bar.value, threshold, n)
+
+			total_xp_to_gain -= threshold
+			xp_bar.value = 0
+			xp_bar.max_value *= Globals.XP_LEVELLING_CURVE_MODIFIER
+
+			var current_level := int(n.get_node("%Lv").text)
+			n.get_node("%Lv").text = str(current_level + 1)
+
+		if total_xp_to_gain > 0:
+			await animate_xp_segment(
+				xp_bar,
+				xp_bar.value,
+				xp_bar.value + total_xp_to_gain,
+				n
+			)
 		
-		current_node = n
-		count_up_single(xp_bar.value, xp_bar.value + Globals.queuedxp)
-		
-		tween.tween_property(xp_bar, "value", xp_bar.value + Globals.queuedxp, 0.5)
 		await get_tree().create_timer(0.2).timeout
 
 	Globals.queuedxp = 0
@@ -99,17 +115,25 @@ func count_up(current_xp, xp_to_gain) -> void:
 		(current_xp + xp_to_gain),
 		0.5
 	)
-func count_up_single(current_xp, xp_to_gain) -> void:
+func animate_xp_segment(
+	xp_bar: Range,
+	from_xp: float,
+	to_xp: float,
+	current_node: Node
+) -> void:
 	var tween := create_tween()
+	tween.set_parallel()
 	tween.tween_method(
-		Callable(self, "_set_single_xp_number"),
-		current_xp,
-		(current_xp + xp_to_gain),
-		0.5
+		Callable(self, "_set_single_xp_number").bind(current_node),
+		from_xp,
+		to_xp,
+		0.25
 	)
+	tween.tween_property(xp_bar, "value", to_xp, 0.25)
+	await tween.finished
 
 func _set_xp_number(value: float) -> void:
 	%TotalXPNo.text = str(int(value))
 
-func _set_single_xp_number(value: float) -> void:
+func _set_single_xp_number(value: float, current_node: Node) -> void:
 	current_node.get_node("%XP").text = str(int(value))
