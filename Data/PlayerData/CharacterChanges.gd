@@ -78,11 +78,12 @@ func LevelUp(charid):
 	
 	#increase Level
 	PlayerData.party[charid]["level"] += 1 
+	#reset xp for next level
+	PlayerData.party[charid]["xp"] = int(PlayerData.party[charid]["totalxp"]) - int(PlayerData.party[charid]["xpneeded"])
 	#increase XP needed for next level
 	PlayerData.party[charid]["xpneeded"] = int(PlayerData.party[charid]["xpneeded"]*Globals.XP_LEVELLING_CURVE_MODIFIER)
 	
-	#reset xp for next level
-	PlayerData.party[charid]["xp"] = 0
+
 	
 	#get Ruinous Citrine for skill upgrading
 	CharacterChanges.AddtoInventory(&"c0005", 1)

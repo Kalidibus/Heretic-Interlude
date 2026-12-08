@@ -1,10 +1,8 @@
-res://Scenes/Start.tscn
+res://Scenes/End of Combat/EndOfCombat.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Scenes/Start.gd
-res://Scenes/End of Combat/EndCombatPartyBlock.tscn
 res://Scenes/End of Combat/EndofCombat.gd
-res://Scenes/End of Combat/EndOfCombat.tscn
+res://PlayerData/CharacterChanges.gd

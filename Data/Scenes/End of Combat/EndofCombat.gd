@@ -1,5 +1,8 @@
 extends MarginContainer
 
+var UNCOMMON_ITEM_COLOUR: Color = Color("0c7fa2ff")
+var RARE_ITEM_COLOUR: Color = Color("d87138ff")
+var LEGENDARY_ITEM_COLOUR: Color = Color("f660ffff")
 
 func _ready() -> void:
 	for n in %PartyContainer.get_children():
@@ -94,17 +97,34 @@ func process_member_xp(n: Node, xp_reward: int) -> void:
 		)
 
 func add_loot():
+	#adds all loot from last battle to the end of combat screen
 	if Globals.queuedloot.is_empty():
 		Globals.system_message("Nothing Found...")
 		return
 
 	var lines: PackedStringArray = ["CLAIMED:"]
 
-	for item_id: StringName in Globals.queuedloot:
+	#sort items by rarity so they get displayed in descending order with rarest stuff on top.
+	var sorted_items: Array = Globals.queuedloot.keys()
+	sorted_items.sort_custom(func(a, b):
+		return ItemDict.items_by_id.get(a).item_rarity > ItemDict.items_by_id.get(b).item_rarity
+	)
+
+	for item_id: StringName in sorted_items:
 		var item: ItemClass = ItemDict.get_item(item_id)
 		var item_name: String = item.item_name if item != null else str(item_id)
-		lines.append("%s x%d" % [item_name, Globals.queuedloot[item_id]])
-	%LootText.text = "\n".join(lines)
+		var label = Label.new()
+		label.text = "%s x%d" % [item_name, Globals.queuedloot[item_id]]
+		
+		#assign colour based on item rarity
+		if item.item_rarity == ItemClass.rarity.uncommon:
+			label.add_theme_color_override("font_color", UNCOMMON_ITEM_COLOUR)
+		elif item.item_rarity == ItemClass.rarity.rare:
+			label.add_theme_color_override("font_color", RARE_ITEM_COLOUR)
+		elif item.item_rarity == ItemClass.rarity.legendary:
+			label.add_theme_color_override("font_color", LEGENDARY_ITEM_COLOUR)
+	
+		%LootContainer.add_child(label)
 	
 	Globals.queuedloot = {}
 

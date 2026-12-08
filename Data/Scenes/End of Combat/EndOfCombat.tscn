@@ -116,36 +116,18 @@ theme_override_constants/margin_bottom = 20
 [node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=1808740024]
 layout_mode = 2
 
-[node name="LootText" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=591378654]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=349127653]
+layout_mode = 2
+
+[node name="LootText" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=591378654]
 unique_name_in_owner = true
 layout_mode = 2
-text = "CLAIMED:"
+text = "CLAIMED:
+"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=819062921]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=1974566927]
-layout_mode = 2
-
-[node name="LootContainer1" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=280231663]
+[node name="LootContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=1926447004]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="LootContainer2" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=1773832950]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="LootContainer3" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=1994140211]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="LootContainer4" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=1639100072]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2044293509]
 layout_mode = 2
