@@ -27,6 +27,12 @@ func hide_buttons():
 	print("try to hide")
 	for n in %PartyBlockHolder.get_children():
 		n.hide_buttons()
+
+func configure_for_endofcombat_screen():
+	for n in %PartyBlockHolder.get_children():
+
+		n.hide_buttons()
+
 func AddBlocks():
 	for n in %PartyBlockHolder.get_children():
 		n.queue_free()

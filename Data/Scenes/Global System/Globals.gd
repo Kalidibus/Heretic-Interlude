@@ -18,6 +18,9 @@ const XP_MODIFIER: float = 0.5
 var mappos
 var maprotation
 
+var queuedloot: Dictionary = {}
+var queuedxp: int = 0
+
 var roster = {}
 var party = {}
 var inventory = {}
@@ -30,6 +33,15 @@ func system_message(text):
 	message.focusOK()
 	await Signal(message, "confirmation")
 	remove_child(message)
+
+func system_message_no_button(text: String, timer: float):
+
+	var message = popup.instantiate()
+	message.set_text(text)
+	message.get_node("%Button").visible = false
+	add_child(message)
+	await get_tree().create_timer(timer).timeout
+	message.queue_free()
 
 func system_message_choice(text, selection1, selection2):
 

@@ -1,0 +1,309 @@
+[gd_scene format=3 uid="uid://20qpql5mflrs"]
+
+[ext_resource type="Texture2D" uid="uid://coaxx58modqde" path="res://Assets/Classes/Fortress/Fortress-profile.png" id="2_6danp"]
+[ext_resource type="Texture2D" uid="uid://drac0yxtmd00b" path="res://Assets/UI/bar_under.png" id="3_bpo8m"]
+[ext_resource type="Texture2D" uid="uid://cnvglr0j77jl6" path="res://Assets/UI/HP_bar_progress.png" id="4_0vr8o"]
+[ext_resource type="Texture2D" uid="uid://ctuysxolgbjs3" path="res://Assets/UI/XP_bar_progress.png" id="5_4wdvd"]
+[ext_resource type="Texture2D" uid="uid://daiq7i2a0xvoq" path="res://Assets/UI/MP_bar_progress.png" id="5_ue6sj"]
+
+[sub_resource type="Theme" id="Theme_a4g7p"]
+
+[node name="EndCombatPartyBlock" type="MarginContainer" unique_id=971432310]
+scale = Vector2(0.5, 0.5)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1340618766]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1770256287]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer" unique_id=1557826742]
+layout_mode = 2
+
+[node name="MainContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer" unique_id=833833939]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer" unique_id=1683267979]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer" unique_id=436466357]
+clip_contents = true
+layout_mode = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/VBoxContainer" unique_id=199237485]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_a4g7p")
+text = "Kalidibus"
+
+[node name="Class" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/VBoxContainer" unique_id=828858959]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_a4g7p")
+text = "Fortress"
+
+[node name="Lv" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/VBoxContainer" unique_id=615709100]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_a4g7p")
+text = "Lv. 2"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer" unique_id=729791512]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer" unique_id=1104220094]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("2_6danp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer" unique_id=644350529]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1406506773]
+custom_minimum_size = Vector2(550, 0)
+custom_maximum_size = Vector2(550, -1)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=744214285]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69803923, 1, 0.67058825, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "HP: "
+
+[node name="HP" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1611484786]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.698247, 1, 0.671603, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "120/137"
+
+[node name="HPBar" type="TextureProgressBar" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1031008138]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+value = 70.0
+texture_under = ExtResource("3_bpo8m")
+texture_progress = ExtResource("4_0vr8o")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1348566665]
+custom_minimum_size = Vector2(550, 0)
+custom_maximum_size = Vector2(550, -1)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=158627161]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7647059, 0.9882353, 1)
+text = "MP: "
+
+[node name="MP" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1548017589]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.766612, 0.989244, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "68/90"
+
+[node name="MPBar" type="TextureProgressBar" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1662659356]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+value = 60.0
+stretch_margin_left = 50
+stretch_margin_top = 20
+stretch_margin_right = 50
+stretch_margin_bottom = 20
+texture_under = ExtResource("3_bpo8m")
+texture_progress = ExtResource("5_ue6sj")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=305142754]
+custom_minimum_size = Vector2(550, 0)
+custom_maximum_size = Vector2(550, -1)
+layout_mode = 2
+
+[node name="start" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1676940578]
+layout_mode = 2
+text = "XP: "
+
+[node name="XP" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1224232189]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+text = "999"
+vertical_alignment = 2
+
+[node name="div" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=658105829]
+layout_mode = 2
+text = "/"
+
+[node name="XPtolevel" type="Label" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=88414055]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+text = "1000"
+vertical_alignment = 2
+
+[node name="XPBar" type="TextureProgressBar" parent="HBoxContainer/MarginContainer/MainContainer/HBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1075289599]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+value = 60.0
+texture_under = ExtResource("3_bpo8m")
+texture_progress = ExtResource("5_4wdvd")
+
+[node name="StatContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1035930712]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Panel" type="Panel" parent="HBoxContainer/StatContainer" unique_id=1112757832]
+layout_mode = 2
+
+[node name="HBoxContainer" type="MarginContainer" parent="HBoxContainer/StatContainer" unique_id=928664130]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Stats" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer" unique_id=925768322]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats" unique_id=722271742]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4" unique_id=1429592657]
+visible = false
+layout_mode = 2
+
+[node name="HP" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/VBoxContainer" unique_id=879856774]
+layout_mode = 2
+text = "HP:"
+
+[node name="HP_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/VBoxContainer" unique_id=125937217]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5000"
+
+[node name="VBoxContainer2" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4" unique_id=691727471]
+visible = false
+layout_mode = 2
+
+[node name="MP" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/VBoxContainer2" unique_id=979494931]
+layout_mode = 2
+text = "MP:"
+
+[node name="MP_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/VBoxContainer2" unique_id=102806220]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5000"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4" unique_id=1450143079]
+layout_mode = 2
+
+[node name="STR" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer" unique_id=857035397]
+layout_mode = 2
+text = "Strength:"
+
+[node name="STR_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer" unique_id=252268321]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4" unique_id=1846142063]
+layout_mode = 2
+
+[node name="DEF" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer2" unique_id=704888854]
+layout_mode = 2
+text = "Defense:"
+
+[node name="DEF_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer2" unique_id=1870011068]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4" unique_id=337417265]
+layout_mode = 2
+
+[node name="INT" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer3" unique_id=213479290]
+layout_mode = 2
+text = "Intelligence:"
+
+[node name="INT_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer3" unique_id=249600493]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4" unique_id=529811052]
+layout_mode = 2
+
+[node name="FTH" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer4" unique_id=441264471]
+layout_mode = 2
+text = "Faith:"
+
+[node name="FTH_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer4/HBoxContainer4" unique_id=2135634365]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats" unique_id=1052361902]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3" unique_id=427855620]
+layout_mode = 2
+
+[node name="RES" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3/HBoxContainer5" unique_id=199518961]
+layout_mode = 2
+text = "Resistance:"
+
+[node name="RES_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3/HBoxContainer5" unique_id=2112870773]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3" unique_id=880228931]
+layout_mode = 2
+
+[node name="EVD" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3/HBoxContainer6" unique_id=183250525]
+layout_mode = 2
+text = "Evasion:"
+
+[node name="EVD_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3/HBoxContainer6" unique_id=1344340472]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+
+[node name="HBoxContainer7" type="HBoxContainer" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3" unique_id=357074948]
+layout_mode = 2
+
+[node name="SPD" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3/HBoxContainer7" unique_id=1000483458]
+layout_mode = 2
+text = "Speed:"
+
+[node name="SPD_stat" type="Label" parent="HBoxContainer/StatContainer/HBoxContainer/Stats/VBoxContainer3/HBoxContainer7" unique_id=688703183]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"

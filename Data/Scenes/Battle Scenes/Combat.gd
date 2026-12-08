@@ -150,17 +150,14 @@ func win():
 			total_loot[item_id] = total_loot.get(item_id, 0) + quantity
 			CharacterChanges.AddtoInventory(item_id, quantity)
 			
-	#Gain XP
+	#Calculate XP to gain. Queue it in Globals, and display / reward it in the end of combat screen.
 	var total_xp :int = 0
 	for n in %Enemies.get_children():
 		total_xp += n.reward_xp
-		
-	total_xp = int(total_xp * Globals.XP_MODIFIER)
-		
-	for n in PlayerData.party:
-		CharacterChanges.GainXP(n, total_xp)
 	
-	show_total_loot(total_loot)
+	#queue up to handle on the end of combat screen
+	Globals.queuedxp = int(total_xp * Globals.XP_MODIFIER)
+	Globals.queuedloot = total_loot
 	
 	#Update MP / HP
 	for n in PlayerData.party:
@@ -168,12 +165,14 @@ func win():
 			if node.charid == n: 
 				PlayerData.party[n]["stats"] = node.stats
 				PlayerData.party[n]["row"] = node.row
+
+	await Globals.system_message_no_button("MANIFESTATIONS SLAIN", 2.5)
 	
-	await get_tree().create_timer(2.5).timeout
 	SaveandLoad.autosave()
+	
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
-	get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+	get_tree().change_scene_to_file("res://Scenes/End of Combat/EndOfCombat.tscn")
 
 func show_total_loot(total_loot: Dictionary) -> void:
 	if total_loot.is_empty():
@@ -189,15 +188,6 @@ func show_total_loot(total_loot: Dictionary) -> void:
 
 	#Globals.system_message("\n".join(lines))
 
-	var popup = load("res://Scenes/Global System/EndOfCombat.tscn")
-
-	var message = popup.instantiate()
-	message.load_party()
-	message.add_loot("\n".join(lines))
-	add_child(message)
-	message.focusOK()
-	await Signal(message, "confirmation")
-	remove_child(message)
 
 func lose():
 	Globals.system_message("Evil has managed to triumph. The Sea of Revalations overflows upon this earth unchecked")

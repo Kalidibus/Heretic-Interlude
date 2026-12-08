@@ -5,13 +5,12 @@
 [resource]
 script = ExtResource("1_7j1wa")
 skill_id = &"s0004"
+skill_action = &"s0004a"
 skill_name = "Vanguard"
+skill_book = 3
 skill_description = "A savage blow with both shields. Deals high impact damage scaling with DEF"
 skill_type = 1
 skill_target = 1
-skill_action = &"s0004a"
-skill_max_level = 5
-skill_mp_cost = 40
-skill_mp_level_scaling = 1.0
-skill_book = 3
+skill_mp_cost = 1
+skill_general_modifier = 10.0
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

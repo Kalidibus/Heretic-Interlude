@@ -1,7 +1,7 @@
 extends MarginContainer
 
 func _ready() -> void:
-	load_party()
+	await load_party()
 	%ReturnButton.grab_focus()
 
 func InnCost():

@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://doc2clwn3w1m4"]
+
+[ext_resource type="Script" uid="uid://tlke4r4l1onl" path="res://Scenes/End of Combat/EndofCombat.gd" id="1_vfr6l"]
+[ext_resource type="PackedScene" uid="uid://20qpql5mflrs" path="res://Scenes/End of Combat/EndCombatPartyBlock.tscn" id="2_5song"]
+[ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="3_801uj"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5yxjf"]
+
+[node name="EndofCombat" type="MarginContainer" unique_id=1056212448]
+z_index = 99
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vfr6l")
+
+[node name="MainBackground" type="Panel" parent="." unique_id=1157665883]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1477119220]
+modulate = Color(0.052565932, 0.06820959, 0.07033836, 1)
+show_behind_parent = true
+layout_mode = 2
+texture = SubResource("CanvasTexture_5yxjf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1062680574]
+layout_mode = 2
+
+[node name="PartyXPSection" type="MarginContainer" parent="HBoxContainer" unique_id=1325950753]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PartyContainer" type="VBoxContainer" parent="HBoxContainer/PartyXPSection" unique_id=2029935301]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="EndCombatPartyBlock" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=971432310 instance=ExtResource("2_5song")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock2" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=2001268954 instance=ExtResource("2_5song")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock3" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=952082025 instance=ExtResource("2_5song")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock4" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=1242817848 instance=ExtResource("2_5song")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock5" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=1547227603 instance=ExtResource("2_5song")]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1637768436]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=17953304]
+layout_mode = 2
+
+[node name="Header" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1418895771]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header" unique_id=2023923910]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header" unique_id=1207511702]
+layout_mode = 2
+
+[node name="Results" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer" unique_id=1122728789]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_801uj")
+text = "RESULTS"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer" unique_id=151405450]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Container" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer" unique_id=261504925]
+layout_mode = 2
+theme = ExtResource("3_801uj")
+
+[node name="Label2" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer" unique_id=594472329]
+layout_mode = 2
+theme = ExtResource("3_801uj")
+alignment = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer/Label2" unique_id=756345197]
+layout_mode = 2
+text = "Total XP"
+
+[node name="TotalXPNo" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer/Label2" unique_id=1722218872]
+unique_name_in_owner = true
+layout_mode = 2
+text = "30000"
+
+[node name="LootSection" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=510308157]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=1808740024]
+layout_mode = 2
+
+[node name="LootText" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=591378654]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CLAIMED:"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=819062921]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=1974566927]
+layout_mode = 2
+
+[node name="LootContainer1" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=280231663]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LootContainer2" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=1773832950]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LootContainer3" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=1994140211]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LootContainer4" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer/HBoxContainer" unique_id=1639100072]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2044293509]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ConfirmButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer" unique_id=1442852664]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("3_801uj")
+text = "CONFIRM"
+
+[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
