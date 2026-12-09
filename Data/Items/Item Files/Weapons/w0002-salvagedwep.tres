@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://cjms4nc0ydaxx"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_srgaa"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_mwqpm"]
+
+[resource]
+script = ExtResource("2_mwqpm")
+item_id = &"w0001"
+item_slot = 3
+item_name = "Corroded Stick"
+description = "A blade recovered amidst the detritus of the shattered 13th Wall. In poor shape, but it's initial forging was sturdy, and it will hold for a time."
+sell_value = 2
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

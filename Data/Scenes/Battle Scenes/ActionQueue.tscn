@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://dq0m1wwyi6ndv"]
 
-[ext_resource type="Script" path="res://Scenes/Battle Scenes/ActionQueue.gd" id="1"]
+[ext_resource type="Script" uid="uid://d01s3ypqdl0gl" path="res://Scenes/Battle Scenes/ActionQueue.gd" id="1"]
 
-[node name="ActionQueue" type="Node"]
-script = ExtResource( 1 )
+[node name="ActionQueue" type="Node" unique_id=413914551]
+script = ExtResource("1")

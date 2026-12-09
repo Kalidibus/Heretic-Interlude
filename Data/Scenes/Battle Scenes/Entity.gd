@@ -293,8 +293,9 @@ func Damage(attack_target, damage_calc, dtype):
 	if action_result.crit_damage > 1: action_result.crit = true
 	
 	if not action_result.missed:
-		action_result.damage = attack_target.take_damage(damage_calc * action_result.crit_damage, dtype)
 		emit_signal("attacked", attack_target, self, action_result.damage, dtype) # used for UI shake etc
+		action_result.damage = attack_target.take_damage(damage_calc * action_result.crit_damage, dtype)
+
 	
 	await Combat.AurasCheck(action_result)
 	return action_result
@@ -347,7 +348,9 @@ func CloseTurn():
 func dies():
 	if enemy == true:
 		dead = true
+		await combatlabel.dissolve()
 		combatlabel.visible = false
+
 	else:
 		dead = true
 		status = []

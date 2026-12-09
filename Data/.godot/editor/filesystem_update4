@@ -6,3 +6,13 @@ res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Scenes/End of Combat/EndofCombat.gd
 res://PlayerData/CharacterChanges.gd
+res://Scenes/Global System/Globals.gd
+res://Items/Item Files/Weapons/w0002-salvagedwep.tres
+res://Scenes/ItemShop/UnlockGUIBox.tscn
+res://Scenes/ItemShop/UnlockGuiBox.gd
+res://Shaders/breathing.gdshader
+res://Scenes/Battle Scenes/UI/EnemyBlock.gd
+res://Shaders/dissolve.gdshader
+res://Scenes/Battle Scenes/Entity.gd
+res://Scenes/Global System/SystemNotification.tscn
+res://Scenes/Battle Scenes/ActionQueue.tscn

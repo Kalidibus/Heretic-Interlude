@@ -13,8 +13,8 @@ const ENCOUNTER_RATE = 5 #higher is more encounters
 const BASE_MISS_CHANCE = 10 #higher is fighters miss more often.
 const ROLL_COUNT = 2 #the base number of times the enemy loot table is rolled on.
 const BASE_INN_COST: float = 10
-const XP_MODIFIER: float = 5  #0.5
-const XP_LEVELLING_CURVE_MODIFIER: float = 1.2
+const XP_MODIFIER: float = 1  #0.5 #A higher number means XP is gained faster
+const XP_LEVELLING_CURVE_MODIFIER: float = 1.2 #A higher number means XP required for each next level increases more drastically.
 const STARTING_XP_NEEDED: int = 100
 
 var mappos
