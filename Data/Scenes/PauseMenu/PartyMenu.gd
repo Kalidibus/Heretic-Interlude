@@ -24,7 +24,6 @@ func _ready() -> void:
 	emit_signal(&"added")
 	
 func hide_buttons():
-	print("try to hide")
 	for n in %PartyBlockHolder.get_children():
 		n.hide_buttons()
 
@@ -78,7 +77,6 @@ func AddBlocks():
 			
 		
 		%PartyBlockHolder.add_child(block)
-		print("added")
 	return
 
 func _on_skills_button_pressed() -> void:

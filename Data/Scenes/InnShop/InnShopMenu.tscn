@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bqnnujxuhq3jf" path="res://Assets/NPCs/Amalgamate.png" id="2_ds4nb"]
 [ext_resource type="Texture2D" uid="uid://f8qvvoa8gywk" path="res://Assets/UI/Selector.png" id="3_bro2v"]
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="4_wgxf4"]
+[ext_resource type="PackedScene" uid="uid://20qpql5mflrs" path="res://Scenes/End of Combat/EndCombatPartyBlock.tscn" id="5_0wjsj"]
 
 [node name="InnShopMenu" type="MarginContainer" unique_id=1121141750]
 anchors_preset = 15
@@ -67,10 +68,31 @@ text = "Return to the Main Screen"
 [node name="BluePrintList" type="MarginContainer" parent="HBoxContainer" unique_id=219785759]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/margin_top = 80
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 130
+theme_override_constants/margin_right = 150
+
+[node name="Panel" type="Panel" parent="HBoxContainer/BluePrintList" unique_id=1832269435]
+modulate = Color(0.26985395, 0.061212137, 0.031457826, 1)
+layout_mode = 2
 
 [node name="MenuContainer" type="VBoxContainer" parent="HBoxContainer/BluePrintList" unique_id=819323509]
 unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EndCombatPartyBlock" parent="HBoxContainer/BluePrintList/MenuContainer" unique_id=971432310 instance=ExtResource("5_0wjsj")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock2" parent="HBoxContainer/BluePrintList/MenuContainer" unique_id=634191982 instance=ExtResource("5_0wjsj")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock3" parent="HBoxContainer/BluePrintList/MenuContainer" unique_id=353789390 instance=ExtResource("5_0wjsj")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock4" parent="HBoxContainer/BluePrintList/MenuContainer" unique_id=17083118 instance=ExtResource("5_0wjsj")]
+layout_mode = 2
+
+[node name="EndCombatPartyBlock5" parent="HBoxContainer/BluePrintList/MenuContainer" unique_id=44736485 instance=ExtResource("5_0wjsj")]
 layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/RestButton" to="." method="_on_rest_button_pressed"]

@@ -37,7 +37,7 @@ func _on_blueprint_button_pressed(item: ItemClass) -> void:
 		var owned_qty: int = PlayerData.GetInvItemQty(ingredient_id)
 
 		if owned_qty < required_qty:
-			print("Not enough ", ingredient_id, ": need ", required_qty, ", have ", owned_qty)
+			Globals.system_message("Not enough " + str(ingredient_id) + ": need " + str(required_qty) + ", have " + str(owned_qty))
 			return
 
 	# All requirements are available; consume them.

@@ -13,6 +13,7 @@ item_slot = 8
 item_name = "Ring of Gentle Repose"
 description = "A small copper band. Lovingly hand wrought by a gemsmith of no renown. It's soft metal dents easily, but still holds a modest heat that is comforting to you. 
 Unique Ability: Gentle Repose - A meager heal for an individual ally. "
+item_rarity = 2
 granted_ability_ids = Dictionary[ExtResource("1_gyeq1"), int]({
 ExtResource("2_27k2y"): 1
 })

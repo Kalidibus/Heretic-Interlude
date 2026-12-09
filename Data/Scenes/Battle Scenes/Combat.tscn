@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ktubc2fyxeev"]
 
-[ext_resource type="PackedScene" path="res://Scenes/Battle Scenes/ActionQueue.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://dq0m1wwyi6ndv" path="res://Scenes/Battle Scenes/ActionQueue.tscn" id="1"]
 [ext_resource type="Script" uid="uid://bnjpqpi0cp6fd" path="res://Scenes/Battle Scenes/UI/CombatGUI.gd" id="2"]
 [ext_resource type="Script" uid="uid://cl51q20bhdv6r" path="res://Scenes/Battle Scenes/signal_bus.gd" id="3_j1whk"]
 [ext_resource type="Script" uid="uid://2fj57vwrhuih" path="res://Scenes/Battle Scenes/UI/battle_log_scroll_cont.gd" id="3_sdkss"]

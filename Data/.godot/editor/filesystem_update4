@@ -16,3 +16,21 @@ res://Shaders/dissolve.gdshader
 res://Scenes/Battle Scenes/Entity.gd
 res://Scenes/Global System/SystemNotification.tscn
 res://Scenes/Battle Scenes/ActionQueue.tscn
+res://Enemies/Arid/Regular/mon_pylon.gd
+res://Skills/Skill Files/Monster Skills/misalign-s02.gd
+res://Scenes/Start.gd
+res://Scenes/Start.tscn
+res://Scenes/QuestSelect.gd
+res://Scenes/QuestSelect.tscn
+res://Scenes/PauseMenu/EquipMenu.tscn
+res://Scenes/Global System/quest_manager.gd
+res://Scenes/Battle Scenes/Combat.tscn
+res://Scenes/Battle Scenes/Combat.gd
+res://Scenes/PauseMenu/PauseMenu.tscn
+res://Scenes/PauseMenu/PauseMenu.gd
+res://Scenes/PauseMenu/PartyMenu.gd
+res://Scenes/PauseMenu/EquipmentBlock.gd
+res://Scenes/ItemShop/ItemShopMenu.gd
+res://Scenes/InnShop/InnShopMenu.gd
+res://Items/Item Files/Rings/r0001-gentlerepose.tres
+res://Scenes/InnShop/InnShopMenu.tscn

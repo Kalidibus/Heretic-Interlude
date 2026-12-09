@@ -8,21 +8,44 @@ func InnCost():
 	var costmod = 0
 	for n in PlayerData.party:
 		costmod += PlayerData.party[n]["level"]
-		print(costmod)
 	return  int(Globals.BASE_INN_COST * costmod)
 
 func load_party():
 	for n in %MenuContainer.get_children():
 		n.queue_free()
 
-	var menu = load("res://Scenes/PauseMenu/PartyMenu.tscn")
+	var partyblock = load("res://Scenes/End of Combat/EndCombatPartyBlock.tscn")
+	
+	for n in PlayerData.party_order:
+		var char = PlayerData.party[n]
+		var block = partyblock.instantiate()
+		
+		block.get_node("%Name").text = char["name"]
+		block.get_node("%Class").text = char["job_name"]
+		block.get_node("%XP").text = str(char["xp"])
+		block.get_node("%XPtolevel").text = str(char["xpneeded"])
+		block.get_node("%Lv").text = str(char["level"])
+		block.get_node("%TextureRect").texture = load(JobDict.JobProfile(char["job_id"])) 
+		
+		block.get_node("%XPBar").max_value = char["xpneeded"]
+		block.get_node("%XPBar").value = char["xp"]		
 
-	var inst_menu = await menu.instantiate()
-	inst_menu.get_node("%SkillsandEquip").visible = false
-	%MenuContainer.add_child(inst_menu)
+		var HP = PlayerData.GetStat(n, Entity.stat.HP)
+		var HPmax = PlayerData.GetStat(n, Entity.stat.MAXHP)
+		var MP = PlayerData.GetStat(n, Entity.stat.MP)
+		var MPmax = PlayerData.GetStat(n, Entity.stat.MAXMP)
+		
+		block.get_node("%HP").text = str(HP) + "/" + str(HPmax)
+		block.get_node("%MP").text = str(MP) + "/" + str(MPmax)
+		block.get_node("%HPBar").max_value = HPmax
+		block.get_node("%HPBar").value = HP
+		block.get_node("%MPBar").max_value = MPmax
+		block.get_node("%MPBar").value = MP
+		
+		block.get_node("%StatContainer").visible = false
+		
+		%MenuContainer.add_child(block)
 
-	await Signal(inst_menu, &"added")
-	await inst_menu.hide_buttons()
 
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")

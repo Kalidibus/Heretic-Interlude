@@ -1,10 +1,10 @@
+Panel
+Label
 VBoxContainer
 HBoxContainer
-Label
 MarginContainer
 Control
 Button
-Panel
 Container
 ScrollContainer
 PopupMenu

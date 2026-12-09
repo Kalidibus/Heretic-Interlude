@@ -44,7 +44,6 @@ func _on_eqp_button_pressed() -> void:
 	item_popup.clear()
 	matching_items.clear()
 
-	print(PlayerData.inventory)
 	for item in PlayerData.inventory:
 	
 

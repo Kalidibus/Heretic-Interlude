@@ -17,9 +17,7 @@ func _on_OptionsButton_pressed():
 		Globals.system_message("Party has not yet been created")
 		return
 	else: 
-		TransitionScreen.transition()
-		await TransitionScreen.on_transition_finished
-		get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+		get_tree().change_scene_to_file("res://Scenes/QuestSelect.tscn")
 
 func _on_QuitButton_pressed():
 	var choice = await Globals.system_message_choice("Do you wish to save your game before quitting?", "Yes", "No")
@@ -62,7 +60,6 @@ func _on_button_pressed() -> void:
 	CharacterChanges.AddtoInventory(&"bp0001b-dancer", 1)
 	CharacterChanges.AddtoInventory(&"bp0001c-dancer", 1)
 	CharacterChanges.AddtoInventory(&"bp0001d-dancer", 1)
-	print(PlayerData.inventory)
 
 func _on_refractory_pressed() -> void:
 	if PlayerData.party.is_empty():

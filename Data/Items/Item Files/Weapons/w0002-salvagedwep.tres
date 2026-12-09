@@ -5,9 +5,13 @@
 
 [resource]
 script = ExtResource("2_mwqpm")
-item_id = &"w0001"
+item_id = &"w0002"
 item_slot = 3
 item_name = "Corroded Stick"
 description = "A blade recovered amidst the detritus of the shattered 13th Wall. In poor shape, but it's initial forging was sturdy, and it will hold for a time."
 sell_value = 2
+stat_modifiers = Dictionary[int, int]({
+4: 2,
+6: 2
+})
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

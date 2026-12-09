@@ -16,12 +16,16 @@ const BASE_INN_COST: float = 10
 const XP_MODIFIER: float = 1  #0.5 #A higher number means XP is gained faster
 const XP_LEVELLING_CURVE_MODIFIER: float = 1.2 #A higher number means XP required for each next level increases more drastically.
 const STARTING_XP_NEEDED: int = 100
+const BONUSXPMODIFIER: float = 0.2 # additional XP at the end of a mission. higher number is more bonus XP
 
 var mappos
 var maprotation
 
 var queuedloot: Dictionary = {}
 var queuedxp: int = 0
+
+var missionloot: Dictionary = {}
+var missionbonusxp: int = 0
 
 var roster = {}
 var party = {}

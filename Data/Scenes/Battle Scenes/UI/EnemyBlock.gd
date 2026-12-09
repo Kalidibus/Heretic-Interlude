@@ -46,12 +46,10 @@ func dissolve() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = DEATH_SHADER
 	$Sprite2D.material = material
-	print("trying to dissolve")
 	var tween := create_tween()
 	tween.tween_method(
 		func(value: float) -> void:
-			material.set_shader_parameter("progress", value)
-			print("strength: ", value),
+			material.set_shader_parameter("progress", value),
 		0.0,
 		1.0,
 		0.5

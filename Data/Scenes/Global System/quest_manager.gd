@@ -2,13 +2,15 @@ extends Node
 
 enum quest {TITLE, DESC, NEEDED_TEXT, NEEDED_QTY}
 
-enum quest_type {NONE, COMPLETE, EXTERMINATE_3, EXTERMINATE_5, ASSISSINATE_MAW}
+enum quest_type {NONE, COMPLETE, EXTERMINATE_1, EXTERMINATE_3, EXTERMINATE_5, ASSISSINATE_MAW}
 
-var active_quest: quest_type = quest_type.EXTERMINATE_3
+var active_quest: quest_type = quest_type.NONE
+var previous_quest: quest_type = quest_type.NONE
 
 var quest_dictionary : Dictionary = {
 	quest_type.NONE: {quest.TITLE: "N/A", quest.DESC: "No active Quests.", quest.NEEDED_TEXT: "", quest.NEEDED_QTY: 0},
 	quest_type.COMPLETE: {quest.TITLE: "QUEST COMPLETE", quest.DESC: "Find the Exit", quest.NEEDED_TEXT: "", quest.NEEDED_QTY: 0},
+	quest_type.EXTERMINATE_1: {quest.TITLE: "Assassinate", quest.DESC: "Defeat 1 packs of Manifestations.", quest.NEEDED_TEXT: "/1 packs slain.", quest.NEEDED_QTY: 1},
 	quest_type.EXTERMINATE_3: {quest.TITLE: "Exterminate", quest.DESC: "Defeat 3 packs of Manifestations.", quest.NEEDED_TEXT: "/3 packs slain.", quest.NEEDED_QTY: 3},
 	quest_type.EXTERMINATE_5: {quest.TITLE: "Eradicate", quest.DESC: "Defeat 5 packs of Manifestations.", quest.NEEDED_TEXT: "/5 packs slain.", quest.NEEDED_QTY: 5}
 	}
@@ -23,11 +25,33 @@ func StartNewQuest(newquest: quest_type):
 		active_quest = newquest
 
 func BattleWon():
-	if active_quest == quest_type.EXTERMINATE_3 or active_quest == quest_type.EXTERMINATE_5:
+	if active_quest == quest_type.EXTERMINATE_1 or active_quest == quest_type.EXTERMINATE_3 or active_quest == quest_type.EXTERMINATE_5:
 		quest_progress += 1
 		CheckCompletion()
 
 func CheckCompletion():
 	if quest_dictionary[active_quest][quest.NEEDED_QTY] == quest_progress:
+		previous_quest = active_quest
 		Globals.system_message("Quest Complete! Return to Town to claim your rewards.")
 		active_quest = quest_type.COMPLETE
+		quest_progress = 0
+
+func BonusLoot():
+	 #Update this eventually to use some kind of broad loot table.
+	var goodreward = &"c0005"
+	var mediumreward = &"r0001"
+	var badreward = &"c0000"
+	
+	var bonusloot: Dictionary = {}
+	var rng = Globals.RNG()
+	if rng >= 95:
+		bonusloot[goodreward] = 1
+	elif rng >= 50:
+		bonusloot[mediumreward] = 1
+	else:
+		bonusloot[badreward] = 30
+
+	for item in bonusloot:
+		CharacterChanges.AddtoInventory(item, bonusloot[item])
+	
+	return bonusloot

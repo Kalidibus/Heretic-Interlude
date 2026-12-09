@@ -138,7 +138,7 @@ func CheckWin(): #checked each turn by the ActionQueue
 func win():
 	#Globals.system_message("MANIFESTATIONS SLAIN")
 	%Menu.visible = false
-	QuestManager.BattleWon()
+
 	
 	#Get Loot
 	var total_loot: Dictionary[StringName, int] = {}
@@ -159,6 +159,15 @@ func win():
 	Globals.queuedxp = int(total_xp * Globals.XP_MODIFIER)
 	Globals.queuedloot = total_loot
 	
+	Globals.missionbonusxp += int(Globals.queuedxp * Globals.BONUSXPMODIFIER)
+	for n in Globals.queuedloot:
+		if Globals.missionloot.has(n):
+			Globals.missionloot[n] += Globals.queuedloot[n]
+		else:
+			Globals.missionloot[n] = Globals.queuedloot[n]
+	
+	print(str(Globals.missionloot))
+	print(str(Globals.missionbonusxp))
 	#Update MP / HP
 	for n in PlayerData.party:
 		for node in %Party.get_children():
@@ -166,27 +175,13 @@ func win():
 				PlayerData.party[n]["stats"] = node.stats
 				PlayerData.party[n]["row"] = node.row
 
-	await Globals.system_message_no_button("MANIFESTATIONS SLAIN", 2.5)
+	await Globals.system_message_no_button("MANIFESTATIONS SLAIN", 1.5)
 	
 	SaveandLoad.autosave()
 	
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
 	get_tree().change_scene_to_file("res://Scenes/End of Combat/EndOfCombat.tscn")
-
-func show_total_loot(total_loot: Dictionary) -> void:
-	if total_loot.is_empty():
-		Globals.system_message("Nothing Found...")
-		return
-
-	var lines: PackedStringArray = ["CLAIMED:"]
-
-	for item_id: StringName in total_loot:
-		var item: ItemClass = ItemDict.get_item(item_id)
-		var item_name: String = item.item_name if item != null else str(item_id)
-		lines.append("%s x%d" % [item_name, total_loot[item_id]])
-
-	#Globals.system_message("\n".join(lines))
 
 
 func lose():

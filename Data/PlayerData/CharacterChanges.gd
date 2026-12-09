@@ -78,7 +78,6 @@ func LevelUp(charid):
 	
 	#increase Level
 	PlayerData.party[charid]["level"] += 1 
-	print(PlayerData.party[charid]["name"] + " levelled up to " + str(PlayerData.party[charid]["level"]))
 	#reset xp for next level
 	PlayerData.party[charid]["xp"] -= int(PlayerData.party[charid]["xpneeded"])
 	#increase XP needed for next level

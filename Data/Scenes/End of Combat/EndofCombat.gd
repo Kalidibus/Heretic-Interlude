@@ -3,10 +3,15 @@ extends MarginContainer
 var UNCOMMON_ITEM_COLOUR: Color = Color("0c7fa2ff")
 var RARE_ITEM_COLOUR: Color = Color("d87138ff")
 var LEGENDARY_ITEM_COLOUR: Color = Color("f660ffff")
+var MISSION_END_COLOURS: Color = Color("794c29")
+
+var leave_flag: bool = false
 
 func _ready() -> void:
 	for n in %PartyContainer.get_children():
 		n.queue_free()
+	
+	await CheckifMissionEnd()
 	
 	var partyblock = load("res://Scenes/End of Combat/EndCombatPartyBlock.tscn")
 	
@@ -131,7 +136,12 @@ func add_loot():
 func _on_confirm_button_pressed() -> void:
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
-	get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+	
+	if leave_flag == false:
+		await QuestManager.BattleWon()
+		get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Scenes/Start.tscn")
 
 func focusOK():
 		%ConfirmButton.grab_focus()
@@ -167,3 +177,43 @@ func _set_xp_number(value: float) -> void:
 
 func _set_single_xp_number(value: float, current_node: Node) -> void:
 	current_node.get_node("%XP").text = str(int(value))
+
+func CheckifMissionEnd():
+	if QuestManager.active_quest == QuestManager.quest_type.COMPLETE:
+		leave_flag = true
+		
+		Globals.queuedxp = Globals.missionbonusxp
+		Globals.queuedloot = Globals.missionloot
+		%HeaderText.text = "MISSION COMPLETE"
+		%HeaderText.add_theme_color_override("font_color", MISSION_END_COLOURS)
+		%TotalorBonusXP.text = "BONUS XP: "
+		%TotalorBonusXP.add_theme_color_override("font_color", MISSION_END_COLOURS)
+		
+		%LootText.text = "TOTAL CLAIMED THIS MISSION\n"
+		%LootText.add_theme_color_override("font_color", MISSION_END_COLOURS)
+		
+		%BonusLootText.visible = true
+		
+		var bonus_loot :Dictionary = await QuestManager.BonusLoot()
+		
+		var sorted_items: Array = bonus_loot.keys()
+		sorted_items.sort_custom(func(a, b):
+			return ItemDict.items_by_id.get(a).item_rarity > ItemDict.items_by_id.get(b).item_rarity
+		)
+
+		for item_id: StringName in sorted_items:
+			var item: ItemClass = ItemDict.get_item(item_id)
+			var item_name: String = item.item_name if item != null else str(item_id)
+			var label = Label.new()
+			label.text = "%s x%d" % [item_name, bonus_loot[item_id]]
+			
+			#assign colour based on item rarity
+			if item.item_rarity == ItemClass.rarity.uncommon:
+				label.add_theme_color_override("font_color", UNCOMMON_ITEM_COLOUR)
+			elif item.item_rarity == ItemClass.rarity.rare:
+				label.add_theme_color_override("font_color", RARE_ITEM_COLOUR)
+			elif item.item_rarity == ItemClass.rarity.legendary:
+				label.add_theme_color_override("font_color", LEGENDARY_ITEM_COLOUR)
+		
+			%BonusLootContainer.add_child(label)
+	

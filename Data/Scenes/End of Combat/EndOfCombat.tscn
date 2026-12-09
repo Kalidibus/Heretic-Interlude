@@ -24,37 +24,49 @@ show_behind_parent = true
 layout_mode = 2
 texture = SubResource("CanvasTexture_5yxjf")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1062680574]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1147849807]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="HeaderText" type="Label" parent="VBoxContainer" unique_id=334869672]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.47400445, 0.29665005, 0.16140446, 1)
+theme_override_font_sizes/font_size = 38
+text = "MANIFESTATIONS SLAIN"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1062680574]
 layout_mode = 2
 
-[node name="PartyXPSection" type="MarginContainer" parent="HBoxContainer" unique_id=1325950753]
+[node name="PartyXPSection" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1325950753]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PartyContainer" type="VBoxContainer" parent="HBoxContainer/PartyXPSection" unique_id=2029935301]
+[node name="PartyContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/PartyXPSection" unique_id=2029935301]
 unique_name_in_owner = true
 layout_mode = 2
 alignment = 1
 
-[node name="EndCombatPartyBlock" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=971432310 instance=ExtResource("2_5song")]
+[node name="EndCombatPartyBlock" parent="VBoxContainer/HBoxContainer/PartyXPSection/PartyContainer" unique_id=971432310 instance=ExtResource("2_5song")]
 layout_mode = 2
 
-[node name="EndCombatPartyBlock2" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=2001268954 instance=ExtResource("2_5song")]
+[node name="EndCombatPartyBlock2" parent="VBoxContainer/HBoxContainer/PartyXPSection/PartyContainer" unique_id=2001268954 instance=ExtResource("2_5song")]
 layout_mode = 2
 
-[node name="EndCombatPartyBlock3" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=952082025 instance=ExtResource("2_5song")]
+[node name="EndCombatPartyBlock3" parent="VBoxContainer/HBoxContainer/PartyXPSection/PartyContainer" unique_id=952082025 instance=ExtResource("2_5song")]
 layout_mode = 2
 
-[node name="EndCombatPartyBlock4" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=1242817848 instance=ExtResource("2_5song")]
+[node name="EndCombatPartyBlock4" parent="VBoxContainer/HBoxContainer/PartyXPSection/PartyContainer" unique_id=1242817848 instance=ExtResource("2_5song")]
 layout_mode = 2
 
-[node name="EndCombatPartyBlock5" parent="HBoxContainer/PartyXPSection/PartyContainer" unique_id=1547227603 instance=ExtResource("2_5song")]
+[node name="EndCombatPartyBlock5" parent="VBoxContainer/HBoxContainer/PartyXPSection/PartyContainer" unique_id=1547227603 instance=ExtResource("2_5song")]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1637768436]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1637768436]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 50
@@ -62,74 +74,88 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=17953304]
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer" unique_id=17953304]
 layout_mode = 2
 
-[node name="Header" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1418895771]
+[node name="Header" type="MarginContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=1418895771]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header" unique_id=2023923910]
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header" unique_id=2023923910]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header" unique_id=1207511702]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header" unique_id=1207511702]
 layout_mode = 2
 
-[node name="Results" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer" unique_id=1122728789]
+[node name="Results" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer" unique_id=1122728789]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_801uj")
 text = "RESULTS"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer" unique_id=151405450]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer" unique_id=151405450]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Container" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer" unique_id=261504925]
+[node name="Label" type="Container" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer" unique_id=261504925]
 layout_mode = 2
 theme = ExtResource("3_801uj")
 
-[node name="Label2" type="HBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer" unique_id=594472329]
+[node name="Label2" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer" unique_id=594472329]
 layout_mode = 2
 theme = ExtResource("3_801uj")
 alignment = 2
 
-[node name="Label2" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer/Label2" unique_id=756345197]
+[node name="TotalorBonusXP" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer/Label2" unique_id=756345197]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Total XP"
+text = "Total XP: "
 
-[node name="TotalXPNo" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer/Label2" unique_id=1722218872]
+[node name="TotalXPNo" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/Header/HBoxContainer/VBoxContainer/Label2" unique_id=1722218872]
 unique_name_in_owner = true
 layout_mode = 2
 text = "30000"
 
-[node name="LootSection" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=510308157]
+[node name="LootSection" type="MarginContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=510308157]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="Panel" type="Panel" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=1808740024]
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=1808740024]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=349127653]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/LootSection" unique_id=349127653]
 layout_mode = 2
 
-[node name="LootText" type="Label" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=591378654]
+[node name="LootText" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=591378654]
 unique_name_in_owner = true
 layout_mode = 2
 text = "CLAIMED:
 "
 
-[node name="LootContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=1926447004]
+[node name="LootContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=1926447004]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2044293509]
+[node name="BonusLootText" type="Label" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=618011272]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4745098, 0.29803923, 0.16078432, 1)
+text = "
+MISSION COMPLETE BONUS:
+"
+
+[node name="BonusLootContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/LootSection/VBoxContainer" unique_id=643476180]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2" unique_id=2044293509]
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_constants/margin_left = 20
@@ -137,11 +163,11 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="ConfirmButton" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer" unique_id=1442852664]
+[node name="ConfirmButton" type="Button" parent="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer" unique_id=1442852664]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme = ExtResource("3_801uj")
 text = "CONFIRM"
 
-[connection signal="pressed" from="HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/MarginContainer/VBoxContainer2/MarginContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]

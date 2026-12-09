@@ -10,11 +10,11 @@ func execute(actionfromqueue):
 	owner.BattleLog(owner.charname + " infuses the enemy party with vigor!")
 
 	#gives it back to enemies
-	for e in owner.get_enemy_targets():
+	for e : Entity in owner.get_enemy_targets():
 		if e == self: pass
-		e.StatMod(Entity.stat.STR, 25, 3)
-		e.StatMod(Entity.stat.DEX, 25, 3)
-		e.StatMod(Entity.stat.DEF, 25, 3)
+		e.StatMod(Entity.stat.STR, 1.25, 3)
+		e.StatMod(Entity.stat.DEX, 1.25, 3)
+		e.StatMod(Entity.stat.DEF, 1.25, 3)
 		owner.CombatGUI.BattleLog(owner.charname + " invigorates " + e.charname + "! Physical damage and defenses bolstered!")
 		await owner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 	owner.CloseTurn()
