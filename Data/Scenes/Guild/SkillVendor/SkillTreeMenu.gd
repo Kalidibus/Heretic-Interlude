@@ -48,11 +48,11 @@ func FillTree():
 		var skill = SkillDict.skills_by_id.get(skill_id)
 		
 		if skill.skill_book != JobDict.GetSkillBook(job_id): continue #skip if it doesn't fit this skill book.
-		var node = skill_tree_node.get_node("%Skill" + str(count))
+		var node = skill_tree_node.get_node_or_null("%Skill" + str(count))
+		if node == null:
+			break #not enough nodes.
+		
 		node.GetSkillInfo(skill)
-		for known in PlayerData.party[char_id]["known_skills"]:
-			if skill == known:
-				node.current_level = PlayerData.party[char_id]["skill_levels"][skill]
 		node.RefreshInfo()
 		count += 1
 

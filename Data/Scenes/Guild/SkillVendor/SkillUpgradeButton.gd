@@ -1,13 +1,13 @@
 extends Button
 class_name SkillUpgradeButton
 
-var current_level
-var max_level
+var current_level = 0
+var max_level = 5
 @onready var cost_item = &"c0005"
 var cost_amount = 1
 var skill_id
 var char_id
-var parent_required_level
+var parent_required_level = 1
 
 @onready var skill_tree_menu: MarginContainer = $"/root/SkillTreeMenu"
 @onready var cost_amount_label: Label = %CostAmount
@@ -39,8 +39,8 @@ func RefreshInfo():
 	
 
 func _on_pressed() -> void:
-	if not PlayerData.inventory.has(cost_item) or not PlayerData.inventory[cost_item] >= cost_amount: Globals.system_message("not enough " + ItemDict.items_by_id.get(cost_item).item_name)
-	#elif: pass
+	if not PlayerData.inventory.has(cost_item) or not PlayerData.inventory[cost_item] >= cost_amount: 
+		Globals.system_message("not enough " + ItemDict.items_by_id.get(cost_item).item_name)
 	else:
 		if current_level < max_level:
 			CharacterChanges.RemovefromInventory(cost_item, cost_amount)
@@ -54,28 +54,35 @@ func _on_pressed() -> void:
 
 
 func GetSkillInfo(skill :SkillClass):
-	skill_name_label.text = skill.skill_name
-	skill_desc_label.text = skill.skill_description
-	#skill_level_label.text = str(skill[Entity.skill.current_level])
-	max_level_label.text = str(skill.skill_max_level)
-	current_level = 1 #need to get from playerdata
-	max_level = skill.skill_max_level
-	parent_required_level = 1 #you can make this dynamic later I don't care
-	
-	if current_level > 0: panel.show_behind_parent = true
-	
+	self.visible = true
 	skill_id = skill
 	char_id = skill_tree_menu.char_id
+
+	skill_name_label.text = skill.skill_name
+	skill_desc_label.text = skill.skill_description
+
+	if PlayerData.party[char_id]["skill_levels"].has(skill):
+		current_level = PlayerData.party[char_id]["skill_levels"][skill]
+		skill_level_label.text = str(PlayerData.party[char_id]["skill_levels"][skill])
+	max_level_label.text = str(skill.skill_max_level)
+
+	max_level = skill.skill_max_level
+	#if current_level = max_level #add something here to disable the button but make it visually different from skills not yet unlocked.
+	if current_level > 0: panel.show_behind_parent = true
+	
+
 
 func CheckParentLevel():
 	if get_parent() is SkillUpgradeButton:
 		var parent = get_parent()
 		if parent.current_level >= parent_required_level:
 			disabled = false
+			if current_level > 0:
+				line_2d.default_color = linked_colour
 
 func UnlockNodes():
 	panel.show_behind_parent = true
-	line_2d.default_color = Color(0.655, 0.129, 0.129)
+	line_2d.default_color = linked_colour
 			
 	var skills = get_children()
 

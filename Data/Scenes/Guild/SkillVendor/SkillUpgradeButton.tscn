@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="2_rkjyk"]
 
 [node name="SkillUpgradeButton" type="Button" unique_id=362319652]
+visible = false
 custom_minimum_size = Vector2(250, 150)
 offset_right = 250.0
 offset_bottom = 150.0

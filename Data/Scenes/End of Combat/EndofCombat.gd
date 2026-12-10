@@ -72,7 +72,7 @@ func reward_XP() -> void:
 
 		if i < party_members.size() - 1:
 			await get_tree().create_timer(0.2).timeout
-
+	await get_tree().create_timer(0.5).timeout #really sloppy fix for the xp dissapearing issue. fix properly later.
 	Globals.queuedxp = 0
 
 

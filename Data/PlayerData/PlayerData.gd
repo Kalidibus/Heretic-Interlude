@@ -35,7 +35,7 @@ func GetStat(charid, stat):
 		return roster[charid]["stats"][stat]
 		
 func KnownSkills(charid):
-	return party[charid]["known_skills"]
+	return party[charid]["skill_levels"].keys()
 
 func GetEquipment(charid):
 	return party[charid]["equipment"]
