@@ -1,20 +1,16 @@
 extends SkillActions
 
-var skill_action_id: StringName = &"s0016a"
+var skill_action_id: StringName = &"fortress-s014"
 
 func queue():
-	var skillfile: SkillClass = SkillDict.skills_by_id.get(&"s0016")
-	mpcost = skillfile.skill_mp_cost #saves for execute()
-	
-	if skillowner.MPCheck(skillfile) == false: return
-	else: CombatGUI.QueueAction(skillowner, self)
+	QueueNoTarget(skill_action_id)
 	
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
 	
 	actionowner.StatMod(Entity.stat.DEF, 999, 1)
 	actionowner.StatMod(Entity.stat.RES, 999, 1)
-	actionowner.MPCost(mpcost) 
+	actionowner.MPCost(skillfile) 
 	
 	CombatGUI.BattleLog(actionowner.charname + " uses Perfect Shell!")
 	

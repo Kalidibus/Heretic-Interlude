@@ -1,44 +1,24 @@
-res://Scenes/Guild/SkillVendor/SkillUpgradeButton.tscn
+res://Scenes/PauseMenu/SkillsMenu.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
-res://Shaders/Greyscale.gdshader
-res://Shaders/Vignette.gdshader
 res://Shaders/Pulse.gdshader
+res://Shaders/Vignette.gdshader
+res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Skills/In Work/s0006-bastion.tres
-res://Skills/In Work/s0006a-bastion.gd
-res://Skills/In Work/fortress-s004-bastion.tres
-res://Skills/In Work/s0007-shieldtremor.tres
-res://Skills/In Work/s0007a-shieldtremor.gd
-res://Skills/In Work/s0008-embolden.tres
-res://Skills/In Work/s0008a-embolden.gd
-res://Skills/In Work/s0009-ire.tres
-res://Skills/In Work/fortress-s007-ire.gd
-res://Skills/SkillActions.gd
-res://Skills/In Work/fortress-s008-vanguardcrush.tres
-res://Skills/In Work/fortress-s008-vanguardcrush.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s006-spiritualforce.tres
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s006-spiritualforce.gd
-res://Scenes/Battle Scenes/Resources/ActionResult.gd
-res://Scenes/Battle Scenes/Entity.gd
-res://Scenes/Battle Scenes/Combat.tscn
-res://Scenes/Battle Scenes/Combat.gd
-res://Scenes/PauseMenu/PauseMenu.gd
-res://PlayerData/PlayerData.gd
-res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s001-bounty.tres
-res://Skills/Skill Files/Class Skills/Fortress/fortress-s007-ire.gd
-res://Scenes/Battle Scenes/UI/AttackAnimations.gd
-res://Classes/Fel Mage/Fel Mage.gd
-res://Skills/Skill Files/Class Skills/Fortress/fortress-s002-vanguard.gd
-res://Scenes/Start.tscn
-res://Scenes/Start.gd
-res://Skills/Skill Files/Monster Skills/misalign-s01.gd
-res://Scenes/Battle Scenes/ActionQueue.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s005-felstorm.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s006-deepstorm.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s007-levinstorm.gd
-res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s008-infernalstorm.gd
-res://Scenes/PauseMenu/PartyMenu.tscn
-res://Scenes/PauseMenu/PartyMenu.gd
-res://Scenes/PauseMenu/SkillsMenu.tscn
+res://Skills/In Work/s0011-fortifyfront.tres
+res://Skills/In Work/s0011a-fortifyfront.gd
+res://Skills/In Work/s0012-fortifyback.tres
+res://Skills/In Work/s0012a-fortifyback.gd
+res://Skills/In Work/fortress-s010-fortifyback.gd
+res://Skills/In Work/fortress-s009-fortifyfront.gd
+res://Skills/In Work/s0013-skullsplitter.tres
+res://Skills/In Work/s0013a-skullsplitter.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s011-skullsplitter.tres
+res://Skills/In Work/fortress-s012-debilatio.tres
+res://Skills/In Work/fortress-s012-debilatio.gd
+res://Skills/In Work/s0015-shrapnelburst.tres
+res://Skills/In Work/s0015a-shrapnelburst.gd
+res://Skills/In Work/s0016-perfectshell.tres
+res://Skills/In Work/s0016a-perfectshell.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s014-perfectshell.tres
