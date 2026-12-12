@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://vju1llha0efc"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_mb1hp"]
+
+[resource]
+script = ExtResource("1_mb1hp")
+skill_id = &"felmage-s009"
+skill_action = &"felmage-s009"
+skill_name = "Fel Pact"
+skill_book = 4
+skill_description = "Sacrfice HP for an equivilant amount of MP."
+skill_type = 1
+stat_scaling = Array[int]([8])
+skill_damage_type = 8
+skill_mp_cost = -20
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://cfmb1dcc2fb7s"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_ejtny"]
+
+[resource]
+script = ExtResource("1_ejtny")
+skill_id = &"fortress-s006"
+skill_action = &"fortress-s006"
+skill_name = "Embolden"
+skill_book = 3
+skill_description = "Boosts the DEF stat for 3 turns"
+skill_type = 1
+stat_scaling = Array[int]([5])
+skill_mp_cost = 20
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

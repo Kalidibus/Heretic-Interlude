@@ -4,25 +4,20 @@ var skill_action_id: StringName = &"shade-s005"
 
 
 func queue():
-	var skillfile: SkillClass = SkillDict.skills_by_id.get(skill_action_id)
-	MODIFIER = skillfile.skill_general_modifier
-	mpcost = skillfile.skill_mp_cost #saves for execute()
-	
-	if skillowner.MPCheck(skillfile) == false: return 
-	else: CombatGUI.TargetList(self)
+	QueueSingleEnemy(skill_action_id)
 	
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
 	var target :Entity = actionfromqueue.target
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var scaling = skillfile.skill_level_scaling
 
+	#override normal damage calculation. Base it on number of status ailments
 	var precalc_damage = max((actionowner.Stat(Entity.stat.SPD)*0.5), (actionowner.Stat(Entity.stat.SPD) * target.status.size()))
-
-	var adjusteddamage = await actionowner.Damage(target, (precalc_damage * MODIFIER), Entity.damage_type.PIERCE)
+	var damage = (precalc_damage + (skill_level * scaling)) * MODIFIER
 	
-	actionowner.MPCost(mpcost)
+	actionowner.CombatGUI.BattleLog(actionowner.charname + " strikes at the vitals of the weakened " + target.charname + "!")
 	
-	target.AttemptStatusAilment(Entity.status_effects.POISON, actionowner.Stat(Entity.stat.DEX) * 0.8, 3, 20)
-	
-	actionowner.CombatGUI.BattleLog(actionowner.charname + " strikes at the vitals of the weakened " + target.charname + ", hitting it for " + str(adjusteddamage.damage) + " damage!")
+	DamageSingleEnemy(actionfromqueue, damage)
 	
 	actionowner.CloseTurn()

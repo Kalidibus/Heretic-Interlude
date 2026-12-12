@@ -51,3 +51,9 @@ func MovePartyMember(charid, direction):
 		if index < party_order.size() - 1: 
 			party_order.erase(charid)
 			party_order.insert(index + 1, charid)
+
+func GetSkillLevel(char :Entity, skill : SkillClass) -> int: 
+	for skills in party[char.charid]["skill_levels"]:
+		if skills.skill_id == skill.skill_id:
+			return party[char.charid]["skill_levels"][skills]
+	return 0

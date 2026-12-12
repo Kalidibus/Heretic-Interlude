@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://dbicchs8c5hgr"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_aqwp4"]
+
+[resource]
+script = ExtResource("1_aqwp4")
+skill_id = &"fortress-s004"
+skill_action = &"fortress-s004"
+skill_name = "Bastion"
+skill_book = 3
+skill_description = "Restores HP to target party member. Amount healed scales with DEF"
+skill_type = 1
+skill_target = 2
+stat_scaling = Array[int]([5])
+skill_mp_cost = 40
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

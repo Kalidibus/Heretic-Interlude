@@ -55,6 +55,7 @@ func CombatStartPassives():
 	
 	
 	for passive_owner:Entity in %Party.get_children():
+		print(passive_owner)
 		for skill :SkillClass in PlayerData.KnownSkills(passive_owner.charid):
 			var skillaction = SkillDict.skill_actions_by_id.get(skill.skill_action)
 			skillaction.Combat = self
@@ -166,8 +167,6 @@ func win():
 		else:
 			Globals.missionloot[n] = Globals.queuedloot[n]
 	
-	print(str(Globals.missionloot))
-	print(str(Globals.missionbonusxp))
 	#Update MP / HP
 	for n in PlayerData.party:
 		for node in %Party.get_children():
@@ -203,7 +202,7 @@ func AurasCheck(result:ActionResult):
 	if result.missed == true:
 		for n:SkillActions in auras: 
 			await n.on_miss(result)
-	if result.missed == false:
+	if result.missed == false and result.healed == false:
 		for n:SkillActions in auras: 
 			await n.on_hit(result)
 	if result.damage > 0:
@@ -215,3 +214,6 @@ func AurasCheck(result:ActionResult):
 	if result.revived == true:
 		for n:SkillActions in auras:
 			await n.on_revived(result)
+	if result.healed == true:
+		for n:SkillActions in auras:
+			await n.on_healed(result)

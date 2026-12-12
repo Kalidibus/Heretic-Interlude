@@ -3,24 +3,8 @@ var skill_action_id: StringName = &"cleric-s001"
 
 
 func queue():
-	var skillfile: SkillClass = SkillDict.skills_by_id.get(skill_action_id)
-	MODIFIER = skillfile.skill_general_modifier
-	mpcost = skillfile.skill_mp_cost #saves for execute()
-	
-	if skillowner.MPCheck(skillfile) == false: return 
-	else: CombatGUI.AllyTargetList(self)
+	QueueSingleAlly(skill_action_id)
 
 func execute(actionfromqueue :ActionforQueue):
-	var file: SkillClass = SkillDict.skills_by_id.get(skill_action_id)
-	
-	var amount: int = int(actionfromqueue.owner.Stat(Entity.stat.FTH) * 4 * file.skill_general_modifier)
-
-	if actionfromqueue.target.stats[Entity.stat.HP] == 0:
-		actionfromqueue.owner.CombatGUI.BattleLog("This target must be raised from the dead first")
-		return
-	
-	else:
-		actionfromqueue.target.get_healed(amount)
-		CombatGUI.BattleLog(actionfromqueue.owner.charname + " blesses " + actionfromqueue.target.charname + " with the bounty of the forest, healing her for " + str(amount) + " HP!")
-		actionfromqueue.owner.MPCost(10)
-	actionfromqueue.owner.CloseTurn()
+	HealOneAlly(actionfromqueue, 0)
+	skillowner.CloseTurn()

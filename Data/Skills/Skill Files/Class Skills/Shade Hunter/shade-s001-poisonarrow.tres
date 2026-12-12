@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_cq7ej")
 skill_id = &"shade-s001"
+skill_action = &"shade-s001"
 skill_name = "Poison Arrow"
+skill_book = 7
 skill_description = "An arrow dipped in potent venoms. Can inflict Poison."
 skill_type = 1
 skill_target = 1
-skill_action = &"shade-s001"
-skill_max_level = 5
-skill_mp_level_scaling = 1.0
-skill_book = 7
+stat_scaling = Array[int]([12, 11])
+skill_damage_type = 0
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

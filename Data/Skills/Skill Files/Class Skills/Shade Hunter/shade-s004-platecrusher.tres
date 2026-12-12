@@ -5,13 +5,12 @@
 [resource]
 script = ExtResource("1_ihop4")
 skill_id = &"shade-s004"
+skill_action = &"shade-s004"
 skill_name = "Plate Crusher"
+skill_book = 7
 skill_description = "A single target impact based shot with a chance to reduce enemies DEF."
 skill_type = 1
 skill_target = 1
-skill_action = &"shade-s004"
-skill_max_level = 5
+stat_scaling = Array[int]([12, 11])
 skill_mp_cost = 20
-skill_mp_level_scaling = 1.0
-skill_book = 7
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

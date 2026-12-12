@@ -122,7 +122,6 @@ func _on_button_4_pressed() -> void:
 			"xpneeded" = Globals.STARTING_XP_NEEDED,
 			"gear_statmods" = {},
 			"stats" = JobDict.Starting_Stats(user_selected_job),
-			"known_skills" = [],
 			"skill_levels" = {},
 			"equipment" = {
 			},
@@ -135,8 +134,7 @@ func _on_button_4_pressed() -> void:
 		CharacterChanges.add_equipment(newcharid, &"b0001", "roster")
 		CharacterChanges.add_equipment(newcharid, &"w0001", "roster")
 		CharacterChanges.AddtoInventory(&"c0005", 1)
-		#var char_string = str(newcharid)
 		PlayerData.party[str(newcharid)] = PlayerData.roster[str(newcharid)]
 		PlayerData.party_order.append(str(newcharid))
 		#
-		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], SkillDict.skills_by_id.get(&"s0004"), 1)
+		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], SkillDict.skills_by_id.get(&"fortress-s002"), 1)

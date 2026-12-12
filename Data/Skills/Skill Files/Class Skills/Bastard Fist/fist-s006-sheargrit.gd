@@ -7,10 +7,9 @@ func queue():
 	
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
-	var amount = actionowner.stats[Entity.stat.MAXHP]
 	actionfromqueue.target = actionowner
-	
-	HealOneAlly(actionfromqueue, amount)
+
+	HealOneAlly(actionfromqueue, 0)
 	
 	actionowner.BattleLog(actionowner.charname + " grits her teeth through the pain. HP recovered!")
 	

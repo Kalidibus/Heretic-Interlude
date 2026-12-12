@@ -99,22 +99,18 @@ func LevelUp(charid):
 	
 	#check for multiple level ups in case of huge XP gain
 	LevelUpCheck(charid)
-	#Globals.system_message(PlayerData.party[charid]["name"] + " has reached level " + str(PlayerData.party[charid]["level"]))
-	
 
 func LearnSkill(character, skill_id, skill_level: int = 1):
-	if not character["known_skills"].has(skill_id):
-		character["known_skills"].append(skill_id)
+	if not character["skill_levels"].has(skill_id):
 		character["skill_levels"][skill_id] = skill_level
 	else:
 		character["skill_levels"][skill_id] += skill_level
 
 func RemoveSkill(character: Dictionary, skillid, level: int = 1) -> void:
-	if not character["known_skills"].has(skillid):
+	if not character["skill_levels"].has(skillid):
 		return
 
 	character["skill_levels"][skillid] -= level
 
 	if character["skill_levels"][skillid] <= 0:
 		character["skill_levels"].erase(skillid)
-		character["known_skills"].erase(skillid)

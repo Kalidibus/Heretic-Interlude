@@ -11,13 +11,13 @@ func queue():
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
 	var target: Entity = actionfromqueue.target
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var scaling = skillfile.skill_level_scaling
+	var damage = 0 
 	
-	var predamage : int = 0
-	for stat in skillfile.stat_scaling:
-		predamage += skillowner.Stat(stat)
-	if predamage == 0: print("no stat scaling!")
-	
-	var damage = predamage * actionowner.resources[&"DECEIT"] * MODIFIER
+	for n in skillfile.stat_scaling:
+			damage += actionowner.Stat(n)
+	damage = int((damage +(skill_level * scaling)) * actionowner.resources[&"DECEIT"] * MODIFIER)
 
 	DamageSingleEnemy(actionfromqueue, damage)
 

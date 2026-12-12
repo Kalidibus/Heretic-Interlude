@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://cvh1bil33xhgg"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_o0v8e"]
+
+[resource]
+script = ExtResource("1_o0v8e")
+skill_id = &"felmage-s010"
+skill_action = &"felmage-s010"
+skill_name = "Pyrocumulonimbus"
+skill_book = 4
+skill_description = "Creates a monstrous dark thunderhead, roiling with cinder and smoke. 
+Follows up Levin and Infernal damage with additional strikes from the thundercloud."
+skill_type = 1
+stat_scaling = Array[int]([8])
+skill_mp_cost = 30
+skill_general_modifier = 0.5
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

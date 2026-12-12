@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://bu03ylht3x6ki"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_hrv0g"]
+
+[resource]
+script = ExtResource("1_hrv0g")
+skill_id = &"felmage-s005"
+skill_action = &"felmage-s005"
+skill_name = "Fel Storm"
+skill_book = 4
+skill_description = "A Fel aspected attack, dealing minor damage to all enemies."
+skill_type = 1
+skill_target = 3
+stat_scaling = Array[int]([8])
+skill_damage_type = 8
+skill_mp_cost = 30
+skill_general_modifier = 0.7
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

@@ -25,12 +25,3 @@ var stat_scaling = {
 		stat.HATE: stat_scale.C
 	}
 var job_description = "The Fel Mage is destruction incarnate. \n\nMaster of all elements, and capable of raining massive damage down upon foes regardless of their resistances or position. Their ability to recover MP also makes them excellent sustainers for long journies. \n\nHowever Fel Mage's lack much in the way of defenses, and must be protected. "
-
-func _ready():
-	HATE = 30
-	weapontype = damage_type.IMPACT
-	
-	skill_list = {
-
-		}
-#SKILLS

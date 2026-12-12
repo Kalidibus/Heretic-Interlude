@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://dsbtdw5rf0280"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_o0rmh"]
+
+[resource]
+script = ExtResource("1_o0rmh")
+skill_id = &"cleric-s006"
+skill_action = &"cleric-s006"
+skill_name = "Spiritual Force"
+skill_book = 6
+skill_description = "Subjugate enemies with grace of your light. Healing an ally for more than their maximum health will accumulate additional charge of Spiritual Force.
+Once a threshold is reached, the force will burst, damaging enemy units with Virtuous damage. [Passive]"
+stat_scaling = Array[int]([9])
+skill_damage_type = 7
+skill_max_level = 10
+skill_mp_cost = 0
+skill_mp_level_scaling = 0.0
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

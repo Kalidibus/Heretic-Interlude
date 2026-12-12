@@ -7,18 +7,22 @@ func queue():
 	
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var scaling = skillfile.skill_level_scaling
+	
+	var amount = (0.4  + (skill_level * scaling)) * MODIFIER
 	
 	for target:Entity in actionowner.get_enemy_targets():
-		target.StatMod(Entity.stat.CRIT, 0.4 * MODIFIER, 3)
+		target.StatMod(Entity.stat.CRIT, amount, 3)
 
 	if actionowner.resources.has(&"MISTBORNE"):
 		for target:Entity in actionowner.get_enemy_targets():
-			target.StatMod(Entity.stat.CRIT, 0.4 * MODIFIER, 3)
-			target.StatMod(Entity.stat.ACC, 0.7 * MODIFIER, 3)
+			target.StatMod(Entity.stat.CRIT, amount, 3)
+			target.StatMod(Entity.stat.ACC, amount, 3)
 		actionowner.CombatGUI.BattleLog(actionowner.charname + " exudes an Undine Aura. Enemy Crit and Accuracy decreased!")
 	else: 
 		for target:Entity in actionowner.get_enemy_targets():
-			target.StatMod(Entity.stat.CRIT, 0.4 * MODIFIER, 3)
+			target.StatMod(Entity.stat.CRIT, amount, 3)
 		actionowner.CombatGUI.BattleLog(actionowner.charname + " exudes an Undine Aura. Enemy Crit decreased!")
 	
 	actionowner.CloseTurn()

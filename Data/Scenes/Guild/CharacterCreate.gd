@@ -54,7 +54,6 @@ func _on_create_char_button_pressed() -> void:
 		"xpneeded" = Globals.STARTING_XP_NEEDED,
 		"gear_statmods" = {},
 		"stats" = JobDict.Starting_Stats(user_selected_job),
-		"known_skills" = [],
 		"skill_levels" = {},
 		"equipment" = {
 		},

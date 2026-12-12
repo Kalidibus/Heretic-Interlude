@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_om015")
 skill_id = &"cleric-s001"
+skill_action = &"cleric-s001"
 skill_name = "Bounty"
+skill_book = 6
 skill_description = "Heals an allied unit."
 skill_type = 1
 skill_target = 2
-skill_action = &"cleric-s001"
-skill_max_level = 5
-skill_mp_level_scaling = 1.0
-skill_book = 6
+stat_scaling = Array[int]([9])
+skill_general_modifier = 3.0
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

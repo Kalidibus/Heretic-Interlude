@@ -47,9 +47,7 @@ func _on_party_button_pressed() -> void:
 		currentscreen = "party"
 
 func _on_exit_button_pressed() -> void:
-	print(str(QuestManager.active_quest))
 	if QuestManager.active_quest == QuestManager.quest_type.COMPLETE:
-		print("complete")
 		get_tree().change_scene_to_file("res://Scenes/End of Combat/EndOfCombat.tscn")
 	else:
 		get_tree().change_scene_to_file("res://Scenes/Start.tscn")

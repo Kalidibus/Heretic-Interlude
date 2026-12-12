@@ -41,7 +41,8 @@ enum tags {RAISE = 0, COMBO = 1}
 @export var skill_damage_type: Entity.damage_type = Entity.damage_type.IMPACT
 @export var skill_max_level: int = 5
 @export var skill_mp_cost: int = 10
-@export var skill_mp_level_scaling: float = 1.0
+@export var skill_mp_level_scaling: float = 1.05
+@export var skill_level_scaling: float = 1.05
 @export var skill_general_modifier: float = 1
 
 @export var skill_tags: Array [tags]  

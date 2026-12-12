@@ -21,7 +21,7 @@ var charid #ties a node to it's owner in the party
 var charname #character name (party member or monster common field)
 var combatlabel #ties a node to it's label on the GUI
 var stats = {} #this is filled in during Combat initiation based on the party member or monster that owns the node
-var skill_list
+#var skill_list
 var current_skills: Dictionary[SkillClass, int] = {} #skill known, and level of skill known
 var resources: Dictionary[StringName, int] = {} #used for passive currencies like IRE, DECEIT etc
 var current_state: state
@@ -31,11 +31,11 @@ var enemy = false
 var dead = false
 var HATE: int = 80 #could eventually move this to the stats dictionary if you wanted, but not much value.
 var ref_hate
-var combo
+#var combo
 var weapontype :damage_type = damage_type.IMPACT #this needs to come from the characters equipment
 #var queueditem
 #var target
-var sealedskilllist
+#var sealedskilllist
 
 #Variables related to status effects. These could probably be rolled up into an ENUM and making the ailments Dictionaries in the status array. 
 var status:Array
@@ -174,15 +174,15 @@ func StatusEffects():
 			statmods[stat.ACC] = 1
 			status.erase(status_effects.BLIND)
 			statres[status_effects.BLIND] = statres[status_effects.BLIND] * 1.5
-	if status_effects.SEAL in status:
-		BattleLog(charname + "'s Skills are sealed!")
-		sealedskilllist = skill_list
-		skill_list = {}
-		sealcount -= 1
-		if sealcount == 0:
-			status.erase(status_effects.SEAL)
-			skill_list = sealedskilllist
-			statres[status_effects.SEAL] = statres[status_effects.SEAL] * 1.5
+	#if status_effects.SEAL in status:
+		#BattleLog(charname + "'s Skills are sealed!")
+		#sealedskilllist = skill_list
+		#skill_list = {}
+		#sealcount -= 1
+		#if sealcount == 0:
+			#status.erase(status_effects.SEAL)
+			#skill_list = sealedskilllist
+			#statres[status_effects.SEAL] = statres[status_effects.SEAL] * 1.5
 	if status_effects.MARKED in status:
 		BattleLog(charname + " has drawn the enemies ire!")
 		markedcount -= 1
@@ -209,7 +209,6 @@ func CheckMiss(check_target):
 		var action_result = ActionResult.new()
 		action_result.missed = true
 		action_result.defender = check_target
-		#await Combat.AurasCheck(action_result)  #duplicated in Damage
 		CloseTurn()
 		return true
 
@@ -249,6 +248,7 @@ func get_healed (heal_amount:int):
 	stats[stat.HP] = min(stats[stat.MAXHP], stats[stat.HP])
 	
 	CombatGUI.UpdateStats(self, stats[stat.HP], stats[stat.MP])
+	
 	return true
 	
 #bonus to inflict is a percent chance advantage at inflicting the ailment.
@@ -322,18 +322,17 @@ func StatMod(this_stat :stat, amount :float, timer :int):
 	statmods[this_stat] = amount * statmods[this_stat]
 	statmodtimer[this_stat] = timer
 
-#Change to this eventually - after all abilities moved over
-#func MPCheck(MPcost: SkillClass):
-func MPCheck(skillfile):
-	var cost = skillfile.skill_mp_cost * skillfile.skill_mp_level_scaling #after you've decided how to store skill levels, add that to the calculation here.
+func MPCheck(skillfile :SkillClass):
+	var cost = int(skillfile.skill_mp_cost + (skillfile.skill_mp_level_scaling * PlayerData.GetSkillLevel(self, skillfile))) #after you've decided how to store skill levels, add that to the calculation here.
 		
 	if stats[stat.MP] < cost: 
 		BattleLog("Not enough MP!")
 		return false
 	else: return true
 
-func MPCost(MPcost):
-	stats[stat.MP] -= MPcost
+func MPCost(skillfile :SkillClass):
+	var cost = int(skillfile.skill_mp_cost + (skillfile.skill_mp_level_scaling * PlayerData.GetSkillLevel(self, skillfile)))
+	stats[stat.MP] -= cost
 	stats[stat.MP] = max(0, stats[stat.MP])
 	stats[stat.MP] = min(stats[stat.MAXMP], stats[stat.MP])
 	CombatGUI.UpdateStats(self, stats[stat.HP], stats[stat.MP])

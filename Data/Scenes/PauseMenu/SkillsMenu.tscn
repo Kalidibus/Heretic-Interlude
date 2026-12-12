@@ -1,41 +1,32 @@
 [gd_scene format=3 uid="uid://dgdx1i5pemwqs"]
 
-[ext_resource type="Script" uid="uid://cm01g1em6yspd" path="res://Scenes/PauseMenu/SkillsMenu.gd" id="1_uuuqf"]
-
-[node name="SkillsMenu" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_uuuqf")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
+[node name="SkillsMenu" type="ScrollContainer" unique_id=485909905]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PassivesLabel" type="Label" parent="VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=48556942]
+layout_mode = 2
+
+[node name="PassivesLabel" type="Label" parent="VBoxContainer" unique_id=636206617]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Passives:"
 
-[node name="Passives" type="VBoxContainer" parent="VBoxContainer"]
+[node name="Passives" type="VBoxContainer" parent="VBoxContainer" unique_id=1782270250]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1785829666]
 layout_mode = 2
 
-[node name="SkillsLabel" type="Label" parent="VBoxContainer"]
+[node name="SkillsLabel" type="Label" parent="VBoxContainer" unique_id=1699910130]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Skills:"
 
-[node name="Skills" type="VBoxContainer" parent="VBoxContainer"]
+[node name="Skills" type="VBoxContainer" parent="VBoxContainer" unique_id=330153579]
 unique_name_in_owner = true
 layout_mode = 2

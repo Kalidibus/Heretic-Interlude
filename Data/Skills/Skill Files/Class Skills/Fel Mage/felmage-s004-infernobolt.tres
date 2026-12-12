@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://dmb0smsh0qtwv"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_dkrs3"]
+
+[resource]
+script = ExtResource("1_dkrs3")
+skill_id = &"felmage-s004"
+skill_action = &"felmage-s004"
+skill_name = "Inferno Bolt"
+skill_book = 4
+skill_description = "An Inferno aspected attack, dealing moderate damage."
+skill_type = 1
+skill_target = 1
+stat_scaling = Array[int]([8])
+skill_damage_type = 3
+skill_general_modifier = 1.4
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

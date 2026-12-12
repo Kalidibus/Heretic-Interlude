@@ -40,10 +40,10 @@ func SortbySpeed(a, b):
 func Execute(actionfromqueue: ActionforQueue):
 	actionfromqueue.owner["combatlabel"].set_self_modulate("4bff0a")
 	for n in Combat.auras:
-		n.on_turn_start(actionfromqueue)
-	actionfromqueue.action.execute(actionfromqueue)
+		await n.on_turn_start(actionfromqueue)
+	await actionfromqueue.action.execute(actionfromqueue)
 	for n in Combat.auras:
-		n.on_turn_end(actionfromqueue)
+		await n.on_turn_end(actionfromqueue)
 	
 	if actionfromqueue.owner.dead != true:
 		await actionfromqueue.owner.turn_complete

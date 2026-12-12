@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://b2ryfcmp2c0xu"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_nnl1r"]
+
+[resource]
+script = ExtResource("1_nnl1r")
+skill_id = &"felmage-s003"
+skill_action = &"felmage-s003"
+skill_name = "Levin Bolt"
+skill_book = 4
+skill_description = "A Levin aspected attack, dealing moderate damage."
+skill_type = 1
+skill_target = 1
+stat_scaling = Array[int]([8])
+skill_damage_type = 4
+skill_general_modifier = 1.4
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

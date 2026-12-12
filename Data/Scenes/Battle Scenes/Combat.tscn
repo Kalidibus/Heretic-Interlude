@@ -485,8 +485,13 @@ libraries/ = SubResource("AnimationLibrary_f0f6f")
 
 [node name="Virtuos" type="Sprite2D" parent="Animations" unique_id=1272554625]
 visible = false
+texture = ExtResource("12_kd0gp")
+hframes = 8
+vframes = 9
+frame = 33
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Animations/Virtuos" unique_id=1087475065]
+speed_scale = 1.2
 
 [node name="Fel" type="Sprite2D" parent="Animations" unique_id=455850797]
 visible = false

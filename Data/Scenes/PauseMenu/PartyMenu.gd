@@ -10,6 +10,10 @@ var skills_or_equip = "skills"
 var first_check: bool = true
 var current_char: String 
 
+const SKILL_NAME_COLOUR: Color = Color("794c29")
+const SKILL_NAME_FONT_SIZE: int = 18
+const SKILL_DESC_FONT_SIZE: int = 14
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await AddBlocks()
@@ -101,6 +105,10 @@ func FillCharInfo_Skills(current_char):
 	if not skills_node.get_children().is_empty(): 
 		for i in skills_node.get_children(): 
 			i.queue_free()
+	var passives_node = %Holder.get_node_or_null("SkillsMenu/VBoxContainer/Passives")
+	if not passives_node.get_children().is_empty(): 
+		for i in passives_node.get_children(): 
+			i.queue_free()
 	
 	#move to Passives or regular
 	for n :SkillClass in PlayerData.KnownSkills(current_char):
@@ -113,10 +121,12 @@ func FillCharInfo_Skills(current_char):
 
 		var label = Label.new()
 		label.text = n.skill_name
-
+		label.add_theme_color_override("font_color", SKILL_NAME_COLOUR)
+		label.add_theme_font_size_override("font_size", SKILL_NAME_FONT_SIZE)
 		
 		var label2 = Label.new()
 		label2.text = n.skill_description
+		label2.add_theme_font_size_override("font_size", SKILL_DESC_FONT_SIZE)
 		skills_node.add_child(label)
 		skills_node.add_child(label2)
 

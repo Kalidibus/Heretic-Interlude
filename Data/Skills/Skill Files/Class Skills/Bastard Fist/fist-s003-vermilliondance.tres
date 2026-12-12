@@ -12,6 +12,7 @@ skill_description = "This final formation unleashes the true power of the Bastar
 [COMBO] - \"Crimson Combo: [3]\""
 skill_type = 1
 skill_target = 3
+stat_scaling = Array[int]([12, 4])
 skill_mp_cost = 30
 skill_general_modifier = 1.4
 skill_tags = Array[int]([1])

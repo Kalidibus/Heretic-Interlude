@@ -12,9 +12,7 @@ func queue():
 	else: QueueSingleEnemy(skill_action_id)
 	
 func execute(actionfromqueue :ActionforQueue):
-	var damage = actionfromqueue.owner.Stat(Entity.stat.STR) + actionfromqueue.owner.Stat(Entity.stat.SPD)
-	
-	await DamageSingleEnemy(actionfromqueue, damage)
+	await DamageSingleEnemy(actionfromqueue, 9)
 	
 	skillowner.resources[&"crimsoncombo"] = 2
 	

@@ -5,13 +5,12 @@
 [resource]
 script = ExtResource("1_vrmag")
 skill_id = &"cleric-s002"
+skill_action = &"cleric-s002"
 skill_name = "Full Blessing"
+skill_book = 6
 skill_description = "Heals the party."
 skill_type = 1
 skill_target = 4
-skill_action = &"cleric-s002"
-skill_max_level = 5
+stat_scaling = Array[int]([9])
 skill_mp_cost = 50
-skill_mp_level_scaling = 1.0
-skill_book = 6
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

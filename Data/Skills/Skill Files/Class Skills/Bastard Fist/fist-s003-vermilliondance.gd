@@ -14,9 +14,7 @@ func queue():
 func execute(actionfromqueue :ActionforQueue):
 	await skillowner.CombatGUI.BattleLog(skillowner.charname + " unleashes the Vermillion Dance!")
 	
-	var damage = (skillowner.Stat(Entity.stat.STR) + skillowner.Stat(Entity.stat.SPD))
-	
-	await DamageAllEnemies(actionfromqueue, damage)
+	await DamageAllEnemies(actionfromqueue, 0)
 
 	await skillowner.BattleLog("The dance ends...")
 	skillowner.resources.erase(&"crimsoncombo")
