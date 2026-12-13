@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bsf78yj0pjnym"]
 
+[ext_resource type="Script" uid="uid://bp7pbmbno3mkg" path="res://Scenes/ItemShop/item_shop_button.gd" id="1_q7ggi"]
 [ext_resource type="Texture2D" uid="uid://4081ifol8kv5" path="res://Assets/Classes/Dancer/Dancer-profile.png" id="2_lbee1"]
 
 [node name="UnlockGUIBox" type="MarginContainer" unique_id=1256627967]
 offset_right = 515.0
 offset_bottom = 115.0
+script = ExtResource("1_q7ggi")
 
 [node name="Panel" type="Panel" parent="." unique_id=503535866]
 clip_contents = true
@@ -84,3 +86,5 @@ unique_name_in_owner = true
 show_behind_parent = true
 custom_minimum_size = Vector2(600, 150)
 layout_mode = 2
+
+[connection signal="pressed" from="UnlockButton" to="." method="_on_unlock_button_pressed"]

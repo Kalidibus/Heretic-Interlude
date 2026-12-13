@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://f8qvvoa8gywk" path="res://Assets/UI/Selector.png" id="1_in4rb"]
 [ext_resource type="Script" uid="uid://btlqldk663dcu" path="res://Scenes/ItemShop/ItemShopMenu.gd" id="1_jtac6"]
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="2_jtac6"]
-[ext_resource type="Texture2D" uid="uid://bqnnujxuhq3jf" path="res://Assets/NPCs/Amalgamate.png" id="2_ngth6"]
+[ext_resource type="Texture2D" uid="uid://wpfmbkvu0wov" path="res://Assets/NPCs/Amalgamate2.png" id="2_ngth6"]
 
 [node name="ItemShopMenu" type="MarginContainer" unique_id=1121141750]
 anchors_preset = 15
@@ -17,10 +17,30 @@ theme_override_constants/margin_left = 500
 theme_override_constants/margin_top = 50
 script = ExtResource("1_jtac6")
 
-[node name="Amalgamate" type="Sprite2D" parent="." unique_id=1474194036]
-position = Vector2(327, 551)
-scale = Vector2(0.15, 0.15)
+[node name="ShopKeeper" type="Sprite2D" parent="." unique_id=1474194036]
+unique_name_in_owner = true
+position = Vector2(303, 524)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_ngth6")
+
+[node name="ColorRect2" type="ColorRect" parent="ShopKeeper" unique_id=740897732]
+visible = false
+show_behind_parent = true
+offset_left = 6143.3325
+offset_top = -1130.0
+offset_right = 13700.895
+offset_bottom = 3486.0884
+rotation = 3.0281463
+color = Color(0.046071313, 0.17215613, 0.18224478, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ShopKeeper" unique_id=280197992]
+show_behind_parent = true
+offset_left = 269.99988
+offset_top = -3440.0
+offset_right = 7827.5625
+offset_bottom = 1176.0884
+rotation = 1.1152654
+color = Color(0.35612395, 0.14055267, 0.15472251, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1958811515]
 layout_mode = 2
@@ -144,7 +164,11 @@ visible = false
 layout_mode = 2
 theme_override_constants/margin_top = 80
 
-[node name="BuySellContainer" type="VBoxContainer" parent="HBoxContainer/ItemsList" unique_id=1418231625]
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/ItemsList" unique_id=1418645813]
+custom_minimum_size = Vector2(800, 500)
+layout_mode = 2
+
+[node name="BuySellContainer" type="VBoxContainer" parent="HBoxContainer/ItemsList/ScrollContainer" unique_id=1418231625]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -173,6 +197,40 @@ size_flags_horizontal = 0
 theme = ExtResource("2_jtac6")
 text = "Manifest Concept"
 
+[node name="DregsBox" type="MarginContainer" parent="HBoxContainer" unique_id=514179731]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/DregsBox" unique_id=1614107034]
+show_behind_parent = true
+layout_mode = 2
+color = Color(0.30837148, 0.111934654, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/DregsBox" unique_id=1217981555]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/DregsBox/MarginContainer" unique_id=221086652]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/DregsBox/MarginContainer/HBoxContainer" unique_id=47023022]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Dregs: "
+
+[node name="PlayerDregsCount" type="Label" parent="HBoxContainer/DregsBox/MarginContainer/HBoxContainer" unique_id=816157411]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "500"
+
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/CraftingButton" to="." method="_on_crafting_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/BuyButton" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/SellButton" to="." method="_on_sell_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

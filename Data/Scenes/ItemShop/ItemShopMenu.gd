@@ -4,6 +4,8 @@ extends MarginContainer
 @onready var type_option: OptionButton = %OptionButton
 @onready var unlock_node = preload("res://Scenes/ItemShop/UnlockGUIBox.tscn")
 @onready var item_node = preload("res://Scenes/ItemShop/ItemShopButton.tscn")
+const BREATHING_SHADER = preload("res://Shaders/breathing.gdshader")
+const CANT_AFFORD_COLOUR: Color = Color(0.596, 0.0, 0.0, 1.0)
 
 func _ready() -> void:
 #fill the blueprints
@@ -14,17 +16,43 @@ func _ready() -> void:
 		var type_id: int = ItemClass.subtype[type_name]
 		var display_name :String = type_name.capitalize().replace("_", " ")
 		type_option.add_item(display_name, type_id)
+	#ShopKeeperAnimation()
+	set_dregs()
 
-func fill_items():
+func fill_items(buysell:StringName):
+	var inventory: Dictionary
+	
 	for child in %BuySellContainer.get_children():
 		child.queue_free()
-	if not PlayerData.blacksmith_inventory.is_empty():
-		for n: StringName in PlayerData.blacksmith_inventory:
+		
+	if buysell == &"buy":
+		inventory = PlayerData.blacksmith_inventory
+	if buysell == &"sell":
+		inventory = PlayerData.inventory
+		
+	if not inventory.is_empty():
+		for n: StringName in inventory:
+			var cost: int = 0 
 			var node = item_node.instantiate()
+
+			if buysell == &"buy":
+				cost = ItemDict.items_by_id.get(n).purchase_price
+			if buysell == &"sell":
+				cost = ItemDict.items_by_id.get(n).sell_value
+
 			node.get_node("%ItemName").text = ItemDict.items_by_id.get(n).item_name
-			node.get_node("%Price").text = str(ItemDict.items_by_id.get(n).purchase_price)
+			node.get_node("%Price").text = str(cost)
 			node.get_node("%Description").text = str(ItemDict.items_by_id.get(n).description)
-			#add variables to the node so unlock button can know what the item is. I tried connected it here, but don't think that will work.
+			
+			#needed to allow button to know what items to buy
+			node.item = n
+			node.price = cost
+			node.item_shop_main_script = self
+			node.buysell = buysell
+			
+			if buysell == &"buy" and ItemDict.items_by_id.get(n).purchase_price > PlayerData.inventory.get(&"c0000", 0):
+				node.get_node("%Price").add_theme_color_override("font_color", CANT_AFFORD_COLOUR)
+		
 			%BuySellContainer.add_child(node)
 
 
@@ -70,12 +98,25 @@ func _on_blueprint_button_pressed(item: ItemClass) -> void:
 
 
 func _on_buy_button_pressed() -> void:
-	fill_items()
+	fill_items(&"buy")
 	%ItemsList.visible = true
 	%BluePrintList.visible = false
 
+func _on_sell_button_pressed() -> void:
+	fill_items(&"sell")
+	%ItemsList.visible = true
+	%BluePrintList.visible = false
 
 func _on_crafting_button_pressed() -> void:
 	fill_blueprints()
 	%ItemsList.visible = false
 	%BluePrintList.visible = true
+
+func set_dregs():
+	%PlayerDregsCount.text = str(PlayerData.inventory.get(&"c0000", 0))
+
+func ShopKeeperAnimation():
+	var material := ShaderMaterial.new()
+	material.shader = BREATHING_SHADER
+	material.set_shader_parameter("phase", randf_range(0.0, 5))
+	$ShopKeeper.material = material
