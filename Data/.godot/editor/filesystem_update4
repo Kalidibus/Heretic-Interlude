@@ -6,6 +6,8 @@ res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s012-blasphemoussequence.tres
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s013-profaneflame.tres
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s013-profaneflame.gd
 res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s012-blasphemoussequence.gd
-res://Items/Items.gd
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s010-gatheringstorm.gd
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s011-repressedmalice.gd

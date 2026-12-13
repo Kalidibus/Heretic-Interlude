@@ -1,12 +1,12 @@
 extends SkillActions
 
-var skill_action_id: StringName = &"felmage-s10"
+var skill_action_id: StringName = &"felmage-s010"
 
 var round_count = 0
 var one_strike_per_round:Array[Entity] = []
 
 func queue():
-	var skillfile: SkillClass = SkillDict.skills_by_id.get(skill_action_id)
+	skillfile = SkillDict.skills_by_id.get(skill_action_id)
 	MODIFIER = skillfile.skill_general_modifier
 	mpcost = skillfile.skill_mp_cost #saves for execute()
 	
@@ -35,6 +35,9 @@ func on_beginning_of_round():
 func on_damaged(action: ActionResult):
 	var actionowner :Entity = action.attacker
 	var target :Entity = action.defender
+	
+	if actionowner != skillowner: return
+	
 	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
 	var scaling = skillfile.skill_level_scaling
 	var damage = 0 

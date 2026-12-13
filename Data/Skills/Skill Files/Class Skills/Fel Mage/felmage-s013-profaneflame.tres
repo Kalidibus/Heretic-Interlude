@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://dqs08rxjs7jwt"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_hwqaf"]
+
+[resource]
+script = ExtResource("1_hwqaf")
+skill_id = &"felmage-s013"
+skill_action = &"felmage-s013"
+skill_name = "Profane Flame"
+skill_book = 4
+skill_description = "A fulgur black eruption of flame in a sphere that engulfs an enemy whole. Requires careful coordination of ritual to cast. [COST - '1 PROFANE SEQUENCE']"
+skill_type = 1
+skill_target = 1
+stat_scaling = Array[int]([8, 9])
+skill_damage_type = 3
+skill_general_modifier = 2.0
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"
