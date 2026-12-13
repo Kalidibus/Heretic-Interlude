@@ -66,8 +66,9 @@ enum uses {
 @export var item_name: String
 @export_multiline var description: String = "placeholder"
 @export var sell_value: int = 0
+@export var purchase_price: int = 0
 @export var item_rarity: rarity
-@export var weapon_damage_modifiers: Dictionary[CG.damage_type, int] = {}
+@export var weapon_damage_modifiers: Dictionary[Entity.damage_type, int] = {}
 @export var can_be_used: uses
 @export var effect_on_use: SkillClass
 

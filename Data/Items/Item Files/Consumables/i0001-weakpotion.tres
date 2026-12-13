@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="1_gw6hh"]
 [ext_resource type="Resource" uid="uid://cqpl51h4jm0r0" path="res://Skills/Skill Files/Item Skills/item-s0001-meagerpotion.tres" id="1_pk1mq"]
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="2_yyju0"]
 
 [resource]
 script = ExtResource("1_gw6hh")
@@ -12,6 +13,7 @@ item_name = "Meager Potion"
 description = "The last remaining drops of what was once a potent curative. 
 On Use: Heals a small amount of HP	"
 sell_value = 40
+purchase_price = 80
 can_be_used = 1
 effect_on_use = ExtResource("1_pk1mq")
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

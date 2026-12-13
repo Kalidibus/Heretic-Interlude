@@ -1,11 +1,11 @@
+Label
+Button
+VBoxContainer
+MarginContainer
 ScrollContainer
 Panel
-Label
-VBoxContainer
 HBoxContainer
-MarginContainer
 Control
-Button
 Container
 PopupMenu
 TextureRect

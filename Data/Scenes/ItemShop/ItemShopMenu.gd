@@ -3,7 +3,7 @@ extends MarginContainer
 @onready var container = %ItemContainer
 @onready var type_option: OptionButton = %OptionButton
 @onready var unlock_node = preload("res://Scenes/ItemShop/UnlockGUIBox.tscn")
-
+@onready var item_node = preload("res://Scenes/ItemShop/ItemShopButton.tscn")
 
 func _ready() -> void:
 #fill the blueprints
@@ -14,6 +14,19 @@ func _ready() -> void:
 		var type_id: int = ItemClass.subtype[type_name]
 		var display_name :String = type_name.capitalize().replace("_", " ")
 		type_option.add_item(display_name, type_id)
+
+func fill_items():
+	for child in %BuySellContainer.get_children():
+		child.queue_free()
+	if not PlayerData.blacksmith_inventory.is_empty():
+		for n: StringName in PlayerData.blacksmith_inventory:
+			var node = item_node.instantiate()
+			node.get_node("%ItemName").text = ItemDict.items_by_id.get(n).item_name
+			node.get_node("%Price").text = str(ItemDict.items_by_id.get(n).purchase_price)
+			node.get_node("%Description").text = str(ItemDict.items_by_id.get(n).description)
+			#add variables to the node so unlock button can know what the item is. I tried connected it here, but don't think that will work.
+			%BuySellContainer.add_child(node)
+
 
 func fill_blueprints():
 	for child in container.get_children():
@@ -54,3 +67,15 @@ func _on_blueprint_button_pressed(item: ItemClass) -> void:
 		await CharacterChanges.AddtoInventory(item.item_unlocks, 1)
 
 	fill_blueprints()
+
+
+func _on_buy_button_pressed() -> void:
+	fill_items()
+	%ItemsList.visible = true
+	%BluePrintList.visible = false
+
+
+func _on_crafting_button_pressed() -> void:
+	fill_blueprints()
+	%ItemsList.visible = false
+	%BluePrintList.visible = true

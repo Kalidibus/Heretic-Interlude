@@ -15,13 +15,11 @@ func fill_blueprint_requirements(item :ItemClass):
 	for requirement in item.requirements_to_build:
 			var node = build_req_node.instantiate()
 			node.get_node("%Name").text = ItemDict.items_by_id.get(requirement).item_name
-			#node.get_node("%Current_Inv").add_theme_color_override("font_color", REQUIREMENT_NOT_MET)
 			node.get_node("%Needed_Inv").add_theme_color_override("font_color", REQUIREMENT_NOT_MET)
 			
 			if PlayerData.inventory.has(requirement): 
 				node.get_node("%Current_Inv").text = str(PlayerData.inventory[requirement])
 				if PlayerData.inventory[requirement] >= item.requirements_to_build[requirement]:
-					#node.get_node("%Current_Inv").add_theme_color_override("font_color", REQUIREMENT_MET)
 					node.get_node("%Needed_Inv").add_theme_color_override("font_color", REQUIREMENT_MET)
 			else: 
 				node.get_node("%Current_Inv").text = "0"

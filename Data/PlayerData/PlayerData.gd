@@ -6,6 +6,10 @@ var party_order = []
 var inventory: Dictionary[StringName, int] = {}
 var unlocked_classes = ["0", "1", "2", "3", "4"] #this needs to be changed to an enum in the Job dictionary and referenced against that here. 
 
+var blacksmith_inventory: Dictionary[StringName, int] = {
+	&"i0001" : 10
+	}
+
 
 
 

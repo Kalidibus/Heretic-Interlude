@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://d4c3w6cs4w3wa"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_wfl1h"]
+
+[resource]
+script = ExtResource("1_wfl1h")
+skill_id = &"felmage-s012"
+skill_action = &"felmage-s012"
+skill_name = "Profane Sequence"
+skill_book = 4
+skill_description = "Casting spells of the same element in sequence will build stacks of [PROFANE SEQUENCE]. 
+Spend Profane Sequence on powerful finishing spells. [PASSIVE] "
+stat_scaling = Array[int]([8])
+skill_damage_type = 8
+skill_max_level = 1
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

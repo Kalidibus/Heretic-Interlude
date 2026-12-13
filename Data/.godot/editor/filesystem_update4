@@ -1,4 +1,4 @@
-res://Scenes/PauseMenu/SkillsMenu.tscn
+res://Scenes/ItemShop/ItemShopButton.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -6,19 +6,6 @@ res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Skills/In Work/s0011-fortifyfront.tres
-res://Skills/In Work/s0011a-fortifyfront.gd
-res://Skills/In Work/s0012-fortifyback.tres
-res://Skills/In Work/s0012a-fortifyback.gd
-res://Skills/In Work/fortress-s010-fortifyback.gd
-res://Skills/In Work/fortress-s009-fortifyfront.gd
-res://Skills/In Work/s0013-skullsplitter.tres
-res://Skills/In Work/s0013a-skullsplitter.gd
-res://Skills/Skill Files/Class Skills/Fortress/fortress-s011-skullsplitter.tres
-res://Skills/In Work/fortress-s012-debilatio.tres
-res://Skills/In Work/fortress-s012-debilatio.gd
-res://Skills/In Work/s0015-shrapnelburst.tres
-res://Skills/In Work/s0015a-shrapnelburst.gd
-res://Skills/In Work/s0016-perfectshell.tres
-res://Skills/In Work/s0016a-perfectshell.gd
-res://Skills/Skill Files/Class Skills/Fortress/fortress-s014-perfectshell.tres
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s012-blasphemoussequence.tres
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s012-blasphemoussequence.gd
+res://Items/Items.gd
