@@ -20,7 +20,8 @@ var parent_required_level = 1
 @onready var skill_desc_label: Label = %SkillDescLabel
 @onready var line_2d: Line2D = $Line2D
 @export var linked_colour: Color = Color(0.655, 0.129, 0.129)
-
+@export var UNLOCKED_NODE_COLOUR: Color = Color("00aef3")
+@export var GREYED_OUT_COLOUR: Color = Color(0.158, 0.158, 0.158, 1.0)
 func _ready():
 	if get_parent() is SkillUpgradeButton:
 		line_2d.add_point(Vector2(0,0))
@@ -51,6 +52,7 @@ func _on_pressed() -> void:
 			CharacterChanges.LearnSkill(PlayerData.party[char_id], skill_id)
 			
 			UnlockNodes()
+			%Panel.modulate = UNLOCKED_NODE_COLOUR
 
 
 func GetSkillInfo(skill :SkillClass):
@@ -64,6 +66,7 @@ func GetSkillInfo(skill :SkillClass):
 	if PlayerData.party[char_id]["skill_levels"].has(skill):
 		current_level = PlayerData.party[char_id]["skill_levels"][skill]
 		skill_level_label.text = str(PlayerData.party[char_id]["skill_levels"][skill])
+		%Panel.modulate = UNLOCKED_NODE_COLOUR
 	max_level_label.text = str(skill.skill_max_level)
 
 	max_level = skill.skill_max_level
@@ -79,6 +82,9 @@ func CheckParentLevel():
 			disabled = false
 			if current_level > 0:
 				line_2d.default_color = linked_colour
+			%Panel.modulate = Color.WHITE
+		else:
+			%Panel.modulate = GREYED_OUT_COLOUR
 
 func UnlockNodes():
 	panel.show_behind_parent = true
@@ -89,3 +95,4 @@ func UnlockNodes():
 	for skill in skills:
 		if skill is SkillUpgradeButton and current_level >= parent_required_level:
 			skill.disabled = false
+			skill.get_node("%Panel").modulate = Color.WHITE

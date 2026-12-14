@@ -24,3 +24,5 @@ res://Skills/Skill Files/zzDEBUG/POWERWORDKILL.tres
 res://Scenes/Battle Scenes/Entity.gd
 res://Scenes/ItemShop/ItemShopMenu.tscn
 res://Scenes/ItemShop/ItemShopMenu.gd
+res://Scenes/Guild/SkillVendor/SkillUpgradeButton.tscn
+res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
