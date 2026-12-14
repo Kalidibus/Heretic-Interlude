@@ -103,16 +103,16 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eurji"]
 _data = {
-"RESET": SubResource("Animation_q7egb"),
-"fade_to_black": SubResource("Animation_rn4j8"),
-"fade_to_normal": SubResource("Animation_vpegm"),
-"flash_white": SubResource("Animation_rh8jg")
+&"RESET": SubResource("Animation_q7egb"),
+&"fade_to_black": SubResource("Animation_rn4j8"),
+&"fade_to_normal": SubResource("Animation_vpegm"),
+&"flash_white": SubResource("Animation_rh8jg")
 }
 
-[node name="TransitionScreen" type="CanvasLayer"]
+[node name="TransitionScreen" type="CanvasLayer" unique_id=1299189284]
 script = ExtResource("1_uradm")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1125167035]
 modulate = Color(0, 0, 0, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -120,9 +120,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_eurji")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=770243702]
+libraries/ = SubResource("AnimationLibrary_eurji")
+speed_scale = 2.0
+
+[node name="AnimationPlayerslow" type="AnimationPlayer" parent="." unique_id=777617419]
+libraries/ = SubResource("AnimationLibrary_eurji")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="AnimationPlayerslow" to="." method="_on_animation_player_animation_finished"]

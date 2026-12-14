@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://bc02e2lck1lt5"]
 
 [ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="1_nlv5c"]
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_x63bk"]
 
 [resource]
 script = ExtResource("1_nlv5c")
@@ -9,6 +10,6 @@ item_type = 4
 item_subtype = 14
 item_name = "Scrap Metal"
 description = "Placeholder"
-sell_value = 100
+sell_value = 5
 item_rarity = 1
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

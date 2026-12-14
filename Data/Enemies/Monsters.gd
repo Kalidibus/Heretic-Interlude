@@ -1,0 +1,53 @@
+class_name MonsterClass
+extends Resource
+
+@export var sprite: Image
+@export var monster_id: StringName 
+@export var monster_name: String
+@export_multiline var description: String = "placeholder"
+
+@export var starting_level: int = 1
+@export var weapontype = Entity.damage_type.IMPACT
+
+@export var xp_reward_range:Vector2 = Vector2(5,20)
+@export var loot_table: Dictionary[StringName, Vector2] #would be good to change to reference actual loot table files later. int is percentage chance for that drop.
+
+@export var attack_list: Dictionary[StringName, int] #Attack, and percentage chance to use that particular attack
+
+@export var stats: Dictionary[Entity.stat, Entity.stat_scale] = {
+	Entity.stat.MAXHP : Entity.stat_scale.C,
+	Entity.stat.MAXMP: Entity.stat_scale.C,
+	Entity.stat.STR: Entity.stat_scale.C,
+	Entity.stat.DEF: Entity.stat_scale.C,
+	Entity.stat.DEX: Entity.stat_scale.C,
+	Entity.stat.FTH: Entity.stat_scale.C,
+	Entity.stat.INT: Entity.stat_scale.C,
+	Entity.stat.SPD: Entity.stat_scale.C,
+	Entity.stat.RES: Entity.stat_scale.C,
+	Entity.stat.ACC: Entity.stat_scale.C,
+	Entity.stat.EVD: Entity.stat_scale.C,
+	Entity.stat.CRIT: Entity.stat_scale.C,
+	Entity.stat.CRITDMG: Entity.stat_scale.C
+	}
+@export var statres: Dictionary[Entity.status_effects, int] = {
+		Entity.status_effects.POISON: 20,
+		Entity.status_effects.STUN: 50,
+		Entity.status_effects.BURN: 20,
+		Entity.status_effects.BLIND: 20,
+		Entity.status_effects.SEAL: 20
+		}
+		
+#Positive numbers increase resistance. Negative numbers do bonus damage
+#leave TRUE at 0
+@export var damageres: Dictionary[Entity.damage_type, int] = {
+		Entity.damage_type.IMPACT: 0,
+		Entity.damage_type.SLASH: 0,
+		Entity.damage_type.PIERCE: 0,
+		Entity.damage_type.FEL: 0,
+		Entity.damage_type.INFERNAL: 0,
+		Entity.damage_type.LEVIN: 0,
+		Entity.damage_type.DEEP: 0,
+		Entity.damage_type.ERDE: 0,
+		Entity.damage_type.VIRTUOS: 0,
+		Entity.damage_type.TRUE: 0
+		}

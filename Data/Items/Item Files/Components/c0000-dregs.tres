@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://bpgntvohl1bgl"]
 
 [ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="1_l81oq"]
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_vt07i"]
 
 [resource]
 script = ExtResource("1_l81oq")
@@ -10,4 +11,5 @@ item_subtype = 14
 item_name = "Dregs"
 description = "Meager dregs of an age long succumbed to rot."
 sell_value = 25
+can_be_sold = false
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

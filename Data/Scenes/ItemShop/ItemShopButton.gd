@@ -19,6 +19,9 @@ func _on_unlock_button_pressed() -> void:
 			Globals.system_message("Not enough Dregs.")
 	if buysell == &"sell":
 		if await Globals.system_message_choice("Sell " + name + " for " + str(price)+"?", "Yes", "Cancel") == "left":
+			if ItemDict.items_by_id.get(item).item_rarity == ItemClass.rarity.rare or ItemDict.items_by_id.get(item).item_rarity == ItemClass.rarity.legendary:
+				if await Globals.system_message_choice("This is a rare item. Are you sure?", "Yes", "Cancel") == "right":
+					return
 			CharacterChanges.AddtoInventory(&"c0000", price)
 			CharacterChanges.RemovefromInventory(item, 1)
 			

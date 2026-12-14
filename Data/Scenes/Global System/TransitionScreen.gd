@@ -4,6 +4,7 @@ signal on_transition_finished
 
 @onready var color_rect = $ColorRect
 @onready var animation_player = $AnimationPlayer
+@onready var animation_player_slow = $AnimationPlayerslow
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,7 +16,7 @@ func transition():
 
 func battle_transition():
 	color_rect.visible = true
-	animation_player.play("flash_white")
+	animation_player_slow.play("flash_white")
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "fade_to_black":

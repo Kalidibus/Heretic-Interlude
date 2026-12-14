@@ -54,6 +54,7 @@ theme = ExtResource("2_gqw84")
 text = "Options"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=552083034]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 10
@@ -71,11 +72,13 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 
 [node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=1279211367]
+unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 size_flags_horizontal = 10
 theme = ExtResource("2_gqw84")
-text = "Exit Game"
+text = "Return to Town"
 
 [node name="Timer" type="Timer" parent="." unique_id=1941924282]
 wait_time = 0.05

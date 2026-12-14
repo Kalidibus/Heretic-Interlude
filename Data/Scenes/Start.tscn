@@ -180,6 +180,11 @@ layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Inn"
 
+[node name="Party" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1727114037]
+layout_mode = 2
+theme = ExtResource("3_4ibb0")
+text = "Party"
+
 [node name="Spacer" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2134497445]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
@@ -229,8 +234,9 @@ mouse_filter = 2
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/HireButton" to="." method="_on_hire_button_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Refractory" to="." method="_on_refractory_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Inn" to="." method="_on_inn_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Party" to="." method="_on_party_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
 [connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_Button3_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]

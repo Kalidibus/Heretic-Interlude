@@ -193,9 +193,17 @@ func lose():
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")
 	
 func _on_flee_pressed() -> void:
-	TransitionScreen.transition()
-	await TransitionScreen.on_transition_finished
-	get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+	if await Globals.system_message_choice("Attempt to Flee this Battle?", "Flee", "Cancel") == "left":
+		var flee_roll = Globals.RNG()
+		if flee_roll <= Globals.FLEE_CHANCE:
+			Globals.system_message_no_button("Escape Successful!", 1.5)
+			await get_tree().create_timer(1.75).timeout
+			TransitionScreen.transition()
+			await TransitionScreen.on_transition_finished
+			get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+		else:
+			Globals.system_message("Escape failed.")
+			%CombatGUI.emit_signal("turn_selected")
 
 func AurasCheck(result:ActionResult):
 		#Checks ActionResult for miss / crit etc and passes to auras for next action

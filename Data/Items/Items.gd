@@ -65,11 +65,12 @@ enum uses {
 @export var item_slot: slot
 @export var item_name: String
 @export_multiline var description: String = "placeholder"
-@export var sell_value: int = 0
-@export var purchase_price: int = 0
+@export var sell_value: int = 1
+@export var purchase_price: int = 50
 @export var item_rarity: rarity
 @export var weapon_damage_modifiers: Dictionary[Entity.damage_type, int] = {}
 @export var can_be_used: uses
+@export var can_be_sold: bool = true
 @export var effect_on_use: SkillClass
 
 # Use stat names as keys, such as &"FTH" or &"STR".

@@ -55,6 +55,7 @@ func _ready() -> void:
 	#quick pause
 	add_loot()
 	await get_tree().create_timer(0.2).timeout
+	%ConfirmButton.grab_focus()
 	count_up(0, Globals.queuedxp)
 	await get_tree().create_timer(0.3).timeout
 	reward_XP()

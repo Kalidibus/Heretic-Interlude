@@ -11,4 +11,5 @@ item_subtype = 14
 item_name = "Bone of Dancer"
 description = "The Bone of a Dancer"
 item_rarity = 2
+can_be_sold = false
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bsf78yj0pjnym"]
 
-[ext_resource type="Script" uid="uid://bp7pbmbno3mkg" path="res://Scenes/ItemShop/item_shop_button.gd" id="1_q7ggi"]
+[ext_resource type="Script" uid="uid://bp7pbmbno3mkg" path="res://Scenes/ItemShop/ItemShopButton.gd" id="1_q7ggi"]
 [ext_resource type="Texture2D" uid="uid://4081ifol8kv5" path="res://Assets/Classes/Dancer/Dancer-profile.png" id="2_lbee1"]
 
 [node name="UnlockGUIBox" type="MarginContainer" unique_id=1256627967]

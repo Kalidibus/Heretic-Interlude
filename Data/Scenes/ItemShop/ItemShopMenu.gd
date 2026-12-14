@@ -18,7 +18,10 @@ func _ready() -> void:
 		type_option.add_item(display_name, type_id)
 	#ShopKeeperAnimation()
 	set_dregs()
-
+	
+	await get_tree().create_timer(0.2).timeout
+	%CraftingButton.grab_focus()
+	
 func fill_items(buysell:StringName):
 	var inventory: Dictionary
 	
@@ -29,36 +32,45 @@ func fill_items(buysell:StringName):
 		inventory = PlayerData.blacksmith_inventory
 	if buysell == &"sell":
 		inventory = PlayerData.inventory
-		
+
 	if not inventory.is_empty():
 		for n: StringName in inventory:
-			var cost: int = 0 
-			var node = item_node.instantiate()
+			if ItemDict.items_by_id.get(n).can_be_sold == false: 
+				pass
+			else:
+				var cost: int = 0 
+				var node = item_node.instantiate()
 
-			if buysell == &"buy":
-				cost = ItemDict.items_by_id.get(n).purchase_price
-			if buysell == &"sell":
-				cost = ItemDict.items_by_id.get(n).sell_value
+				if buysell == &"buy":
+					cost = ItemDict.items_by_id.get(n).purchase_price
+				if buysell == &"sell":
+					cost = ItemDict.items_by_id.get(n).sell_value
 
-			node.get_node("%ItemName").text = ItemDict.items_by_id.get(n).item_name
-			node.get_node("%Price").text = str(cost)
-			node.get_node("%Description").text = str(ItemDict.items_by_id.get(n).description)
+				node.get_node("%ItemName").text = ItemDict.items_by_id.get(n).item_name
+				node.get_node("%Price").text = str(cost)
+				node.get_node("%Description").text = str(ItemDict.items_by_id.get(n).description)
+				
+				#needed to allow button to know what items to buy
+				node.item = n
+				node.price = cost
+				node.item_shop_main_script = self
+				node.buysell = buysell
+				
+				if buysell == &"buy" and ItemDict.items_by_id.get(n).purchase_price > PlayerData.inventory.get(&"c0000", 0):
+					node.get_node("%Price").add_theme_color_override("font_color", CANT_AFFORD_COLOUR)
 			
-			#needed to allow button to know what items to buy
-			node.item = n
-			node.price = cost
-			node.item_shop_main_script = self
-			node.buysell = buysell
-			
-			if buysell == &"buy" and ItemDict.items_by_id.get(n).purchase_price > PlayerData.inventory.get(&"c0000", 0):
-				node.get_node("%Price").add_theme_color_override("font_color", CANT_AFFORD_COLOUR)
-		
-			%BuySellContainer.add_child(node)
+				%BuySellContainer.add_child(node)
 
+	if %BuySellContainer.get_children().is_empty():
+		print(PlayerData.inventory)
+		var label = Label.new()
+		label.text = "No Items Available."
+		container.add_child(label)
 
 func fill_blueprints():
 	for child in container.get_children():
 		child.queue_free()
+		
 	if not PlayerData.inventory.is_empty():
 		for n :StringName in PlayerData.inventory:
 			var item: ItemClass = ItemDict.items_by_id.get(n)
@@ -67,6 +79,12 @@ func fill_blueprints():
 				container.add_child(node)
 				node.fill_blueprint_requirements(item)
 				node.get_node("%UnlockButton").pressed.connect(_on_blueprint_button_pressed.bind(item))
+
+	if container.get_children().is_empty():
+		print(PlayerData.inventory)
+		var label = Label.new()
+		label.text = "No Blueprints Available."
+		container.add_child(label)
 
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")

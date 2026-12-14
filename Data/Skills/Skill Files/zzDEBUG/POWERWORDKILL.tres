@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillClass" format=3 uid="uid://c0pwy4num8yj7"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_1k8c4"]
+
+[resource]
+script = ExtResource("1_1k8c4")
+skill_id = &"POWERWORDKILL"
+skill_action = &"POWERWORDKILL"
+skill_name = "POWER WORD: KILL"
+skill_description = "Kill an enemy"
+skill_type = 1
+skill_target = 1
+stat_scaling = Array[int]([4])
+skill_general_modifier = 999.0
+metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

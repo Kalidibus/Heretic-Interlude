@@ -1,3 +1,4 @@
+Button
 ScrollContainer
 MarginContainer
 ColorRect
@@ -5,7 +6,6 @@ NinePatchRect
 Panel
 Label
 HBoxContainer
-Button
 VBoxContainer
 Control
 Container

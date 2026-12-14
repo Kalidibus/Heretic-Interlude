@@ -10,6 +10,7 @@ var mapobj_default = "TileData#36037461163"
 var mapobj_pillar = Vector2i(0, 3)
 
 func _ready():
+	Globals.player_state = &"DUNGEON"
 	generate_map()
 	
 	if Globals.mappos != null:

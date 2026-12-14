@@ -1,6 +1,7 @@
 extends MarginContainer
 
 func _ready():
+	Globals.player_state = &"TOWN"
 	%Dungeon.grab_focus()
 
 func _on_StartButton_pressed():
@@ -137,4 +138,23 @@ func _on_button_4_pressed() -> void:
 		PlayerData.party[str(newcharid)] = PlayerData.roster[str(newcharid)]
 		PlayerData.party_order.append(str(newcharid))
 		#
-		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], SkillDict.skills_by_id.get(&"fortress-s002"), 1)
+		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], SkillDict.skills_by_id.get(&"POWERWORDKILL"), 1)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if PlayerData.party.is_empty():
+			Globals.system_message("Create a Party first.")
+		else:
+			#TransitionScreen.transition()
+			#await TransitionScreen.on_transition_finished
+			get_tree().change_scene_to_file("res://Scenes/PauseMenu/PauseMenu.tscn") #player state is defined in Globals, and above in ready script
+
+
+func _on_party_pressed() -> void:
+	if PlayerData.party.is_empty():
+		Globals.system_message("Create a Party first.")
+	else:
+		TransitionScreen.transition()
+		await TransitionScreen.on_transition_finished
+		get_tree().change_scene_to_file("res://Scenes/PauseMenu/PauseMenu.tscn")

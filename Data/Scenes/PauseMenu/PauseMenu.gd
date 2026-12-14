@@ -8,12 +8,15 @@ func _ready() -> void:
 	ClearScreen()
 	%MenuContainer.add_child(menu.instantiate())
 	currentscreen = "party"
-	$VBoxContainer/HBoxContainer/QuitButton.grab_focus()
+	
 	
 	#This prevents the escape key from getting read too early and closing the pause menu immediately 
 	await get_tree().create_timer(0.2).timeout
 	$Timer.start()
+	%QuitButton.grab_focus()
 	
+	if QuestManager.active_quest == QuestManager.quest_type.COMPLETE and Globals.player_state == &"DUNGEON":
+		%ExitButton.visible = true
 
 
 func ClearScreen() -> void:
@@ -36,7 +39,11 @@ func _on_options_button_pressed() -> void:
 func _on_quit_button_pressed() -> void:
 		TransitionScreen.transition()
 		await TransitionScreen.on_transition_finished
-		get_tree().change_scene_to_file("res://Scenes/Dungeon/World.tscn")
+		if Globals.player_state == &"TOWN":
+			get_tree().call_deferred("change_scene_to_file", "res://Scenes/Start.tscn")
+		else:
+			get_tree().call_deferred("change_scene_to_file", "res://Scenes/Dungeon/World.tscn")
+
 
 
 func _on_party_button_pressed() -> void:
@@ -60,4 +67,7 @@ func _on_timer_timeout() -> void:
 	if Escape:
 		TransitionScreen.transition()
 		await TransitionScreen.on_transition_finished
-		get_tree().call_deferred("change_scene_to_file", "res://Scenes/Dungeon/World.tscn")
+		if Globals.player_state == &"TOWN":
+			get_tree().call_deferred("change_scene_to_file", "res://Scenes/Start.tscn")
+		else:
+			get_tree().call_deferred("change_scene_to_file", "res://Scenes/Dungeon/World.tscn")

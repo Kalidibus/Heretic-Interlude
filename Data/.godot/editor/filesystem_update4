@@ -1,4 +1,4 @@
-res://Scenes/ItemShop/ItemShopMenu.tscn
+res://Enemies/EnemyDict.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -6,6 +6,21 @@ res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
+res://Scenes/Start.gd
+res://Scenes/Global System/Globals.gd
+res://Scenes/PauseMenu/PauseMenu.tscn
+res://Scenes/PauseMenu/PauseMenu.gd
+res://Scenes/Dungeon/World.gd
+res://Scenes/Global System/TransitionScreen.tscn
+res://Scenes/Start.tscn
+res://Scenes/Global System/TransitionScreen.gd
+res://Scenes/Dungeon/Player.gd
+res://Scenes/Battle Scenes/Combat.tscn
+res://Scenes/Battle Scenes/Combat.gd
+res://Scenes/End of Combat/EndOfCombat.tscn
+res://Scenes/End of Combat/EndofCombat.gd
+res://Skills/Skill Files/zzDEBUG/POWERWORDKILL.gd
+res://Skills/Skill Files/zzDEBUG/POWERWORDKILL.tres
+res://Scenes/Battle Scenes/Entity.gd
+res://Scenes/ItemShop/ItemShopMenu.tscn
 res://Scenes/ItemShop/ItemShopMenu.gd
-res://Scenes/ItemShop/ItemShopButton.tscn
-res://Scenes/ItemShop/item_shop_button.gd
