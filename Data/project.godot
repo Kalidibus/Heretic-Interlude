@@ -33,6 +33,7 @@ QuestManager="*res://Scenes/Global System/quest_manager.gd"
 JobDict="*res://Classes/Classes.tscn"
 ItemDict="*uid://cuygk1sl8ww2a"
 SkillDict="*uid://rjdqsbwsun6i"
+CutsceneDict="*uid://bygblpbeo5rdq"
 
 [display]
 

@@ -54,7 +54,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0.0784314, 0.00392157, 0.00392157, 1), Color(0.0774532, 0.00437564, 0.00437408, 1)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_vpegm"]
@@ -71,6 +71,34 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pqa18"]
+resource_name = "fade_to_red"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.0784314, 0.00392157, 0.00392157, 1), Color(0.0774532, 0.00437564, 0.00437408, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_rh8jg"]
@@ -106,6 +134,7 @@ _data = {
 &"RESET": SubResource("Animation_q7egb"),
 &"fade_to_black": SubResource("Animation_rn4j8"),
 &"fade_to_normal": SubResource("Animation_vpegm"),
+&"fade_to_red": SubResource("Animation_pqa18"),
 &"flash_white": SubResource("Animation_rh8jg")
 }
 

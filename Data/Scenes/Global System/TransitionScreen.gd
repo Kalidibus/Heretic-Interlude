@@ -12,17 +12,24 @@ func _ready() -> void:
 	
 func transition():
 	color_rect.visible = true
-	animation_player.play("fade_to_black")
+	animation_player.play("fade_to_red")
 
 func battle_transition():
 	color_rect.visible = true
 	animation_player_slow.play("flash_white")
+
+func black_transition():
+	color_rect.visible = true
+	animation_player_slow.play("fade_to_black")
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "fade_to_black":
 			animation_player.play("fade_to_normal")
 			on_transition_finished.emit()
 	elif anim_name == "flash_white":
+			animation_player.play("fade_to_normal")
+			on_transition_finished.emit()
+	elif anim_name == "fade_to_red":
 			animation_player.play("fade_to_normal")
 			on_transition_finished.emit()
 	elif anim_name == "fade_to_normal":

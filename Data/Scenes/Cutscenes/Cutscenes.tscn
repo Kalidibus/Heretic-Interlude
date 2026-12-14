@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ci40kvbtxq6rw"]
+
+[ext_resource type="Script" uid="uid://ce2nwhj4n0mvb" path="res://Scenes/Cutscenes/Cutscenes.gd" id="1_ljrn2"]
+
+[node name="Cutscenes" type="Control" unique_id=1278908814]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ljrn2")

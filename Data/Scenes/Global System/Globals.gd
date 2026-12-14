@@ -3,6 +3,8 @@ extends Node
 @onready var popup = preload("res://Scenes/Global System/SystemNotification.tscn")
 @onready var choice_popup = preload("res://Scenes/Global System/SystemChoice.tscn")
 
+var DEBUG_MODE :bool = true
+
 var camera = null
 
 const GRID_SIZE = 2

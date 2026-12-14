@@ -18,7 +18,7 @@ func _on_OptionsButton_pressed():
 		Globals.system_message("Party has not yet been created")
 		return
 	else: 
-		get_tree().change_scene_to_file("res://Scenes/QuestSelect.tscn")
+		get_tree().change_scene_to_file("res://Scenes/Quest Selection/QuestSelect.tscn")
 
 func _on_QuitButton_pressed():
 	var choice = await Globals.system_message_choice("Do you wish to save your game before quitting?", "Yes", "No")
@@ -81,9 +81,9 @@ func _on_inn_pressed() -> void:
 
 
 func _on_button_3_pressed() -> void:
-	TransitionScreen.transition()
+	TransitionScreen.black_transition()
 	await TransitionScreen.on_transition_finished
-	get_tree().change_scene_to_file("res://Scenes/Global System/EndOfCombat.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Cutscenes/Cutscenes.tscn")
 
 
 func _on_button_4_pressed() -> void:

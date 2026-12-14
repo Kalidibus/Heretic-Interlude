@@ -1,4 +1,4 @@
-res://Enemies/EnemyDict.tscn
+res://Scenes/Guild/SkillVendor/SkillUpgradeButton.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -6,23 +6,16 @@ res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Scenes/Start.gd
 res://Scenes/Global System/Globals.gd
-res://Scenes/PauseMenu/PauseMenu.tscn
-res://Scenes/PauseMenu/PauseMenu.gd
-res://Scenes/Dungeon/World.gd
-res://Scenes/Global System/TransitionScreen.tscn
+res://Scenes/Start.gd
+res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn
+res://Scenes/Cutscenes/Cutscenes.tscn
+res://Scenes/Cutscenes/Cutscenes.gd
 res://Scenes/Start.tscn
+res://Scenes/Global System/TransitionScreen.tscn
 res://Scenes/Global System/TransitionScreen.gd
-res://Scenes/Dungeon/Player.gd
-res://Scenes/Battle Scenes/Combat.tscn
-res://Scenes/Battle Scenes/Combat.gd
-res://Scenes/End of Combat/EndOfCombat.tscn
-res://Scenes/End of Combat/EndofCombat.gd
-res://Skills/Skill Files/zzDEBUG/POWERWORDKILL.gd
-res://Skills/Skill Files/zzDEBUG/POWERWORDKILL.tres
-res://Scenes/Battle Scenes/Entity.gd
-res://Scenes/ItemShop/ItemShopMenu.tscn
-res://Scenes/ItemShop/ItemShopMenu.gd
-res://Scenes/Guild/SkillVendor/SkillUpgradeButton.tscn
-res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
+res://Scenes/Cutscenes/BlackScreenLinesResource.gd
+res://Scenes/Cutscenes/Opening/Opening.tres
+res://Scenes/CutsceneDict.gd
+res://Scenes/Cutscenes/CutsceneDict.gd
+res://Scenes/Cutscenes/Scene Files/Opening/Opening.tres

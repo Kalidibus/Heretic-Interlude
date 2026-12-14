@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlackScreenLines" format=3 uid="uid://b1tmayn2lwxlw"]
+
+[ext_resource type="Script" uid="uid://blxic0eqrgif8" path="res://Scenes/Cutscenes/BlackScreenLinesResource.gd" id="1_ulq0l"]
+
+[resource]
+script = ExtResource("1_ulq0l")
+cutscene_id = &"c001-opening"
+lines = Array[String](["...", "... Is that you I hear?", "... Your faint breath just barely heard amidst the roiling waves?", "I may simply be imagining it.", "If you are there.
+If you can hear me.", "Then please.", "Find me."])
+metadata/_custom_type_script = "uid://blxic0eqrgif8"
