@@ -13,10 +13,18 @@ func _ready() -> void:
 
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://Scenes/Start.tscn")
+
 
 func _on_create_char_button_pressed() -> void:
-	var newcharid
 	var user_entered_name = %UserEnteredName.text
+	CreateCharacter(user_entered_name)
+	
+func CreateCharacter(name: String):
+	var newcharid
+	var user_entered_name = name
 	var user_selected_job = %OptionButton.selected
 	var cost = JobDict.GetHireCost(user_selected_job)
 	
@@ -77,6 +85,8 @@ func _on_create_char_button_pressed() -> void:
 		var choice2 = await Globals.system_message_choice("Successfully hired " + user_entered_name + " as a " + JobDict.JobName(user_selected_job) + "!\nWould you like to adjust your current party now?", "Yes", "No")
 		if choice2 == "left": get_tree().change_scene_to_file("res://Scenes//Guild/PartyBuild.tscn")
 
+	%UserEnteredName.text = ""
+	%UserEnteredName.grab_focus()
 
 #If the party isn't full, automatically add the new character. Mostly to stop annoying me during testing. 
 func AutoAddtoParty(new_char):
@@ -166,3 +176,7 @@ func _on_skills_button_pressed() -> void:
 		return
 	else:
 		get_tree().change_scene_to_file("res://Scenes/Guild/SkillVendor/SkillTreeMenu.tscn")
+
+
+func _on_user_entered_name_text_submitted(user_entered_name: String) -> void:
+	CreateCharacter(user_entered_name)

@@ -55,7 +55,7 @@ func FillTree():
 		node.GetSkillInfo(skill)
 		node.RefreshInfo()
 		count += 1
-
+	skill_tree_node.get_node("%Skill1").grab_focus()
 
 
 func UpdateCount():
@@ -64,7 +64,9 @@ func UpdateCount():
 
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Guild/CharacterCreate.tscn")
-
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://Scenes/Guild/CharacterCreate.tscn")
 
 func _on_back_button_pressed() -> void:
 	%ForwardButton.disabled = false

@@ -7,6 +7,7 @@ custom_minimum_size = Vector2(0, 1600)
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
+offset_bottom = 1600.0
 grow_horizontal = 2
 
 [node name="Panel" type="Panel" parent="." unique_id=1588280563]

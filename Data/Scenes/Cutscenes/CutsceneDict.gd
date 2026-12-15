@@ -9,7 +9,7 @@ func _ready() -> void:
 		if path.get_extension() == "tres":
 			var cutscene := load(path) as BlackScreenLines
 			cutscenes_by_id[cutscene.cutscene_id] = cutscene
-	print(cutscenes_by_id)
+
 
 
 func _get_files_recursive(directory_path: String) -> Array[String]:

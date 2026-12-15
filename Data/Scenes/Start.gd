@@ -2,8 +2,24 @@ extends MarginContainer
 
 func _ready():
 	Globals.player_state = &"TOWN"
-	%Dungeon.grab_focus()
-
+	
+	if Globals.FIRST_BOOT == true:
+		CharacterChanges.AddtoInventory(&"c0000", 15)
+		Globals.FIRST_BOOT = false
+		
+	if not PlayerData.party:
+		%Dungeon.disabled = true
+		%Refractory.disabled = true
+		%Inn.disabled = true
+		%Party.disabled = true
+		%HireButton.grab_focus()
+	else:
+		%Dungeon.disabled = false
+		%Refractory.disabled = false
+		%Inn.disabled = false
+		%Party.disabled = false
+		%Dungeon.grab_focus()
+		
 func _on_StartButton_pressed():
 	if not PlayerData.party:
 		Globals.system_message("Party has not yet been created")
@@ -63,10 +79,8 @@ func _on_button_pressed() -> void:
 	CharacterChanges.AddtoInventory(&"bp0001d-dancer", 1)
 
 func _on_refractory_pressed() -> void:
-	if PlayerData.party.is_empty():
-		Globals.system_message("Create a Party first.")
-	else:
-		get_tree().change_scene_to_file("res://Scenes/ItemShop/ItemShopMenu.tscn")
+
+	get_tree().change_scene_to_file("res://Scenes/ItemShop/ItemShopMenu.tscn")
 
 
 func _on_button_2_pressed() -> void:
@@ -74,10 +88,7 @@ func _on_button_2_pressed() -> void:
 
 
 func _on_inn_pressed() -> void:
-	if PlayerData.party.is_empty():
-		Globals.system_message("Create a Party first.")
-	else:
-		get_tree().change_scene_to_file("res://Scenes/InnShop/InnShopMenu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/InnShop/InnShopMenu.tscn")
 
 
 func _on_button_3_pressed() -> void:
@@ -152,9 +163,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_party_pressed() -> void:
-	if PlayerData.party.is_empty():
-		Globals.system_message("Create a Party first.")
-	else:
 		TransitionScreen.transition()
 		await TransitionScreen.on_transition_finished
 		get_tree().change_scene_to_file("res://Scenes/PauseMenu/PauseMenu.tscn")

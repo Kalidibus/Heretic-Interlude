@@ -4,7 +4,7 @@ extends Node
 @onready var choice_popup = preload("res://Scenes/Global System/SystemChoice.tscn")
 
 var DEBUG_MODE :bool = true
-
+var FIRST_BOOT :bool = true
 var camera = null
 
 const GRID_SIZE = 2

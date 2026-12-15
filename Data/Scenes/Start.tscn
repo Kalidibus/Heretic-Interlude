@@ -44,6 +44,7 @@ visible = false
 layout_mode = 2
 
 [node name="DebugMenu" type="Control" parent="." unique_id=835506155]
+visible = false
 layout_mode = 2
 
 [node name="StartButton" type="Button" parent="DebugMenu" unique_id=578371607]
@@ -166,21 +167,25 @@ custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
 [node name="HireButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1275060388]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Guild"
 
 [node name="Refractory" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=992134431]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Refractory"
 
 [node name="Inn" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=586049268]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Inn"
 
 [node name="Party" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1727114037]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Party"
@@ -190,16 +195,19 @@ custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
 [node name="SaveButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=224357115]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Save"
 
 [node name="LoadButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2048622388]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Load"
 
 [node name="PauseButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2099549986]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
@@ -210,6 +218,7 @@ custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
 [node name="QuitButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2063258075]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Exit"

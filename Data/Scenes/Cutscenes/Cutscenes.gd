@@ -2,6 +2,7 @@ extends Control
 
 const DIALOGUE_SPEED = 0.04
 const NEW_LINE_SPEED = 1
+
 var dialogue_label: Label
 @onready var blackscreen_cutscene: PackedScene = preload("res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn")
 var screen: Node = null
@@ -14,11 +15,17 @@ func _ready() -> void:
 	for line :String in Get_Lines():
 		await show_dialogue(line)
 		await get_tree().create_timer(NEW_LINE_SPEED).timeout
-
+	
+	var animation = screen.get_node("%AnimationPlayer")
+	animation.play("fade_out")
+	await animation.animation_finished
+	get_tree().change_scene_to_file("res://Scenes/Start.tscn")
+	
 func Get_Lines():
 	return CutsceneDict.cutscenes_by_id.get(&"c001-opening").lines
 	
 func show_dialogue(message: String) -> void:
+	dialogue_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	dialogue_label.text = message
 	dialogue_label.visible_characters = 0
 

@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cd31fcttlfqkr"]
+
+[ext_resource type="Script" uid="uid://d16abtlrlexwh" path="res://Scenes/Boot.gd" id="1_tmp6q"]
+[ext_resource type="Texture2D" uid="uid://cst88cnwdircw" path="res://Assets/UI/Boot.png" id="2_pthed"]
+
+[sub_resource type="Animation" id="Animation_0g2dh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pbnua"]
+resource_name = "fade_in_boot"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tmp6q"]
+resource_name = "fade_out"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ar81"]
+_data = {
+&"RESET": SubResource("Animation_0g2dh"),
+&"fade_in_boot": SubResource("Animation_pbnua"),
+&"fade_out": SubResource("Animation_tmp6q")
+}
+
+[node name="Boot" type="MarginContainer" unique_id=1891492371]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tmp6q")
+
+[node name="BootSplash" type="TextureRect" parent="." unique_id=1263462642]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_pthed")
+expand_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=187723181]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1569304031]
+libraries/ = SubResource("AnimationLibrary_8ar81")

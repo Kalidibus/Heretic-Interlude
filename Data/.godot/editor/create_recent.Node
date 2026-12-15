@@ -1,6 +1,10 @@
+RichTextLabel
 Label
-MarginContainer
+AnimationPlayer
+AnimationTree
 ColorRect
+MarginContainer
+TextureRect
 Button
 ScrollContainer
 NinePatchRect
@@ -9,6 +13,3 @@ HBoxContainer
 VBoxContainer
 Control
 Container
-PopupMenu
-TextureRect
-SkillUpgradeButton

@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ce2nwhj4n0mvb" path="res://Scenes/Cutscenes/Cutscenes.gd" id="1_ljrn2"]
 
-[node name="Cutscenes" type="Control" unique_id=1278908814]
-layout_mode = 3
+[node name="Cutscenes" type="MarginContainer" unique_id=780958572]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
