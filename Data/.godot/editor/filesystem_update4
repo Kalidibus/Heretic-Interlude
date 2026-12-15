@@ -1,21 +1,21 @@
+res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
-res://Shaders/Pulse.gdshader
-res://Shaders/Vignette.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
-res://Scenes/Boot.tscn
-res://Scenes/Boot.gd
-res://Scenes/Global System/TransitionScreen.tscn
-res://Scenes/Global System/Globals.gd
-res://Scenes/Cutscenes/Cutscenes.tscn
-res://Scenes/Cutscenes/Cutscenes.gd
-res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn
-res://Scenes/Cutscenes/CutsceneDict.gd
-res://Scenes/Start.gd
+res://Shaders/Pulse.gdshader
+res://Shaders/Vignette.gdshader
 res://Scenes/Start.tscn
+res://Scenes/Start.gd
 res://Scenes/Guild/CharacterCreate.gd
-res://Scenes/Guild/CharacterCreate.tscn
-res://Classes/Bastard Fist/SkillTree-BastardFist.tscn
-res://Scenes/Guild/SkillVendor/SkillTreeMenu.gd
+res://Items/Item Files/Components/c0005-ruinouscitrine.tres
+res://Skills/Skill Files/Monster Skills/distrust-s01.gd
+res://Skills/Skill Files/Monster Skills/brainrot-s01.gd
+res://Skills/Skill Files/Monster Skills/distrust-s02.gd
+res://Skills/Skill Files/Monster Skills/misalign-s01.gd
+res://Skills/Skill Files/Monster Skills/misalign-s02.gd
+res://Skills/Skill Files/Monster Skills/pylon-s01.gd
+res://Skills/Skill Files/Monster Skills/pylon-s02.gd
+res://Enemies/Arid/Regular/mon_distrust.gd
+res://Scenes/Battle Scenes/Entity.gd

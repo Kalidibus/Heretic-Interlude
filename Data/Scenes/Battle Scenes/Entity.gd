@@ -342,7 +342,7 @@ func MPCost(skillfile :SkillClass):
 func CloseTurn():
 	CombatGUI.ClearSecondMenu()
 	await get_tree().create_timer(Globals.PLAY_SPEED).timeout
-	print(charname +" turn ended")
+
 	emit_signal("turn_complete")
 
 func dies():

@@ -19,7 +19,10 @@ func _ready():
 		%Inn.disabled = false
 		%Party.disabled = false
 		%Dungeon.grab_focus()
-		
+	%AnimationPlayer.play(&"fade_in")
+	await %AnimationPlayer.animation_finished
+	
+
 func _on_StartButton_pressed():
 	if not PlayerData.party:
 		Globals.system_message("Party has not yet been created")

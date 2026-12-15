@@ -6,10 +6,10 @@ func queue():
 
 func execute(actionfromqueue):
 	var target = actionfromqueue.target
-	var owner = actionfromqueue.owner
+	var actionowner = actionfromqueue.owner
 
-	if await owner.CheckMiss(target): return
-	var dealt_damage = await owner.Damage(target, owner.Stat(Entity.stat.DEX), Entity.damage_type.PIERCE) 
-	owner.BattleLog("The " + owner.charname + " pierces " + target.charname + " with venomous needles for " + str(dealt_damage.damage) + " damage!")
+	if await actionowner.CheckMiss(target): return
+	var dealt_damage = await actionowner.Damage(target, actionowner.Stat(Entity.stat.DEX), Entity.damage_type.PIERCE) 
+	actionowner.BattleLog("The " + actionowner.charname + " pierces " + target.charname + " with venomous needles for " + str(dealt_damage.damage) + " damage!")
 	target.AttemptStatusAilment(Entity.status_effects.POISON, 10, 3, -30)
-	owner.CloseTurn()
+	actionowner.CloseTurn()

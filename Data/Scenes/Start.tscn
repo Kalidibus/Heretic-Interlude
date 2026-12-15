@@ -25,29 +25,88 @@ shader_parameter/vignette_strength = 3.0
 shader_parameter/dither_strength = 0.03
 shader_parameter/vignette_color = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_45hv8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeIn:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FadeIn:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yf7sp"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeIn:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FadeIn:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bdeo3"]
+_data = {
+&"RESET": SubResource("Animation_45hv8"),
+&"fade_in": SubResource("Animation_yf7sp")
+}
+
 [node name="Start" type="MarginContainer" unique_id=1712661582]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -319.0
-offset_right = 200.0
-offset_bottom = 319.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2")
 
-[node name="Panel" type="Panel" parent="." unique_id=512191671]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1789096077]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=512191671]
 visible = false
 layout_mode = 2
 
-[node name="DebugMenu" type="Control" parent="." unique_id=835506155]
+[node name="DebugMenu" type="Control" parent="MarginContainer" unique_id=835506155]
 visible = false
 layout_mode = 2
 
-[node name="StartButton" type="Button" parent="DebugMenu" unique_id=578371607]
+[node name="StartButton" type="Button" parent="MarginContainer/DebugMenu" unique_id=578371607]
 layout_mode = 0
 offset_left = 467.0
 offset_top = 316.0
@@ -55,7 +114,7 @@ offset_right = 675.0
 offset_bottom = 347.0
 text = "[Dev] Go direct to Combat"
 
-[node name="Button" type="Button" parent="DebugMenu" unique_id=184384251]
+[node name="Button" type="Button" parent="MarginContainer/DebugMenu" unique_id=184384251]
 layout_mode = 0
 offset_left = 474.0
 offset_top = 354.0
@@ -63,31 +122,31 @@ offset_right = 627.0
 offset_bottom = 385.0
 text = "DEBUG [Get Items]"
 
-[node name="Sprite2D" type="Sprite2D" parent="DebugMenu" unique_id=1751402634]
+[node name="Sprite2D" type="Sprite2D" parent="MarginContainer/DebugMenu" unique_id=1751402634]
 visible = false
 position = Vector2(6, 618)
 scale = Vector2(0.16483, 0.16483)
 texture = ExtResource("2_w7kvi")
 
-[node name="Sprite2D2" type="Sprite2D" parent="DebugMenu" unique_id=86023142]
+[node name="Sprite2D2" type="Sprite2D" parent="MarginContainer/DebugMenu" unique_id=86023142]
 visible = false
 position = Vector2(405, 603)
 scale = Vector2(0.16483, 0.16483)
 texture = ExtResource("3_tehd8")
 
-[node name="Sprite2D3" type="Sprite2D" parent="DebugMenu" unique_id=814188226]
+[node name="Sprite2D3" type="Sprite2D" parent="MarginContainer/DebugMenu" unique_id=814188226]
 visible = false
 position = Vector2(301, 683)
 scale = Vector2(0.16483, 0.16483)
 texture = ExtResource("4_5lx84")
 
-[node name="Sprite2D4" type="Sprite2D" parent="DebugMenu" unique_id=1723154160]
+[node name="Sprite2D4" type="Sprite2D" parent="MarginContainer/DebugMenu" unique_id=1723154160]
 visible = false
 position = Vector2(143, 682)
 scale = Vector2(0.16483, 0.16483)
 texture = ExtResource("5_kx5lb")
 
-[node name="Button2" type="Button" parent="DebugMenu" unique_id=862127571]
+[node name="Button2" type="Button" parent="MarginContainer/DebugMenu" unique_id=862127571]
 layout_mode = 0
 offset_left = 474.0
 offset_top = 400.0
@@ -95,7 +154,7 @@ offset_right = 639.0
 offset_bottom = 431.0
 text = "DEBUG [Get 15 dregs]"
 
-[node name="Button3" type="Button" parent="DebugMenu" unique_id=566225204]
+[node name="Button3" type="Button" parent="MarginContainer/DebugMenu" unique_id=566225204]
 layout_mode = 0
 offset_left = 474.0
 offset_top = 446.0
@@ -103,7 +162,7 @@ offset_right = 648.0
 offset_bottom = 477.0
 text = "DEBUG [popup dialogue]"
 
-[node name="Button4" type="Button" parent="DebugMenu" unique_id=208298399]
+[node name="Button4" type="Button" parent="MarginContainer/DebugMenu" unique_id=208298399]
 layout_mode = 0
 offset_left = 473.0
 offset_top = 501.0
@@ -111,37 +170,37 @@ offset_right = 647.0
 offset_bottom = 532.0
 text = "DEBUG [fill party]"
 
-[node name="MainMenu" type="VBoxContainer" parent="." unique_id=195400426]
+[node name="MainMenu" type="VBoxContainer" parent="MarginContainer" unique_id=195400426]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainMenu" unique_id=29877133]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MainMenu" unique_id=29877133]
 material = SubResource("ShaderMaterial_u0o5c")
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_mlm8r")
 stretch_mode = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="MainMenu" unique_id=1727372775]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainMenu" unique_id=1727372775]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainMenu" unique_id=1933257627]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainMenu" unique_id=1933257627]
 layout_mode = 2
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/HBoxContainer" unique_id=22773307]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainMenu/HBoxContainer" unique_id=22773307]
 layout_mode = 2
 
-[node name="Dungeon" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2108049059]
+[node name="Dungeon" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=2108049059]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Enter the Dungeon"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/VBoxContainer/Dungeon" unique_id=454393839]
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/Dungeon" unique_id=454393839]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -162,70 +221,70 @@ patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
 
-[node name="Spacer2" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1139350224]
+[node name="Spacer2" type="Control" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1139350224]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="HireButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1275060388]
+[node name="HireButton" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1275060388]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Guild"
 
-[node name="Refractory" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=992134431]
+[node name="Refractory" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=992134431]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Refractory"
 
-[node name="Inn" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=586049268]
+[node name="Inn" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=586049268]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Go to Inn"
 
-[node name="Party" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1727114037]
+[node name="Party" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1727114037]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Party"
 
-[node name="Spacer" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2134497445]
+[node name="Spacer" type="Control" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=2134497445]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="SaveButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=224357115]
+[node name="SaveButton" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=224357115]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Save"
 
-[node name="LoadButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2048622388]
+[node name="LoadButton" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=2048622388]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Load"
 
-[node name="PauseButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2099549986]
+[node name="PauseButton" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=2099549986]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "[DEBUG] PauseMenu"
 
-[node name="Spacer3" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1376557853]
+[node name="Spacer3" type="Control" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1376557853]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="QuitButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2063258075]
+[node name="QuitButton" type="Button" parent="MarginContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=2063258075]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_4ibb0")
 text = "Exit"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=196322013]
+[node name="CanvasLayer" type="CanvasLayer" parent="MarginContainer" unique_id=196322013]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1357784760]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/CanvasLayer" unique_id=1357784760]
 material = SubResource("ShaderMaterial_3hbya")
 anchors_preset = 15
 anchor_right = 1.0
@@ -234,18 +293,28 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[connection signal="pressed" from="DebugMenu/StartButton" to="." method="_on_StartButton_pressed"]
-[connection signal="pressed" from="DebugMenu/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="DebugMenu/Button2" to="." method="_on_button_2_pressed"]
-[connection signal="pressed" from="DebugMenu/Button3" to="." method="_on_button_3_pressed"]
-[connection signal="pressed" from="DebugMenu/Button4" to="." method="_on_button_4_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Dungeon" to="." method="_on_OptionsButton_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/HireButton" to="." method="_on_hire_button_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Refractory" to="." method="_on_refractory_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Inn" to="." method="_on_inn_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Party" to="." method="_on_party_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_Button3_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
+[node name="FadeIn" type="ColorRect" parent="." unique_id=909224433]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=302532730]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_bdeo3")
+
+[connection signal="pressed" from="MarginContainer/DebugMenu/StartButton" to="." method="_on_StartButton_pressed"]
+[connection signal="pressed" from="MarginContainer/DebugMenu/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/DebugMenu/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="MarginContainer/DebugMenu/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="MarginContainer/DebugMenu/Button4" to="." method="_on_button_4_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/Dungeon" to="." method="_on_OptionsButton_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/HireButton" to="." method="_on_hire_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/Refractory" to="." method="_on_refractory_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/Inn" to="." method="_on_inn_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/Party" to="." method="_on_party_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_QuitButton_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_Button3_pressed"]

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://ia55buoxrg4t"]
 
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_v35vu"]
 [ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="1_xbfj0"]
 
 [resource]
@@ -8,7 +9,8 @@ item_id = &"c0005"
 item_type = 4
 item_subtype = 14
 item_name = "Ruinous Citrine"
-description = "placeholder"
+description = "A raw gemstone that leaves behind an oily film when touched. Said to be a highly compressed sediment of Lamentations from within the Sea. 
+A rare item that enables the growth of Remnants. Can be consumed to acquire 1 Skill Point."
 sell_value = 100
 item_rarity = 2
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

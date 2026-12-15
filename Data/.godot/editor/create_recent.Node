@@ -1,9 +1,10 @@
+MarginContainer
+ColorRect
+AnimationPlayer
+Node
 RichTextLabel
 Label
-AnimationPlayer
 AnimationTree
-ColorRect
-MarginContainer
 TextureRect
 Button
 ScrollContainer
@@ -11,5 +12,3 @@ NinePatchRect
 Panel
 HBoxContainer
 VBoxContainer
-Control
-Container

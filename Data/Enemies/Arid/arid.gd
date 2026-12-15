@@ -9,7 +9,7 @@ func _ready() -> void:
 #adjust the RNG_range to add new spawn configurations to the list.
 #The duplicate is needed because otherwise it passes along the reference to the dictionary itself instead of being a new variable
 func Encounters():
-	var rng = Globals.RNG_range(1, 5)
+	var rng = Globals.RNG_range(1, 6)
 	var spawn = []
 	var en = EnemyDict.enemydict
 	var count = 0
@@ -17,6 +17,11 @@ func Encounters():
 	var mon1 = en[EnemyDict.enemy.PYLON]
 	var mon2 = en[EnemyDict.enemy.BRAINROT]
 	var mon3 = en[EnemyDict.enemy.MISALIGNMENT]
+	var mon4 = en[EnemyDict.enemy.DISTRUST]
+	
+	#for testing
+	rng = 6
+	
 	match rng:
 		1: for i in range(2): 
 			spawn.append(mon1.duplicate())
@@ -33,4 +38,7 @@ func Encounters():
 			spawn.append(mon1.duplicate())
 			spawn.append(mon3.duplicate())
 			spawn.append(mon1.duplicate())
+		6:
+			spawn.append(mon4.duplicate())
+			
 	return spawn
