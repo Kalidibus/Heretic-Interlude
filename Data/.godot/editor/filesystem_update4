@@ -60,3 +60,6 @@ res://Scenes/PauseMenu/EquipmentBlock.gd
 res://Scenes/PauseMenu/PartyMenu.gd
 res://Scenes/Cutscenes/Cutscenes.gd
 res://Scenes/PauseMenu/PartyBlock.tscn
+res://Scenes/PauseMenu/EquipmentBlock.tscn
+res://Scenes/Battle Scenes/Combat.tscn
+res://Scenes/Battle Scenes/UI/CombatGUI.gd

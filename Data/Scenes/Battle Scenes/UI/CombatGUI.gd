@@ -123,7 +123,7 @@ func BattleLog(string):
 	label.text = "‣ " + string
 	label.add_theme_color_override("font_color", Color("#9d824a"))
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD
-	label.custom_minimum_size = Vector2(570, 0)
+	label.custom_minimum_size = Vector2(550, 0)
 	%BattleLog.add_child(label)
 
 

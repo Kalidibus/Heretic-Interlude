@@ -171,7 +171,6 @@ func FillCharInfo_Equip(current_char):
 				armour_holder_node.add_child(equipnode)
 			_: print("no slot")
 				
-	print(equipment_to_fill)
 	for remaining_slots :StringName in equipment_to_fill:
 		var equipnode = equip_node.instantiate()
 
@@ -182,8 +181,7 @@ func FillCharInfo_Equip(current_char):
 		if remaining_slots == &"WEP1" or remaining_slots == &"WEP2":
 			weapon_holder_node.add_child(equipnode)
 		else:
-			print("tr")
-			armour_holder_node.add_child(equip_node)
+			armour_holder_node.add_child(equipnode)
 
 func _on_equipment_changed() -> void:
 	AddBlocks()

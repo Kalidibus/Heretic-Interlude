@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_2v0g3")
-item_id = &"w0003d"
+item_id = &"w0003c"
 item_subtype = 20
 item_slot = 3
 item_name = "Simple Bow"

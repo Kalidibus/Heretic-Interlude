@@ -103,7 +103,7 @@ func _on_gloves_pressed() -> void:
 
 func _on_pants_pressed() -> void:
 	ClearItems()
-	FillItems(ItemClass.subtype.pants)
+	FillItems(ItemClass.subtype.footwear)
 
 func _on_rings_pressed() -> void:
 	ClearItems()
