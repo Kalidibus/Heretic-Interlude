@@ -1,3 +1,5 @@
+Button
+OptionButton
 MarginContainer
 ColorRect
 AnimationPlayer
@@ -6,9 +8,7 @@ RichTextLabel
 Label
 AnimationTree
 TextureRect
-Button
 ScrollContainer
 NinePatchRect
 Panel
 HBoxContainer
-VBoxContainer

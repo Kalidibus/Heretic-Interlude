@@ -19,6 +19,60 @@ size_flags_horizontal = 4
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1578813927]
 layout_mode = 2
 
+[node name="ItemBox2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1319137856]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer2/ItemBox2" unique_id=304229246]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+
+[node name="Button8" type="Label" parent="VBoxContainer/HBoxContainer2/ItemBox2/Panel" unique_id=1491798904]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 28.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Consumables"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer2/ItemBox2" unique_id=1537468571]
+layout_mode = 2
+
+[node name="Consumables" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer" unique_id=1908609879]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_sq5gh")
+text = "Consumables"
+
+[node name="Crafting" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer" unique_id=1466059832]
+visible = false
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+text = "Components"
+
+[node name="Augments" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer" unique_id=1155260970]
+visible = false
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+text = "Augments"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer" unique_id=674762948]
+visible = false
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+text = "Key"
+
 [node name="WeaponBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1064955258]
 layout_mode = 2
 
@@ -45,29 +99,19 @@ text = "Weapons"
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer2/WeaponBox" unique_id=761359391]
 layout_mode = 2
 
-[node name="1Hand" type="Button" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1113075455]
-custom_minimum_size = Vector2(100, 30)
+[node name="Weapons" type="Button" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1113075455]
+unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 theme = ExtResource("2_sq5gh")
-text = "One-Handed Weapons"
+text = "Weapons"
 
-[node name="Two-Handed" type="Button" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1372796067]
-custom_minimum_size = Vector2(100, 30)
+[node name="WeaponDropdown" type="OptionButton" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1063426133]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
 layout_mode = 2
 theme = ExtResource("2_sq5gh")
-text = "Two-Handed Weapons"
-
-[node name="Shields" type="Button" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1655505974]
-custom_minimum_size = Vector2(115, 30)
-layout_mode = 2
-theme = ExtResource("2_sq5gh")
-text = "Shields"
-
-[node name="Arcana" type="Button" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1692237752]
-custom_minimum_size = Vector2(115, 30)
-layout_mode = 2
-theme = ExtResource("2_sq5gh")
-text = "Arcana"
 
 [node name="GearBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=131174581]
 layout_mode = 2
@@ -123,9 +167,10 @@ text = "Pants"
 custom_minimum_size = Vector2(115, 30)
 layout_mode = 2
 theme = ExtResource("2_sq5gh")
-text = "Rings"
+text = "Glories"
 
 [node name="Necklaces" type="Button" parent="VBoxContainer/HBoxContainer2/GearBox/HBoxContainer" unique_id=1782475266]
+visible = false
 custom_minimum_size = Vector2(115, 30)
 layout_mode = 2
 theme = ExtResource("2_sq5gh")
@@ -152,12 +197,13 @@ offset_right = 28.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Loot & Other"
+text = "Crafting"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer2/ItemBox" unique_id=1085473899]
 layout_mode = 2
 
 [node name="Items" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer" unique_id=516064989]
+visible = false
 custom_minimum_size = Vector2(115, 30)
 layout_mode = 2
 theme = ExtResource("2_sq5gh")
@@ -170,26 +216,89 @@ theme = ExtResource("2_sq5gh")
 text = "Components"
 
 [node name="Augments" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer" unique_id=209257128]
+visible = false
 custom_minimum_size = Vector2(115, 30)
 layout_mode = 2
 theme = ExtResource("2_sq5gh")
 text = "Augments"
 
-[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer" unique_id=1046278166]
+[node name="Blueprints" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer" unique_id=1046278166]
 custom_minimum_size = Vector2(115, 30)
 layout_mode = 2
 theme = ExtResource("2_sq5gh")
+text = "Blueprints"
+
+[node name="ItemBox3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1376973511]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer2/ItemBox3" unique_id=1199338029]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+
+[node name="Button8" type="Label" parent="VBoxContainer/HBoxContainer2/ItemBox3/Panel" unique_id=1548324907]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 28.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Key and Other"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer2/ItemBox3" unique_id=1173077886]
+layout_mode = 2
+
+[node name="Items" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer" unique_id=1121293127]
+visible = false
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+text = "Consumables"
+
+[node name="Crafting" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer" unique_id=654312403]
+visible = false
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+text = "Components"
+
+[node name="Augments" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer" unique_id=1134105110]
+visible = false
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+theme = ExtResource("2_sq5gh")
+text = "Augments"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer" unique_id=1868319638]
+custom_minimum_size = Vector2(115, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_sq5gh")
 text = "Key"
+
+[node name="Other" type="Button" parent="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer" unique_id=395059999]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_sq5gh")
+text = "Other"
 
 [node name="Items" type="GridContainer" parent="VBoxContainer" unique_id=954952472]
 unique_name_in_owner = true
 layout_mode = 2
 columns = 2
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer/1Hand" to="." method="_on_hand_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer/Two-Handed" to="." method="_on_two_handed_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer/Shields" to="." method="_on_shields_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer/Arcana" to="." method="_on_arcana_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer/Consumables" to="." method="_on_items_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer/Crafting" to="." method="_on_crafting_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer/Augments" to="." method="_on_augments_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox2/HBoxContainer/Key" to="." method="_on_key_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer/Weapons" to="." method="_on_hand_pressed"]
+[connection signal="item_selected" from="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer/WeaponDropdown" to="." method="_on_weapon_dropdown_item_selected"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/GearBox/HBoxContainer/Head" to="." method="_on_head_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/GearBox/HBoxContainer/Body" to="." method="_on_body_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/GearBox/HBoxContainer/Gloves" to="." method="_on_gloves_pressed"]
@@ -199,4 +308,9 @@ columns = 2
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer/Items" to="." method="_on_items_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer/Crafting" to="." method="_on_crafting_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer/Augments" to="." method="_on_augments_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer/Key" to="." method="_on_key_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox/HBoxContainer/Blueprints" to="." method="_on_blueprints_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer/Items" to="." method="_on_items_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer/Crafting" to="." method="_on_crafting_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer/Augments" to="." method="_on_augments_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer/Key" to="." method="_on_key_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/ItemBox3/HBoxContainer/Other" to="." method="_on_other_pressed"]

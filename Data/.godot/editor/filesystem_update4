@@ -1,21 +1,22 @@
-res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn
+res://Classes/Fel Mage/Fel Mage.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
-res://Shaders/Greyscale.gdshader
-res://Shaders/Grayout.gdshader
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Scenes/Start.tscn
+res://Shaders/Greyscale.gdshader
+res://Shaders/Grayout.gdshader
+res://Items/Items.gd
+res://Items/Item Files/Weapons/w0002-salvagedwep.tres
+res://Items/Item Files/Weapons/w0001-corrodedwep.tres
+res://Scenes/PauseMenu/ItemMenu.tscn
+res://Scenes/PauseMenu/ItemMenu.gd
 res://Scenes/Start.gd
-res://Scenes/Guild/CharacterCreate.gd
-res://Items/Item Files/Components/c0005-ruinouscitrine.tres
-res://Skills/Skill Files/Monster Skills/distrust-s01.gd
-res://Skills/Skill Files/Monster Skills/brainrot-s01.gd
-res://Skills/Skill Files/Monster Skills/distrust-s02.gd
-res://Skills/Skill Files/Monster Skills/misalign-s01.gd
-res://Skills/Skill Files/Monster Skills/misalign-s02.gd
-res://Skills/Skill Files/Monster Skills/pylon-s01.gd
-res://Skills/Skill Files/Monster Skills/pylon-s02.gd
-res://Enemies/Arid/Regular/mon_distrust.gd
-res://Scenes/Battle Scenes/Entity.gd
+res://Items/Item Files/Components/c0001-scrapmetal.tres
+res://Items/Item Files/Components/c0002-oilybonefragments.tres
+res://Items/Item Files/Components/c0003-arcanetraces.tres
+res://Items/Item Files/Components/c0004-billiousremnant.tres
+res://Scenes/Start.tscn
+res://Items/Item Files/Weapons/w0003-simplesword.tres
+res://Items/Item Files/Weapons/w0003a-simplesword.tres
+res://Items/Item Files/Weapons/w0003b-simplearcana.tres

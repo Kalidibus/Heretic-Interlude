@@ -9,6 +9,7 @@ item_id = &"c0004"
 item_type = 4
 item_subtype = 14
 item_name = "Billious Remnants"
+description = "The bile from an organ of some sort within a Lamentation. Their biologics change upon each examination, making predicting the structure and utilization of such viscera nearly impossible."
 sell_value = 5
 item_rarity = 1
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

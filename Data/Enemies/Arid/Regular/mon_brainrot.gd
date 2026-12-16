@@ -4,9 +4,10 @@ func _ready():
 	charname = "Brain Rot"
 	reward_xp = Globals.RNG_range(20, 35)
 	loot_table = {
-		&"c0001": 55,
-		&"c0002": 15,
+		&"c0001": 20,
+		&"c0002": 20,
 		&"c0003": 20,
+		&"c0004": 20,
 		&"bp0001c-dancer": 10,
 		&"bp0001d-dancer": 10}
 	roll_count = Globals.ROLL_COUNT

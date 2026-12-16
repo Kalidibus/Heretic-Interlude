@@ -12,7 +12,6 @@ func Encounters():
 	var rng = Globals.RNG_range(1, 6)
 	var spawn = []
 	var en = EnemyDict.enemydict
-	var count = 0
 	
 	var mon1 = en[EnemyDict.enemy.PYLON]
 	var mon2 = en[EnemyDict.enemy.BRAINROT]
@@ -20,7 +19,7 @@ func Encounters():
 	var mon4 = en[EnemyDict.enemy.DISTRUST]
 	
 	#for testing
-	rng = 6
+	#rng = 6
 	
 	match rng:
 		1: for i in range(2): 

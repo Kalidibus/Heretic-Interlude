@@ -9,6 +9,7 @@ item_id = &"c0002"
 item_type = 4
 item_subtype = 14
 item_name = "Oily Bone Fragments"
+description = "Discovered within the bowels of a Lamentation. It's best to avoid dwelling on it's original owner. "
 sell_value = 5
 item_rarity = 1
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

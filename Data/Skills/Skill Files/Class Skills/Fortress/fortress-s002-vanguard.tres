@@ -12,5 +12,4 @@ skill_description = "A savage blow with both shields. Deals high impact damage s
 skill_type = 1
 skill_target = 1
 stat_scaling = Array[int]([5])
-skill_general_modifier = 2.0
 metadata/_custom_type_script = "uid://c3q3e5vlmw8sb"

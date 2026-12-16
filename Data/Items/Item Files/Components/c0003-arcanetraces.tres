@@ -9,6 +9,7 @@ item_id = &"c0003"
 item_type = 4
 item_subtype = 14
 item_name = "Arcane Traces"
+description = "Sediments from the flood that have settled and converged into usable arcanics."
 sell_value = 5
 item_rarity = 1
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

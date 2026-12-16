@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://b7q1s2lpgoja1"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_0v5n0"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_3uyd6"]
+
+[resource]
+script = ExtResource("2_3uyd6")
+item_id = &"w0003a"
+item_slot = 3
+item_name = "Simple Blade"
+description = "A blade forged using materials around Fundament. Simple and effective."
+sell_value = 10
+stat_modifiers = Dictionary[int, int]({
+4: 3,
+6: 3
+})
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

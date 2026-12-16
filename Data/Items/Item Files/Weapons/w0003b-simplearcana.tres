@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://e48qp6l5u4my"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_ji5vt"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_7kpkn"]
+
+[resource]
+script = ExtResource("2_7kpkn")
+item_id = &"w0003b"
+item_subtype = 4
+item_slot = 3
+item_name = "Simple Arcana"
+description = "An Arcana constructed using materials around Fundament. Simple and effective."
+sell_value = 10
+stat_modifiers = Dictionary[int, int]({
+8: 3,
+9: 3
+})
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

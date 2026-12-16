@@ -4,11 +4,14 @@ func _ready():
 	charname = "Misalignment"
 	reward_xp = Globals.RNG_range(10, 20)
 	loot_table = {
-		&"c0001": 55,
+		&"c0001": 10,
+		&"c0002": 10,
+		&"c0003": 10,
+		&"c0004": 10,
 		&"h0002": 15,
 		&"b0002": 15,
-		&"r0001": 10,
-		&"bp0001-dancer": 5}
+		&"w0002": 20,
+		&"bp0001-dancer": 10}
 	roll_count = Globals.ROLL_COUNT
 	
 	enemy = true
