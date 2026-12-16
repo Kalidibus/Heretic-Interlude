@@ -5,27 +5,36 @@ var label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var dropdown = %WeaponDropdown
-	dropdown.disabled = true
-	
-	for n in PlayerData.inventory:
-		var item = ItemDict.items_by_id.get(n)
-		print(item)
-		if item.item_type == ItemClass.type.weapon:
-			dropdown.disabled = false
-			
-			var subtype_id: ItemClass.subtype = item.item_subtype
-			var subtype_name = ItemClass.subtype.find_key(subtype_id)
-			dropdown.add_item(str(subtype_name).capitalize().replace("_", " "), subtype_id)
-	
 	#Set up for first opening
-	ClearItems()
-	FillItems(ItemClass.subtype.consumable)
+	await FillWeaponTypes()
+	await ClearItems()
+	await FillItems(ItemClass.subtype.consumable)
 	%Consumables.grab_focus()
 
 func FillWeaponTypes():
-	pass
+	var dropdown = %WeaponDropdown
+	dropdown.clear()
+	var weapon_subtypes: Array[int] = []
 
+	for item_id: StringName in PlayerData.inventory:
+		var item: ItemClass = ItemDict.get_item(item_id)
+		if item != null \
+		and item.item_type == ItemClass.type.weapon \
+		and not weapon_subtypes.has(item.item_subtype):
+			weapon_subtypes.append(item.item_subtype)
+
+	weapon_subtypes.sort_custom(func(a: int, b: int) -> bool:
+		var name_a := str(ItemClass.subtype.find_key(a))
+		var name_b := str(ItemClass.subtype.find_key(b))
+		return name_a < name_b
+	)
+
+	for subtype_id in weapon_subtypes:
+		var subtype_name := str(ItemClass.subtype.find_key(subtype_id))
+		dropdown.add_item(subtype_name.capitalize().replace("_", " "), subtype_id)
+
+	dropdown.disabled = weapon_subtypes.is_empty()
+	
 func ClearItems():
 	var array = %Items.get_children()
 	for n in array:
@@ -37,28 +46,19 @@ func ClearItems():
 		label.queue_free()
 
 
-func FillItems(type):
+func FillItems(subtype):
 	var itemblock = load("res://Scenes/PauseMenu/ItemBlock.tscn")
 	var count = 0
 	
 	for item in PlayerData.inventory:
 		var n = ItemDict.get_item(item)
 
-		
-		if n.item_type == ItemClass.type.weapon:
-			if n.item_type == type:
-				%Items.add_child(itemblock.instantiate())
-				%Items.get_child(count).get_node("%Name").text = n.item_name
-				%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
-				%Items.get_child(count).get_node("%Description").text = n.description
-				count += 1
-		else:
-			if n.item_subtype == type:
-				%Items.add_child(itemblock.instantiate())
-				%Items.get_child(count).get_node("%Name").text = n.item_name
-				%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
-				%Items.get_child(count).get_node("%Description").text = n.description
-				count += 1
+		if n.item_subtype == subtype:
+			%Items.add_child(itemblock.instantiate())
+			%Items.get_child(count).get_node("%Name").text = n.item_name
+			%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
+			%Items.get_child(count).get_node("%Description").text = n.description
+			count += 1
 	if count == 0:
 		label = Label.new()
 		$VBoxContainer.add_child(label)
