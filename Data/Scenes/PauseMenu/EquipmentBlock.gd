@@ -24,7 +24,7 @@ func SetSkill(item : ItemClass, blank_slot : String = "BLANK"):
 			&"BODY":
 				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.body).capitalize().replace("_", " ")
 			&"SHOES":
-				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.shoes).capitalize().replace("_", " ")
+				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.footwear).capitalize().replace("_", " ")
 			_:
 				%item_slot.text = "BLANK"
 		%item_name.text = "None Equipped"
