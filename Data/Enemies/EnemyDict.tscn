@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bfmbfci0mxyc8" path="res://Enemies/Arid/Regular/mon_pylon.gd" id="1_ppid3"]
 [ext_resource type="Script" uid="uid://bvafqsv6nci1v" path="res://Enemies/Arid/arid.gd" id="2_b3n7h"]
 [ext_resource type="Script" uid="uid://bewioy6bo8sc1" path="res://Enemies/Arid/Regular/mon_distrust.gd" id="3_3ed77"]
+[ext_resource type="Script" uid="uid://clq5gupgjpf8k" path="res://Enemies/Arid/Regular/mon_fundament.gd" id="3_i032g"]
 [ext_resource type="Script" uid="uid://bpdob44hogt1d" path="res://Enemies/Arid/Regular/mon_brainrot.gd" id="4_2bs73"]
 [ext_resource type="Script" uid="uid://c5ydwf4gxs0ul" path="res://Enemies/Arid/Regular/mon_misalignment.gd" id="4_jkq3d"]
 
@@ -16,7 +17,7 @@ script = ExtResource("2_b3n7h")
 [node name="Boss" type="Node" parent="arid" unique_id=2080882750]
 
 [node name="Regular" type="Node" parent="arid" unique_id=859807017]
-script = ExtResource("3_3ed77")
+script = ExtResource("3_i032g")
 
 [node name="mon_pylon" type="Node" parent="arid/Regular" unique_id=754052299]
 unique_name_in_owner = true
@@ -33,3 +34,7 @@ script = ExtResource("4_jkq3d")
 [node name="mon_distrust" type="Node" parent="arid/Regular" unique_id=1968238433]
 unique_name_in_owner = true
 script = ExtResource("3_3ed77")
+
+[node name="mon_fundament" type="Node" parent="arid/Regular" unique_id=130536011]
+unique_name_in_owner = true
+script = ExtResource("3_i032g")

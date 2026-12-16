@@ -7,7 +7,7 @@ func queue():
 func execute(actionfromqueue :ActionforQueue):
 	var file: SkillClass = SkillDict.skills_by_id.get(skill_action_id)
 	var target = file.target
-	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile.skill_id)
 	var amount: int = int((actionfromqueue.owner.Stat(Entity.stat.FTH) + (skill_level * skillfile.skill_level_scaling)) * MODIFIER)
 
 	

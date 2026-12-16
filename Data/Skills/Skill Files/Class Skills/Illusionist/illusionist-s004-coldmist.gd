@@ -6,7 +6,7 @@ func queue():
 	QueueNoTarget(skill_action_id)
 	
 func execute(actionfromqueue :ActionforQueue):
-	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	var amount = (1.6 + (skill_level * scaling)) * MODIFIER

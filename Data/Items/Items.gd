@@ -15,7 +15,7 @@ enum subtype {
 	head = 8,
 	body = 9,
 	gloves = 10,
-	pants = 11,
+	footwear = 11,
 	ring = 12,
 	necklace = 13,
 	
@@ -46,10 +46,9 @@ enum slot {
 	body = 2,
 	main_hand = 3,
 	off_hand = 4,
-	gloves = 5,
-	pants = 6,
-	necklace = 7,
-	ring = 8
+	#gloves = 5,
+	footwear = 6,
+	glories = 8
 }
 
 enum rarity {

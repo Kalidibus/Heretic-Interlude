@@ -3,6 +3,8 @@ extends Control
 const DIALOGUE_SPEED = 0.04
 const NEW_LINE_SPEED = 1
 
+var TRANSITIONING: bool = false
+
 var dialogue_label: Label
 @onready var blackscreen_cutscene: PackedScene = preload("res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn")
 var screen: Node = null
@@ -34,7 +36,11 @@ func show_dialogue(message: String) -> void:
 		await get_tree().create_timer(DIALOGUE_SPEED).timeout
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		TransitionScreen.black_transition()
-		await TransitionScreen.on_transition_finished
-		get_tree().change_scene_to_file("res://Scenes/Start.tscn")
+	if TRANSITIONING == true:
+		return
+	else:
+		if event.is_action_pressed("ui_cancel"):
+			TRANSITIONING = true
+			TransitionScreen.black_transition()
+			await TransitionScreen.on_transition_finished
+			get_tree().change_scene_to_file("res://Scenes/Start.tscn")

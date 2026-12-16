@@ -7,7 +7,7 @@ func queue():
 	
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
-	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	var amount = (0.4  + (skill_level * scaling)) * MODIFIER

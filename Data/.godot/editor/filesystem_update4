@@ -22,3 +22,41 @@ res://Items/Item Files/Weapons/w0003a-simplesword.tres
 res://Items/Item Files/Weapons/w0003b-simplearcana.tres
 res://Items/Item Files/Weapons/w0003c-simplebow.tres
 res://Items/Item Files/Weapons/w0003d-simplewargauntlets.tres
+res://Scenes/End of Combat/EndofCombat.gd
+res://Scenes/End of Combat/EndCombatPartyBlock.tscn
+res://Enemies/monster.gd
+res://Enemies/Arid/Regular/mon_fundament.gd
+res://Enemies/EnemyDict.gd
+res://Enemies/Arid/arid.gd
+res://Enemies/EnemyDict.tscn
+res://Enemies/Arid/Regular/mon-pylon.tres
+res://Enemies/Monsters.gd
+res://PlayerData/SaveandLoad.gd
+res://PlayerData/PlayerData.gd
+res://Scenes/Guild/SkillVendor/SkillUpgradeButton.gd
+res://Scenes/Battle Scenes/Entity.gd
+res://Skills/SkillActions.gd
+res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s004-bastardspirit.gd
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s003-invigoratinggalliard.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s003-broadflash.gd
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s010-gatheringstorm.gd
+res://Skills/Skill Files/Class Skills/Shade Hunter/shade-s005-isolateprey.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s009-fortifyfront.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s010-fortifyback.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s006-embolden.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s001-taunt.gd
+res://Skills/Skill Files/Class Skills/Dancer/dancer-s001-raptorsamba.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s002-ocularflash.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s007-treacherousstrike.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s006-undineaura.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s004-coldmist.gd
+res://Skills/Skill Files/Class Skills/Illusionist/illusionist-s005-falseform.gd
+res://Skills/Skill Files/Class Skills/Erde Cleric/cleric-s004-resurrect.gd
+res://Skills/Skill Files/Class Skills/Bastard Fist/fist-s005-lunaticspirit.gd
+res://Skills/Skill Files/Class Skills/Fortress/fortress-s003-peerlessdefense.gd
+res://Skills/Skill Files/Class Skills/Fel Mage/felmage-s011-repressedmalice.gd
+res://Scenes/PauseMenu/EquipMenu.tscn
+res://Scenes/PauseMenu/EquipmentBlock.gd
+res://Scenes/PauseMenu/PartyMenu.gd
+res://Scenes/Cutscenes/Cutscenes.gd
+res://Scenes/PauseMenu/PartyBlock.tscn

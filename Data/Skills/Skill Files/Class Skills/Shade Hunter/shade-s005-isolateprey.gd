@@ -9,7 +9,7 @@ func queue():
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
 	var target :Entity = actionfromqueue.target
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 
 	#override normal damage calculation. Base it on number of status ailments

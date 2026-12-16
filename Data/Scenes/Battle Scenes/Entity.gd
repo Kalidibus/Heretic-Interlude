@@ -31,11 +31,9 @@ var enemy = false
 var dead = false
 var HATE: int = 80 #could eventually move this to the stats dictionary if you wanted, but not much value.
 var ref_hate
-#var combo
+
 var weapontype :damage_type = damage_type.IMPACT #this needs to come from the characters equipment
-#var queueditem
-#var target
-#var sealedskilllist
+
 
 #Variables related to status effects. These could probably be rolled up into an ENUM and making the ailments Dictionaries in the status array. 
 var status:Array
@@ -93,19 +91,16 @@ var damageres = {
 	damage_type.TRUE: 0
 	}
 
-signal turn_complete
-#signal dodged(defender, attacker)
-signal attacked(defender, attacker)
-#signal crit(defender, attacker)
-#signal defended(defender, attacker)
+signal turn_complete # for turn order
+
+signal attacked(defender, attacker) #for UI shake
+
 
 var hire_cost = 5
 
 func _ready():
 	pass
 
-#func ConnectSignals():
-#	pass
 
 func Turn():
 	current_state = state.NONE
@@ -311,9 +306,6 @@ func Revive(rev_target, heal):
 
 	await Combat.AurasCheck(result)
 
-#func UseItem():
-#	queueditem.call_func(self)
-
 func get_party_targets():
 	return party.get_children()
 
@@ -323,7 +315,7 @@ func StatMod(this_stat :stat, amount :float, timer :int):
 	statmodtimer[this_stat] = timer
 
 func MPCheck(skillfile :SkillClass):
-	var cost = int(skillfile.skill_mp_cost + (skillfile.skill_mp_level_scaling * PlayerData.GetSkillLevel(self, skillfile))) #after you've decided how to store skill levels, add that to the calculation here.
+	var cost = int(skillfile.skill_mp_cost + (skillfile.skill_mp_level_scaling * PlayerData.GetSkillLevel(self, skillfile.skill_id))) #after you've decided how to store skill levels, add that to the calculation here.
 		
 	if stats[stat.MP] < cost: 
 		BattleLog("Not enough MP!")
@@ -331,7 +323,7 @@ func MPCheck(skillfile :SkillClass):
 	else: return true
 
 func MPCost(skillfile :SkillClass):
-	var cost = int(skillfile.skill_mp_cost + (skillfile.skill_mp_level_scaling * PlayerData.GetSkillLevel(self, skillfile)))
+	var cost = int(skillfile.skill_mp_cost + (skillfile.skill_mp_level_scaling * PlayerData.GetSkillLevel(self, skillfile.skill_id)))
 	stats[stat.MP] -= cost
 	stats[stat.MP] = max(0, stats[stat.MP])
 	stats[stat.MP] = min(stats[stat.MAXMP], stats[stat.MP])

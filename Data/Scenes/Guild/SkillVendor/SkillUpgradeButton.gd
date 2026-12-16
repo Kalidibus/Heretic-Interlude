@@ -57,15 +57,15 @@ func _on_pressed() -> void:
 
 func GetSkillInfo(skill :SkillClass):
 	self.visible = true
-	skill_id = skill
+	skill_id = skill.skill_id #this is saved to the button so when you click it it knows what skill you're learning.
 	char_id = skill_tree_menu.char_id
 
 	skill_name_label.text = skill.skill_name
 	skill_desc_label.text = skill.skill_description
 
-	if PlayerData.party[char_id]["skill_levels"].has(skill):
-		current_level = PlayerData.party[char_id]["skill_levels"][skill]
-		skill_level_label.text = str(PlayerData.party[char_id]["skill_levels"][skill])
+	if PlayerData.party[char_id]["skill_levels"].has(skill_id):
+		current_level = PlayerData.party[char_id]["skill_levels"][skill_id]
+		skill_level_label.text = str(PlayerData.party[char_id]["skill_levels"][skill_id])
 		%Panel.modulate = UNLOCKED_NODE_COLOUR
 	max_level_label.text = str(skill.skill_max_level)
 

@@ -131,32 +131,59 @@ func FillCharInfo_Skills(current_char):
 		skills_node.add_child(label2)
 
 func FillCharInfo_Equip(current_char):
-
-	var node = %Holder.get_node_or_null("EquipMenu").get_node_or_null("%Weaponholder")
-	if not node.get_children().is_empty(): 
-		for i in node.get_children(): 
+	var weapon_holder_node = %Holder.get_node_or_null("EquipMenu").get_node_or_null("%Weaponholder")
+	if not weapon_holder_node.get_children().is_empty(): 
+		for i in weapon_holder_node.get_children(): 
 			i.queue_free()
-	var node2 = %Holder.get_node_or_null("EquipMenu").get_node_or_null("%Armourholder")
-	if not node2.get_children().is_empty(): 
-		for i in node2.get_children(): 
+	var armour_holder_node = %Holder.get_node_or_null("EquipMenu").get_node_or_null("%Armourholder")
+	if not armour_holder_node.get_children().is_empty(): 
+		for i in armour_holder_node.get_children(): 
 			i.queue_free()
-
+	
+	var equipment_to_fill: Array = [&"WEP1", &"WEP2", &"HEAD", &"BODY", &"SHOES"]
+	
+	
 	var equipment = PlayerData.GetEquipment(current_char)
 	
-	for n in equipment:
-		var item :ItemClass = ItemDict.get_item(equipment[n])
-		
-		var equip_menu_wep = %Holder.get_node_or_null("EquipMenu/MarginContainer/V/Weaponholder")
-		var equip_menu_arm = %Holder.get_node_or_null("EquipMenu/MarginContainer/V/Armourholder")
+	for n : int in equipment:
+		var item : ItemClass = ItemDict.items_by_id.get(equipment[n])
 		var equipnode = equip_node.instantiate()
+
 		equipnode.SetSkill(item)
 		equipnode.charid = current_char
 		equipnode.equipment_changed.connect(_on_equipment_changed)
 		
-		if item.item_slot == ItemClass.slot.main_hand or item.item_slot == ItemClass.slot.off_hand:
-			equip_menu_wep.add_child(equipnode)
+		match item.item_slot:
+			ItemClass.slot.main_hand:
+				equipment_to_fill.erase(&"WEP1")
+				weapon_holder_node.add_child(equipnode)
+			ItemClass.slot.off_hand:
+				equipment_to_fill.erase(&"WEP2")
+				weapon_holder_node.add_child(equipnode)
+			ItemClass.slot.head:
+				equipment_to_fill.erase(&"HEAD")
+				armour_holder_node.add_child(equipnode)
+			ItemClass.slot.body:
+				equipment_to_fill.erase(&"BODY")
+				armour_holder_node.add_child(equipnode)
+			ItemClass.slot.shoes:
+				equipment_to_fill.erase(&"SHOES")
+				armour_holder_node.add_child(equipnode)
+			_: print("no slot")
+				
+	print(equipment_to_fill)
+	for remaining_slots :StringName in equipment_to_fill:
+		var equipnode = equip_node.instantiate()
+
+		equipnode.SetSkill(null, remaining_slots)
+		equipnode.charid = current_char
+		equipnode.equipment_changed.connect(_on_equipment_changed)
+		
+		if remaining_slots == &"WEP1" or remaining_slots == &"WEP2":
+			weapon_holder_node.add_child(equipnode)
 		else:
-			equip_menu_arm.add_child(equipnode)
+			print("tr")
+			armour_holder_node.add_child(equip_node)
 
 func _on_equipment_changed() -> void:
 	AddBlocks()

@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="MonsterClass" format=3 uid="uid://bp52wwu57cqbm"]
 
 [ext_resource type="Script" uid="uid://dppsl1jyo2lj6" path="res://Enemies/Monsters.gd" id="2_atv4s"]
+[ext_resource type="Texture2D" uid="uid://cusf4o2au6ajy" path="res://Assets/Enemies/Plyon.png" id="2_jlv8i"]
 
 [resource]
 script = ExtResource("2_atv4s")
+sprite = ExtResource("2_jlv8i")
 monster_id = &"mon-pylon"
 monster_name = "Pylon"
 description = "A common, and meager manifestation. Researchers have presumed it to be a Minor Lamentation of a basic mono-cellular trait, perhaps a stepping stone of the evolutationary process that has long since turned vestigal, and is now forgotten to time entirely. "

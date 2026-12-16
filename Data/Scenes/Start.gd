@@ -158,7 +158,7 @@ func _on_button_4_pressed() -> void:
 		PlayerData.party[str(newcharid)] = PlayerData.roster[str(newcharid)]
 		PlayerData.party_order.append(str(newcharid))
 		#
-		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], SkillDict.skills_by_id.get(&"POWERWORDKILL"), 1)
+		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], &"POWERWORDKILL", 1)
 
 
 func _unhandled_input(event: InputEvent) -> void:

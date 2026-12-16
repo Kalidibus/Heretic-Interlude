@@ -38,7 +38,7 @@ func on_damaged(action: ActionResult):
 	
 	if actionowner != skillowner: return
 	
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	var damage = 0 
 	

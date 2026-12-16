@@ -8,7 +8,7 @@ func queue():
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
 	
-	var amount_to_modify = (1.25  + (PlayerData.GetSkillLevel(skillowner, skillfile) * skillfile.skill_level_scaling)) * MODIFIER
+	var amount_to_modify = (1.25  + (PlayerData.GetSkillLevel(skillowner, skillfile.skill_id) * skillfile.skill_level_scaling)) * MODIFIER
 	
 	actionowner.MPCost(skillfile)
 	actionowner.StatMod(Entity.stat.STR, amount_to_modify, 2)

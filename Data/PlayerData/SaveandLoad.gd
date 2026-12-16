@@ -10,6 +10,7 @@ func ask_save():
 func save_file():
 	CreateSaveDirectories()
 	var file = FileAccess.open(player_file_path, FileAccess.WRITE)
+	
 	file.store_var(PlayerData.inventory)
 	file.store_var(PlayerData.roster)
 	file.store_var(PlayerData.party)

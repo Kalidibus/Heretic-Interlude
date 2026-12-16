@@ -54,7 +54,7 @@ func on_revived(action: ActionResult):
 func QueueNoTarget(skill_action_id: StringName):
 	skillfile = SkillDict.skills_by_id.get(skill_action_id)
 	MODIFIER = skillfile.skill_general_modifier
-	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile.skill_id)
 	mpcost = skillfile.skill_mp_cost  + (skillfile.skill_mp_level_scaling * skill_level) #saves for execute()
 	
 	if skillowner.MPCheck(skillfile) == false: return 
@@ -63,7 +63,7 @@ func QueueNoTarget(skill_action_id: StringName):
 func QueueSingleEnemy(skill_action_id: StringName):
 	skillfile = SkillDict.skills_by_id.get(skill_action_id)
 	MODIFIER = skillfile.skill_general_modifier
-	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile.skill_id)
 	mpcost = skillfile.skill_mp_cost  + (skillfile.skill_mp_level_scaling * skill_level) #saves for execute()
 	
 	if skillowner.MPCheck(skillfile) == false: return 
@@ -72,7 +72,7 @@ func QueueSingleEnemy(skill_action_id: StringName):
 func QueueSingleAlly(skill_action_id: StringName):
 	skillfile = SkillDict.skills_by_id.get(skill_action_id)
 	MODIFIER = skillfile.skill_general_modifier
-	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(skillowner, skillfile.skill_id)
 	mpcost = skillfile.skill_mp_cost  + (skillfile.skill_mp_level_scaling * skill_level) #saves for execute()
 	
 	if skillowner.MPCheck(skillfile) == false: return 
@@ -81,7 +81,7 @@ func QueueSingleAlly(skill_action_id: StringName):
 func DamageSingleEnemy(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
 	var actionowner :Entity = actionfromqueue.owner
 	var target :Entity = actionfromqueue.target
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	#skip everything if enemy is already dead
@@ -106,7 +106,7 @@ func DamageSingleEnemy(actionfromqueue:ActionforQueue, damage :int) -> ActionRes
 func DamageOneRow(actionfromqueue:ActionforQueue, damage :int, row:Entity.row_line) -> ActionResult:
 	var actionowner :Entity = actionfromqueue.owner
 	var adjusteddamage : ActionResult
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	actionowner.MPCost(skillfile)
@@ -132,7 +132,7 @@ func DamageOneRow(actionfromqueue:ActionforQueue, damage :int, row:Entity.row_li
 func DamageAllEnemies(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
 	var actionowner :Entity = actionfromqueue.owner
 	var adjusteddamage : ActionResult
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	actionowner.MPCost(skillfile)
@@ -157,7 +157,7 @@ func DamageAllEnemies(actionfromqueue:ActionforQueue, damage :int) -> ActionResu
 func HealOneAlly(actionfromqueue:ActionforQueue, amount :int) -> void:
 	var actionowner :Entity = actionfromqueue.owner
 	var target: Entity = actionfromqueue.target
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	#apply scaling from mods and then also the skills level and modifiers
@@ -190,7 +190,7 @@ func HealOneRow(actionfromqueue:ActionforQueue, amount :int) -> void:
 	
 func HealAllAllies(actionfromqueue:ActionforQueue, amount :int) -> void:
 	var actionowner :Entity = actionfromqueue.owner
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	
 	#apply scaling from mods and then also the skills level and modifiers

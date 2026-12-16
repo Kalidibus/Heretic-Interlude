@@ -73,8 +73,6 @@ func reward_XP() -> void:
 
 		if i < party_members.size() - 1:
 			await get_tree().create_timer(0.2).timeout
-	await get_tree().create_timer(0.5).timeout #really sloppy fix for the xp dissapearing issue. fix properly later.
-	Globals.queuedxp = 0
 
 
 func process_member_xp(n: Node, xp_reward: int) -> void:
@@ -98,7 +96,7 @@ func process_member_xp(n: Node, xp_reward: int) -> void:
 		await animate_xp_segment(
 			xp_bar,
 			xp_bar.value,
-			xp_bar.value + total_xp_to_gain,
+			total_xp_to_gain,
 			n
 		)
 
@@ -107,8 +105,6 @@ func add_loot():
 	if Globals.queuedloot.is_empty():
 		Globals.system_message("Nothing Found...")
 		return
-
-	var lines: PackedStringArray = ["CLAIMED:"]
 
 	#sort items by rarity so they get displayed in descending order with rarest stuff on top.
 	var sorted_items: Array = Globals.queuedloot.keys()
@@ -135,6 +131,9 @@ func add_loot():
 	Globals.queuedloot = {}
 
 func _on_confirm_button_pressed() -> void:
+	#reset QueuedXP for next battle
+	Globals.queuedxp = 0
+	
 	TransitionScreen.transition()
 	await TransitionScreen.on_transition_finished
 	

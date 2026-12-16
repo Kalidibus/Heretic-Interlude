@@ -12,14 +12,33 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-func SetSkill(item : ItemClass):
-	slot = item.item_slot
+func SetSkill(item : ItemClass, blank_slot : String = "BLANK"):
+	if item == null:
+		match blank_slot:
+			&"WEP1":
+				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.main_hand).capitalize().replace("_", " ")
+			&"WEP2":
+				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.off_hand).capitalize().replace("_", " ")
+			&"HEAD":
+				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.head).capitalize().replace("_", " ")
+			&"BODY":
+				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.body).capitalize().replace("_", " ")
+			&"SHOES":
+				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.shoes).capitalize().replace("_", " ")
+			_:
+				%item_slot.text = "BLANK"
+		%item_name.text = "None Equipped"
+		%item_stats.text = " - "
+		%item_rarity.text = " - "
+		%item_description.text = " - "
+	else:
+		slot = item.item_slot
 	
-	%item_slot.text = str(ItemClass.slot.find_key(item.item_slot))
-	%item_name.text = item.item_name
-	%item_stats.text = format_stat_modifiers(item)
-	%item_rarity.text = str(ItemClass.rarity.find_key(item.item_rarity))
-	%item_description.text = item.description
+		%item_slot.text = str(ItemClass.slot.find_key(item.item_slot)).capitalize().replace("_", " ")
+		%item_name.text = item.item_name
+		%item_stats.text = format_stat_modifiers(item)
+		%item_rarity.text = str(ItemClass.rarity.find_key(item.item_rarity))
+		%item_description.text = item.description
 
 
 func format_stat_modifiers(item: ItemClass) -> String:

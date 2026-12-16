@@ -17,9 +17,9 @@ func Encounters():
 	var mon2 = en[EnemyDict.enemy.BRAINROT]
 	var mon3 = en[EnemyDict.enemy.MISALIGNMENT]
 	var mon4 = en[EnemyDict.enemy.DISTRUST]
-	
+	var mon5 = en[EnemyDict.enemy.FUNDAMENT]
 	#for testing
-	#rng = 6
+	rng = 6
 	
 	match rng:
 		1: for i in range(2): 
@@ -29,6 +29,7 @@ func Encounters():
 		3: 
 			spawn.append(mon1.duplicate())
 			spawn.append(mon2.duplicate())
+			spawn.append(mon5.duplicate())
 		4:
 			spawn.append(mon2.duplicate())
 			spawn.append(mon1.duplicate())
@@ -38,6 +39,8 @@ func Encounters():
 			spawn.append(mon3.duplicate())
 			spawn.append(mon1.duplicate())
 		6:
+			spawn.append(mon5.duplicate())
 			spawn.append(mon4.duplicate())
+			spawn.append(mon5.duplicate())
 			
 	return spawn

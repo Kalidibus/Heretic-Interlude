@@ -38,10 +38,16 @@ func GetStat(charid, stat):
 	else: 
 		return roster[charid]["stats"][stat]
 		
-func KnownSkills(charid):
-	return party[charid]["skill_levels"].keys()
-
-func GetEquipment(charid):
+func KnownSkills(charid) -> Dictionary[SkillClass, int]:
+	var skill_file_dict: Dictionary = {}
+	
+	for n in party[charid]["skill_levels"]:
+		var skillfile: SkillClass = SkillDict.skills_by_id.get(n)
+		skill_file_dict[skillfile] = party[charid]["skill_levels"][n]
+	return skill_file_dict
+	
+	
+func GetEquipment(charid) -> Dictionary:
 	return party[charid]["equipment"]
 
 func MovePartyMember(charid, direction):
@@ -56,8 +62,8 @@ func MovePartyMember(charid, direction):
 			party_order.erase(charid)
 			party_order.insert(index + 1, charid)
 
-func GetSkillLevel(char :Entity, skill : SkillClass) -> int: 
-	for skills in party[char.charid]["skill_levels"]:
-		if skills.skill_id == skill.skill_id:
-			return party[char.charid]["skill_levels"][skills]
+func GetSkillLevel(inquired_char :Entity, skill : StringName) -> int: 
+	for skills in party[inquired_char.charid]["skill_levels"]:
+		if skills == skill:
+			return party[inquired_char.charid]["skill_levels"][skills]
 	return 0

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c5shof6fxiw76"]
 
+[ext_resource type="PackedScene" uid="uid://d1ohbecagacbk" path="res://Scenes/PauseMenu/EquipmentBlock.tscn" id="1_f7i55"]
+
 [node name="EquipMenu" type="Control" unique_id=1182946062]
 layout_mode = 3
 anchors_preset = 0
@@ -14,11 +16,13 @@ offset_bottom = 119.0
 layout_mode = 2
 
 [node name="EquipmentLabel" type="Label" parent="MarginContainer/V" unique_id=2059241282]
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Equipment:"
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/V" unique_id=886981178]
+visible = false
 layout_mode = 2
 
 [node name="Weaponry" type="Label" parent="MarginContainer/V" unique_id=564568144]
@@ -27,6 +31,14 @@ theme_override_font_sizes/font_size = 20
 text = "Weaponry:"
 
 [node name="Weaponholder" type="VBoxContainer" parent="MarginContainer/V" unique_id=1579427160]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WEAPON1" parent="MarginContainer/V/Weaponholder" unique_id=96437628 instance=ExtResource("1_f7i55")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WEAPON2" parent="MarginContainer/V/Weaponholder" unique_id=705839151 instance=ExtResource("1_f7i55")]
 unique_name_in_owner = true
 layout_mode = 2
 
@@ -41,3 +53,162 @@ text = "Armour:"
 [node name="Armourholder" type="VBoxContainer" parent="MarginContainer/V" unique_id=1167475721]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="HEAD" parent="MarginContainer/V/Armourholder" unique_id=725458277 instance=ExtResource("1_f7i55")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BODY" parent="MarginContainer/V/Armourholder" unique_id=1767847465 instance=ExtResource("1_f7i55")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SHOES" parent="MarginContainer/V/Armourholder" unique_id=2106668896 instance=ExtResource("1_f7i55")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Glories" type="Label" parent="MarginContainer/V" unique_id=380974549]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Glories"
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/V" unique_id=608770606]
+layout_mode = 2
+
+[node name="GloriesHolder" type="HBoxContainer" parent="MarginContainer/V" unique_id=884035524]
+layout_mode = 2
+
+[node name="Glory1" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=166066129]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory1" unique_id=2008455880]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory1" unique_id=536415367]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory2" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=2138145098]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory2" unique_id=2015412879]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory2" unique_id=1005952057]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory3" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=801661164]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory3" unique_id=1196810847]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory3" unique_id=1620861450]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory4" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=812037083]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory4" unique_id=1994265243]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory4" unique_id=223045360]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory5" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=1216459619]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory5" unique_id=1346506493]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory5" unique_id=2004673529]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory6" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=868828019]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory6" unique_id=1781154072]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory6" unique_id=1108765205]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory7" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=1822013775]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory7" unique_id=707469517]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory7" unique_id=55590800]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Glory8" type="MarginContainer" parent="MarginContainer/V/GloriesHolder" unique_id=88652361]
+custom_minimum_size = Vector2(80, 80)
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Panel" type="Panel" parent="MarginContainer/V/GloriesHolder/Glory8" unique_id=1832205995]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/V/GloriesHolder/Glory8" unique_id=156161391]
+layout_mode = 2
+text = "Castrum Halo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

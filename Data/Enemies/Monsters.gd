@@ -1,7 +1,7 @@
 class_name MonsterClass
 extends Resource
 
-@export var sprite: Image
+@export var sprite: CompressedTexture2D
 @export var monster_id: StringName 
 @export var monster_name: String
 @export_multiline var description: String = "placeholder"

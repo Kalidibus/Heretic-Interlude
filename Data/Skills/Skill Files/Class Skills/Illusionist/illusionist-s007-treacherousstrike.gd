@@ -11,7 +11,7 @@ func queue():
 func execute(actionfromqueue :ActionforQueue):
 	var actionowner :Entity = actionfromqueue.owner
 	var target: Entity = actionfromqueue.target
-	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile)
+	var skill_level = PlayerData.GetSkillLevel(actionowner, skillfile.skill_id)
 	var scaling = skillfile.skill_level_scaling
 	var damage = 0 
 	

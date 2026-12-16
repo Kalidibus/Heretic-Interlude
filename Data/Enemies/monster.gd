@@ -6,7 +6,7 @@ var loot_table #should always add up to 100
 var roll_count
 var target
 
-var money_drop: float = 0.5
+var money_drop: float = 0.2
 
 func _ready():
 	enemy = true
