@@ -166,7 +166,7 @@ func FillCharInfo_Equip(current_char):
 			ItemClass.slot.body:
 				equipment_to_fill.erase(&"BODY")
 				armour_holder_node.add_child(equipnode)
-			ItemClass.slot.shoes:
+			ItemClass.slot.footwear:
 				equipment_to_fill.erase(&"SHOES")
 				armour_holder_node.add_child(equipnode)
 			_: print("no slot")
