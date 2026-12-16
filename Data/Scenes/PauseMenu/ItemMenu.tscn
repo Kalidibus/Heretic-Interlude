@@ -101,7 +101,6 @@ layout_mode = 2
 
 [node name="Weapons" type="Button" parent="VBoxContainer/HBoxContainer2/WeaponBox/HBoxContainer" unique_id=1113075455]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("2_sq5gh")
@@ -112,6 +111,8 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("2_sq5gh")
+disabled = true
+allow_reselect = true
 
 [node name="GearBox" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=131174581]
 layout_mode = 2

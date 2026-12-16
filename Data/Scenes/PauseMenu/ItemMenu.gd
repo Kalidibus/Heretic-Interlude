@@ -2,6 +2,7 @@ extends MarginContainer
 
 var filternode
 var label 
+const ALL_WEAPONS_ID = 9999
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,6 +17,8 @@ func FillWeaponTypes():
 	dropdown.clear()
 	var weapon_subtypes: Array[int] = []
 
+
+
 	for item_id: StringName in PlayerData.inventory:
 		var item: ItemClass = ItemDict.get_item(item_id)
 		if item != null \
@@ -28,7 +31,7 @@ func FillWeaponTypes():
 		var name_b := str(ItemClass.subtype.find_key(b))
 		return name_a < name_b
 	)
-
+	dropdown.add_item("All Weapons", ALL_WEAPONS_ID)
 	for subtype_id in weapon_subtypes:
 		var subtype_name := str(ItemClass.subtype.find_key(subtype_id))
 		dropdown.add_item(subtype_name.capitalize().replace("_", " "), subtype_id)
@@ -54,6 +57,24 @@ func FillItems(subtype):
 		var n = ItemDict.get_item(item)
 
 		if n.item_subtype == subtype:
+			%Items.add_child(itemblock.instantiate())
+			%Items.get_child(count).get_node("%Name").text = n.item_name
+			%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
+			%Items.get_child(count).get_node("%Description").text = n.description
+			count += 1
+	if count == 0:
+		label = Label.new()
+		$VBoxContainer.add_child(label)
+		label.text = "None"
+
+func FillWeapons():
+	var itemblock = load("res://Scenes/PauseMenu/ItemBlock.tscn")
+	var count = 0
+	
+	for item in PlayerData.inventory:
+		var n = ItemDict.get_item(item)
+
+		if n.item_type == ItemClass.type.weapon:
 			%Items.add_child(itemblock.instantiate())
 			%Items.get_child(count).get_node("%Name").text = n.item_name
 			%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
@@ -94,7 +115,13 @@ func _on_necklaces_pressed() -> void:
 
 func _on_hand_pressed() -> void:
 	ClearItems()
-	FillItems(ItemClass.type.weapon)
+	var dropdown = %WeaponDropdown
+	var selected_id: int = dropdown.get_selected_id()
+	
+	if selected_id == ALL_WEAPONS_ID:
+		FillWeapons()
+	else:
+		FillItems(selected_id)
 
 func _on_augments_pressed() -> void:
 	ClearItems()
@@ -120,6 +147,10 @@ func _on_other_pressed() -> void:
 
 
 func _on_weapon_dropdown_item_selected(index: int) -> void:
-	var subtype_id: ItemClass.subtype = %WeaponDropdown.get_item_id(index)
+	var selected_id: int = %WeaponDropdown.get_item_id(index)
 	ClearItems()
-	FillItems(subtype_id)
+	
+	if selected_id == ALL_WEAPONS_ID:
+		FillWeapons()
+	else:
+		FillItems(selected_id)

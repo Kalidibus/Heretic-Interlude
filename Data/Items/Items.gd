@@ -35,7 +35,9 @@ enum subtype {
 	hammer = 5,
 	stave = 6,
 	glaive = 7,
-	makeshift = 19
+	makeshift = 19,
+	bow = 20,
+	war_gauntlets = 21
 }
 
 enum slot {
