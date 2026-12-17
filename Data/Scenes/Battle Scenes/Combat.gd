@@ -169,7 +169,7 @@ func win():
 	#Calculate XP to gain. Queue it in Globals, and display / reward it in the end of combat screen.
 	var total_xp :int = 0
 	for n in %Enemies.get_children():
-		total_xp += Globals.RNG_range(n.monsterfile.xp_reward_range.y, n.monsterfile.xp_reward_range.x)
+		total_xp += Globals.RNG_range(n.monsterfile.xp_reward_range.y, n.monsterfile.xp_reward_range.x) * n.monsterfile.level
 	
 	#queue up to handle on the end of combat screen
 	Globals.queuedxp = int(total_xp * Globals.XP_MODIFIER)

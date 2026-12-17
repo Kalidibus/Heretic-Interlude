@@ -2,6 +2,7 @@ extends MarginContainer
 
 func _ready() -> void:
 	await load_party()
+	UpdateDregs()
 	%ReturnButton.grab_focus()
 
 func InnCost():
@@ -50,6 +51,8 @@ func load_party():
 func _on_return_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")
 
+func UpdateDregs():
+	%PlayerDregsCount.text = str(PlayerData.inventory.get(&"c0000"))
 
 func _on_rest_button_pressed() -> void:
 	var cost = InnCost()
@@ -66,3 +69,4 @@ func _on_rest_button_pressed() -> void:
 			CharacterChanges.RemovefromInventory(&"c0000", cost)
 			Globals.system_message("The party has been rested, and has recovered their strength to continue.")
 			load_party() #change this to a nice animation for health refill at some point.
+			UpdateDregs()

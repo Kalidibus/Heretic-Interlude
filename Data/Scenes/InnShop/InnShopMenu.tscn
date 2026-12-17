@@ -10,16 +10,20 @@
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = 132.0
+offset_right = 96.0
+offset_bottom = -132.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_constants/margin_left = 500
 theme_override_constants/margin_top = 50
 script = ExtResource("1_vq0m6")
 
 [node name="Amalgamate" type="Sprite2D" parent="." unique_id=1474194036]
-position = Vector2(327, 551)
+position = Vector2(395, 391)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_ds4nb")
 
@@ -53,11 +57,19 @@ layout_mode = 2
 theme = ExtResource("4_wgxf4")
 text = "Rest"
 
-[node name="SellButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1563272470]
+[node name="AffinityButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1563272470]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("4_wgxf4")
-text = "Sell"
+disabled = true
+text = "Talk with Remnants"
+
+[node name="AffinityButton2" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=787005816]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("4_wgxf4")
+disabled = true
+text = "Talk with Innkeeper"
 
 [node name="ReturnButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=742265887]
 unique_name_in_owner = true
@@ -90,6 +102,43 @@ layout_mode = 2
 
 [node name="EndCombatPartyBlock5" parent="HBoxContainer/BluePrintList/MenuContainer" unique_id=44736485 instance=ExtResource("5_0wjsj")]
 layout_mode = 2
+
+[node name="DregsBox" type="MarginContainer" parent="HBoxContainer" unique_id=230162219]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-150, 0)
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/DregsBox" unique_id=396187425]
+show_behind_parent = true
+layout_mode = 2
+offset_transform_position = Vector2(-150, 0)
+color = Color(0.30837148, 0.111934654, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/DregsBox" unique_id=135058567]
+layout_mode = 2
+offset_transform_position = Vector2(-150, 0)
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/DregsBox/MarginContainer" unique_id=2131525992]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/DregsBox/MarginContainer/HBoxContainer" unique_id=839147054]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Dregs: "
+
+[node name="PlayerDregsCount" type="Label" parent="HBoxContainer/DregsBox/MarginContainer/HBoxContainer" unique_id=1265302176]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "500"
 
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/RestButton" to="." method="_on_rest_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

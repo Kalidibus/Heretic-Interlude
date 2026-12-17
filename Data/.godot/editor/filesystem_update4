@@ -19,3 +19,10 @@ res://Skills/Skill Files/Monster Skills/fundament-s01.gd
 res://Skills/Skill Files/Monster Skills/distrust-s01.gd
 res://Scenes/Battle Scenes/UI/EnemyLabel.tscn
 res://Enemies/Monsters.gd
+res://Items/Item Files/Rings/r0001-ringofgentlerepose.tres
+res://Scenes/Battle Scenes/UI/EnemyBlock.gd
+res://Enemies/Arid/Regular/mon-pylon.tres
+res://Scenes/Start.tscn
+res://Scenes/Global System/Globals.gd
+res://Scenes/InnShop/InnShopMenu.tscn
+res://Scenes/InnShop/InnShopMenu.gd

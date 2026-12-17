@@ -6,13 +6,16 @@ extends Resource
 @export var monster_name: String
 @export_multiline var description: String = "placeholder"
 
+@export var sprite_scale_front: float = 1
+@export var sprite_scale_back: float = 1
+
 @export var level: int = 1
 @export var weapontype = Entity.damage_type.IMPACT
 @export var row : Entity.row_line = Entity.row_line.FRONT
 
 @export var attack_list: Dictionary[StringName, int] = {&"pylon-s02" : 100}#Attack, and percentage chance to use that particular attack
 
-@export var xp_reward_range:Vector2 = Vector2(20,35)
+@export var xp_reward_range:Vector2 = Vector2(5,10)
 @export var money_reward_range:Vector2 = Vector2(5,20)
 @export var loot_table: Dictionary[StringName, Vector2] #would be good to change to reference actual loot table files later. int is percentage chance for that drop.
 

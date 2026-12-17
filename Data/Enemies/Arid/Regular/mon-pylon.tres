@@ -10,16 +10,16 @@ monster_id = &"mon-pylon"
 monster_name = "Pylon"
 description = "A common, and meager manifestation. Researchers have presumed it to be a Minor Lamentation of a basic mono-cellular trait, perhaps a stepping stone of the evolutationary process that has long since turned vestigal, and is now forgotten to time entirely. "
 level = 5
+attack_list = Dictionary[StringName, int]({
+&"ATTACK": 75,
+&"pylon-s01": 90,
+&"pylon-s02": 100
+})
 loot_table = Dictionary[StringName, Vector2]({
 &"c0001": Vector2(1, 45),
 &"c0002": Vector2(1, 60),
 &"c0003": Vector2(1, 80),
 &"w0002": Vector2(1, 90)
-})
-attack_list = Dictionary[StringName, int]({
-&"ATTACK": 75,
-&"pylon-s01": 90,
-&"pylon-s02": 100
 })
 statres = Dictionary[int, int]({
 0: 50,

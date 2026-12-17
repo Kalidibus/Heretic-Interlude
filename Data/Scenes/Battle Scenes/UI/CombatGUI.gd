@@ -53,15 +53,15 @@ func CreateEnemyLabel(enemy_node:Monster):
 	var monid = enemy_node.charid
 	var ebox = enemylabels.instantiate()
 	var monname = enemy_node.charname
-	var hp = EnemyDict.GetStat(monid, Entity.stat.MAXHP)
-	var mp = EnemyDict.GetStat(monid, Entity.stat.MAXMP)
-	var hpmax = EnemyDict.GetStat(monid, Entity.stat.MAXHP)
-	var mpmax = EnemyDict.GetStat(monid, Entity.stat.MAXMP)
+	var hp = enemy_node.stats[Entity.stat.MAXHP]
+	var mp = enemy_node.stats[Entity.stat.MAXMP]
+	var hpmax = enemy_node.stats[Entity.stat.MAXHP]
+	var mpmax = enemy_node.stats[Entity.stat.MAXMP]
 	var image = EnemyDict.GetImage(monid)
 	var row = EnemyDict.GetRow(monid)
 	enemy_node["combatlabel"] = ebox
 	%EnemyGUI.add_child(ebox)
-	await ebox.SetStats(monname, hp, mp, hpmax, mpmax, row, image)
+	await ebox.SetStats(monname, hp, mp, hpmax, mpmax, row, image, enemy_node.monsterfile)
 	return ebox
 
 

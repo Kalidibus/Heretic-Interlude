@@ -15,7 +15,7 @@ func _ready():
 func _process(delta):
 	HPbar.value = animated_HP
 
-func SetStats(charname,HP,MP,MaxHP,MaxMP, row, image):
+func SetStats(charname,HP,MP,MaxHP,MaxMP, row, image, monsterfile : MonsterClass):
 	%Name.text = charname
 	%HPbar.max_value = MaxHP
 	%HPbar.value = HP
@@ -35,11 +35,16 @@ func SetStats(charname,HP,MP,MaxHP,MaxMP, row, image):
 		$Sprite2D.set_offset(Vector2(0,25))
 		var current_scale = $Sprite2D.get_scale()
 		var new_scale: Vector2
-		new_scale.x = current_scale.x * 1.4
-		new_scale.y = current_scale.y * 1.4
+		new_scale.x = current_scale.x * 1.4 * monsterfile.sprite_scale_front
+		new_scale.y = current_scale.y * 1.4 * monsterfile.sprite_scale_front
 		$Sprite2D.set_scale(new_scale)
 		$Sprite2D.set_z_index(-2)
 	if row == Entity.row_line.BACK: 
+		var current_scale = $Sprite2D.get_scale()
+		var new_scale: Vector2
+		new_scale.x = current_scale.x * monsterfile.sprite_scale_back
+		new_scale.y = current_scale.y * monsterfile.sprite_scale_back
+		$Sprite2D.set_scale(new_scale)
 		z_index -= 10
 
 func dissolve() -> void:
