@@ -8,12 +8,12 @@ script = ExtResource("1_g3gg0")
 sprite = ExtResource("2_g3gg0")
 monster_id = &"mon-fundament"
 monster_name = "Fundament"
+description = "Risen pillars of fractal stone from jetisoned during the fall of the 13th Wall. Emits a searing light."
 level = 5
 weapontype = 7
 attack_list = Dictionary[StringName, int]({
 &"ATTACK": 30,
-&"distrust-s01": 35,
-&"distrust-s02": 35
+&"fundament-s01": 70
 })
 loot_table = Dictionary[StringName, Vector2]({
 &"b0002": Vector2(1, 10),

@@ -8,9 +8,15 @@ script = ExtResource("1_61md2")
 sprite = ExtResource("2_asatc")
 monster_id = &"mon-misalignment"
 monster_name = "Misalignment"
+description = "A particularily horrific Lamentation. Barely pieced together, and yet capable of ennervating nearby allies with it's exposed beating heart-like structure."
 level = 5
 weapontype = 2
 row = 1
+attack_list = Dictionary[StringName, int]({
+&"ATTACK": 50,
+&"misalign-s01": 90,
+&"misalign-s02": 100
+})
 loot_table = Dictionary[StringName, Vector2]({
 &"b0002": Vector2(1, 15),
 &"bp0001-dancer": Vector2(1, 10),
@@ -20,10 +26,5 @@ loot_table = Dictionary[StringName, Vector2]({
 &"c0004": Vector2(1, 10),
 &"h0002": Vector2(1, 15),
 &"w0002": Vector2(1, 20)
-})
-attack_list = Dictionary[StringName, int]({
-&"ATTACK": 50,
-&"misalign-s01": 90,
-&"misalign-s02": 100
 })
 metadata/_custom_type_script = "uid://dppsl1jyo2lj6"

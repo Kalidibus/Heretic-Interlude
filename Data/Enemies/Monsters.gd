@@ -12,7 +12,7 @@ extends Resource
 
 @export var attack_list: Dictionary[StringName, int] = {&"pylon-s02" : 100}#Attack, and percentage chance to use that particular attack
 
-@export var xp_reward_range:Vector2 = Vector2(5,20)
+@export var xp_reward_range:Vector2 = Vector2(20,35)
 @export var money_reward_range:Vector2 = Vector2(5,20)
 @export var loot_table: Dictionary[StringName, Vector2] #would be good to change to reference actual loot table files later. int is percentage chance for that drop.
 

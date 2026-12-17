@@ -1,40 +1,14 @@
 [gd_scene format=3 uid="uid://c7spw3ltsk5b8"]
 
 [ext_resource type="Script" uid="uid://dkg7n4qd4ji06" path="res://Enemies/EnemyDict.gd" id="1_pmhbi"]
-[ext_resource type="Script" uid="uid://bfmbfci0mxyc8" path="res://Enemies/Arid/Regular/mon_pylon.gd" id="1_ppid3"]
-[ext_resource type="Script" uid="uid://bvafqsv6nci1v" path="res://Enemies/Arid/arid.gd" id="2_b3n7h"]
-[ext_resource type="Script" uid="uid://bewioy6bo8sc1" path="res://Enemies/Arid/Regular/mon_distrust.gd" id="3_3ed77"]
-[ext_resource type="Script" uid="uid://clq5gupgjpf8k" path="res://Enemies/Arid/Regular/mon_fundament.gd" id="3_i032g"]
-[ext_resource type="Script" uid="uid://bpdob44hogt1d" path="res://Enemies/Arid/Regular/mon_brainrot.gd" id="4_2bs73"]
-[ext_resource type="Script" uid="uid://c5ydwf4gxs0ul" path="res://Enemies/Arid/Regular/mon_misalignment.gd" id="4_jkq3d"]
+[ext_resource type="Script" uid="uid://bvafqsv6nci1v" path="res://Enemies/Encounters/arid.gd" id="2_u8r5a"]
 
 [node name="EnemyDict" type="Node" unique_id=1389936641]
 script = ExtResource("1_pmhbi")
 
-[node name="arid" type="Node" parent="." unique_id=154540758]
-script = ExtResource("2_b3n7h")
-
-[node name="Boss" type="Node" parent="arid" unique_id=2080882750]
-
-[node name="Regular" type="Node" parent="arid" unique_id=859807017]
-script = ExtResource("3_i032g")
-
-[node name="mon_pylon" type="Node" parent="arid/Regular" unique_id=754052299]
+[node name="Encounters" type="Node" parent="." unique_id=708049663]
 unique_name_in_owner = true
-script = ExtResource("1_ppid3")
 
-[node name="mon_brainrot" type="Node" parent="arid/Regular" unique_id=1021047690]
+[node name="Arid" type="Node" parent="Encounters" unique_id=2098564828]
 unique_name_in_owner = true
-script = ExtResource("4_2bs73")
-
-[node name="mon_misalignment" type="Node" parent="arid/Regular" unique_id=1979737819]
-unique_name_in_owner = true
-script = ExtResource("4_jkq3d")
-
-[node name="mon_distrust" type="Node" parent="arid/Regular" unique_id=1968238433]
-unique_name_in_owner = true
-script = ExtResource("3_3ed77")
-
-[node name="mon_fundament" type="Node" parent="arid/Regular" unique_id=130536011]
-unique_name_in_owner = true
-script = ExtResource("3_i032g")
+script = ExtResource("2_u8r5a")

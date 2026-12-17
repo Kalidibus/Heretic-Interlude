@@ -8,13 +8,14 @@ script = ExtResource("1_6njxe")
 sprite = ExtResource("2_6njxe")
 monster_id = &"mon-distrust"
 monster_name = "Distrust"
+description = "A fragile and treasonous Lamentation. Borne of the learned trait of treachery and distrust, do not turn your back on it. "
 level = 5
 weapontype = 5
 row = 1
 attack_list = Dictionary[StringName, int]({
 &"ATTACK": 30,
-&"distrust-s01": 35,
-&"distrust-s02": 35
+&"distrust-s01": 65,
+&"distrust-s02": 100
 })
 loot_table = Dictionary[StringName, Vector2]({
 &"b0002": Vector2(1, 10),
@@ -26,5 +27,22 @@ loot_table = Dictionary[StringName, Vector2]({
 &"c0004": Vector2(1, 10),
 &"h0002": Vector2(1, 10),
 &"w0002": Vector2(1, 20)
+})
+stats = Dictionary[int, int]({
+0: 5,
+1: 5,
+2: 3,
+3: 3,
+4: 3,
+5: 3,
+6: 3,
+7: 3,
+8: 6,
+9: 6,
+10: 3,
+11: 4,
+12: 1,
+13: 3,
+14: 3
 })
 metadata/_custom_type_script = "uid://dppsl1jyo2lj6"

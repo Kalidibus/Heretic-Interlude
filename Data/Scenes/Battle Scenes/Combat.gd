@@ -17,7 +17,7 @@ signal all_turns_selected
 signal combat_won
 
 #this should change depending on the level entered. Can have this as an input.
-var currentzone = "arid"
+var currentzone = &"arid"
 
 func _ready():
 	enemies = EnemyDict.GetEncounter(currentzone)

@@ -11,3 +11,11 @@ res://Enemies/Arid/Regular/mon-fundament.tres
 res://Scenes/Battle Scenes/Combat.gd
 res://Scenes/Battle Scenes/UI/CombatGUI.gd
 res://Enemies/Arid/arid.gd
+res://Enemies/Arid/Regular/mon-brainrot.tres
+res://Enemies/EnemyDict.gd
+res://Enemies/Arid/Regular/mon-misalignment.tres
+res://Skills/Skill Files/Monster Skills/distrust-s02.gd
+res://Skills/Skill Files/Monster Skills/fundament-s01.gd
+res://Skills/Skill Files/Monster Skills/distrust-s01.gd
+res://Scenes/Battle Scenes/UI/EnemyLabel.tscn
+res://Enemies/Monsters.gd
