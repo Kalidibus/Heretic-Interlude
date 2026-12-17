@@ -3,15 +3,15 @@ extends Monster
 func _ready():
 	charname = "Fundament"
 	reward_xp = Globals.RNG_range(10, 20)
-	loot_table = {
-		&"c0004": 10,
-		&"w0003a": 20,
-		&"w0003b": 20,
-		&"w0003c": 20,
-		&"w0003d": 20,
-		&"bp0001a-dancer": 5,
-		&"bp0001b-dancer": 5}
-	roll_count = Globals.ROLL_COUNT
+	#loot_table = {
+	#	&"c0004": 10,
+	#	&"w0003a": 20,
+	#	&"w0003b": 20,
+	#	&"w0003c": 20,
+	#	&"w0003d": 20,
+	#	&"bp0001a-dancer": 5,
+	#	&"bp0001b-dancer": 5}
+	#roll_count = Globals.ROLL_COUNT
 	
 	enemy = true
 	row = row_line.FRONT

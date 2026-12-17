@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MonsterClass" format=3 uid="uid://hylsbydypvi2"]
+
+[ext_resource type="Script" uid="uid://dppsl1jyo2lj6" path="res://Enemies/Monsters.gd" id="1_61md2"]
+[ext_resource type="Texture2D" uid="uid://bg48527yuv8h5" path="res://Assets/Enemies/Misalignment.png" id="2_asatc"]
+
+[resource]
+script = ExtResource("1_61md2")
+sprite = ExtResource("2_asatc")
+monster_id = &"mon-misalignment"
+monster_name = "Misalignment"
+level = 5
+weapontype = 2
+row = 1
+loot_table = Dictionary[StringName, Vector2]({
+&"b0002": Vector2(1, 15),
+&"bp0001-dancer": Vector2(1, 10),
+&"c0001": Vector2(1, 10),
+&"c0002": Vector2(1, 10),
+&"c0003": Vector2(1, 10),
+&"c0004": Vector2(1, 10),
+&"h0002": Vector2(1, 15),
+&"w0002": Vector2(1, 20)
+})
+attack_list = Dictionary[StringName, int]({
+&"ATTACK": 50,
+&"misalign-s01": 90,
+&"misalign-s02": 100
+})
+metadata/_custom_type_script = "uid://dppsl1jyo2lj6"

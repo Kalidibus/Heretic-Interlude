@@ -1,10 +1,10 @@
 extends Entity
 class_name Monster
 
+var monsterfile: MonsterClass
 var reward_xp
-var loot_table #should always add up to 100
-var roll_count
 var target
+var attack_list
 
 var money_drop: float = 0.2
 
@@ -24,27 +24,24 @@ func DecideTurnandTarget():
 	return mon_action
 
 func AttackList(rng):
-	pass #handled on individual monster files.
+	for option: StringName in attack_list:
+		if rng <= attack_list[option]: return SkillDict.get_skill_action(option)
 
 #loot_table and roll_count are defined on individual monster scripts
 func LootRolls():
 	var total_chance = 0
-	var count = 0
+
 	var earned_loot = {}
+	var loot_table = monsterfile.loot_table
 	
-	while roll_count > count:
-		var rng = Globals.RNG()
-		#Determine which item was selected
-		var cumulative_chance = 0
-		for n in loot_table:
-			cumulative_chance += loot_table[n]
-			if rng < cumulative_chance:
-				if earned_loot.has(n): earned_loot[n] += 1
-				else: earned_loot[n] = 1
-				break
-		count += 1
+
 	var rng = Globals.RNG()
-	earned_loot[&"c0000"] = int(rng * money_drop)
+	for loot: StringName in loot_table:
+		if rng <= loot_table[loot].y: 
+			earned_loot[loot] = loot_table[loot].x
+
+	earned_loot[&"c0000"] = Globals.RNG_range(monsterfile.money_reward_range.y, monsterfile.money_reward_range.x)
+
 	return earned_loot
 
 func DecideTarget():

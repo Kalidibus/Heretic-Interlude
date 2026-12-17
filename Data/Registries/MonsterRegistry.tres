@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://df027a7sujip7"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_kgcqk"]
+
+[resource]
+script = ExtResource("1_kgcqk")
+_version = 2
+_scan_rulesets = Array[Dictionary]([{
+&"allowed_file_extensions": Array[String]([".tres"]),
+&"class_restrictions": Array[StringName]([&"MonsterClass"]),
+&"recursive_scan": true,
+&"scan_directories": Array[String](["res://Enemies"]),
+&"scan_regex_exclude": "",
+&"scan_regex_include": ""
+}])
+_uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://bp52wwu57cqbm": &"mon-pylon",
+&"uid://ch0x4yvvlx16n": &"mon-fundament",
+&"uid://du0qdgkrgqd50": &"mon-distrust",
+&"uid://hylsbydypvi2": &"mon-misalignment",
+&"uid://n5yt10f2w3n3": &"mon-brainrot"
+})
+_string_ids_to_uids = Dictionary[StringName, StringName]({
+&"mon-brainrot": &"uid://n5yt10f2w3n3",
+&"mon-distrust": &"uid://du0qdgkrgqd50",
+&"mon-fundament": &"uid://ch0x4yvvlx16n",
+&"mon-misalignment": &"uid://hylsbydypvi2",
+&"mon-pylon": &"uid://bp52wwu57cqbm"
+})

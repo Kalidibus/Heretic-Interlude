@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://doh4xxk23t4ov"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_qygfs"]
+
+[resource]
+script = ExtResource("1_qygfs")
+_version = 2
+_scan_rulesets = Array[Dictionary]([{
+&"allowed_file_extensions": Array[String]([".tres"]),
+&"class_restrictions": Array[StringName]([&"ItemClass"]),
+&"recursive_scan": true,
+&"scan_directories": Array[String](["res://Items/Item Files"]),
+&"scan_regex_exclude": "",
+&"scan_regex_include": ""
+}])
+_uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://6g7gbo64oy0k": &"c0002-oilybonefragments",
+&"uid://6l7t850ktcoc": &"dancer-part3",
+&"uid://b7q1s2lpgoja1": &"w0003a-simplesword",
+&"uid://bc02e2lck1lt5": &"c0001-scrapmetal",
+&"uid://bcnbhkhd51mmj": &"c0003-arcanetraces",
+&"uid://bpgntvohl1bgl": &"c0000-dregs",
+&"uid://bvbb7jacytyik": &"dancer-part2",
+&"uid://by0u08nxa3myj": &"b0001-corrodedarmour",
+&"uid://c78m1oqnaefce": &"BP0001c-dancer",
+&"uid://cjms4nc0ydaxx": &"w0002-salvagedwep",
+&"uid://cmhymp5bqn84i": &"i0001-weakpotion",
+&"uid://cqynenh0oq3ct": &"BP0001b-dancer",
+&"uid://cv1ok45xiryqx": &"c0004-billiousremnant",
+&"uid://dbfddx3cphr3h": &"w0001-corrodedwep",
+&"uid://dbg7dlox3xetr": &"h0001-corrodedhelm",
+&"uid://ddce0284rtg4": &"dancer-part4",
+&"uid://dfckf8mxm2btg": &"BP0001-dancer",
+&"uid://dl00ih1pn8md1": &"h0002-salvagedhelm",
+&"uid://dp7oadh1f32i4": &"w0003c-simplebow",
+&"uid://e48qp6l5u4my": &"w0003b-simplearcana",
+&"uid://eryww4cb7q18": &"BP0001d-dancer",
+&"uid://hpuclqc1s5vv": &"w0003d-simplewargauntlets",
+&"uid://ia55buoxrg4t": &"c0005-ruinouscitrine",
+&"uid://iaqnl1hyy6dj": &"b0002-salvagedarmour",
+&"uid://lstvudhfada8": &"r0001-gentlerepose",
+&"uid://m7usm0ynakl2": &"dancer-part1",
+&"uid://mlfeyc34rdki": &"f0001-salvagedfootwear",
+&"uid://t1tcfixvtpp8": &"BP0001a-dancer"
+})
+_string_ids_to_uids = Dictionary[StringName, StringName]({
+&"BP0001-dancer": &"uid://dfckf8mxm2btg",
+&"BP0001a-dancer": &"uid://t1tcfixvtpp8",
+&"BP0001b-dancer": &"uid://cqynenh0oq3ct",
+&"BP0001c-dancer": &"uid://c78m1oqnaefce",
+&"BP0001d-dancer": &"uid://eryww4cb7q18",
+&"b0001-corrodedarmour": &"uid://by0u08nxa3myj",
+&"b0002-salvagedarmour": &"uid://iaqnl1hyy6dj",
+&"c0000-dregs": &"uid://bpgntvohl1bgl",
+&"c0001-scrapmetal": &"uid://bc02e2lck1lt5",
+&"c0002-oilybonefragments": &"uid://6g7gbo64oy0k",
+&"c0003-arcanetraces": &"uid://bcnbhkhd51mmj",
+&"c0004-billiousremnant": &"uid://cv1ok45xiryqx",
+&"c0005-ruinouscitrine": &"uid://ia55buoxrg4t",
+&"dancer-part1": &"uid://m7usm0ynakl2",
+&"dancer-part2": &"uid://bvbb7jacytyik",
+&"dancer-part3": &"uid://6l7t850ktcoc",
+&"dancer-part4": &"uid://ddce0284rtg4",
+&"f0001-salvagedfootwear": &"uid://mlfeyc34rdki",
+&"h0001-corrodedhelm": &"uid://dbg7dlox3xetr",
+&"h0002-salvagedhelm": &"uid://dl00ih1pn8md1",
+&"i0001-weakpotion": &"uid://cmhymp5bqn84i",
+&"r0001-gentlerepose": &"uid://lstvudhfada8",
+&"w0001-corrodedwep": &"uid://dbfddx3cphr3h",
+&"w0002-salvagedwep": &"uid://cjms4nc0ydaxx",
+&"w0003a-simplesword": &"uid://b7q1s2lpgoja1",
+&"w0003b-simplearcana": &"uid://e48qp6l5u4my",
+&"w0003c-simplebow": &"uid://dp7oadh1f32i4",
+&"w0003d-simplewargauntlets": &"uid://hpuclqc1s5vv"
+})

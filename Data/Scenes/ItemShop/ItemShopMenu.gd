@@ -62,7 +62,6 @@ func fill_items(buysell:StringName):
 				%BuySellContainer.add_child(node)
 
 	if %BuySellContainer.get_children().is_empty():
-		print(PlayerData.inventory)
 		var label = Label.new()
 		label.text = "No Items Available."
 		container.add_child(label)

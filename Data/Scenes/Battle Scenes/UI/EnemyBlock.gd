@@ -23,7 +23,7 @@ func SetStats(charname,HP,MP,MaxHP,MaxMP, row, image):
 	animated_HP = HP
 	animated_MP = MP
 	
-	$Sprite2D.texture = load(image)
+	$Sprite2D.texture = image
 	
 	var material := ShaderMaterial.new()
 	material.shader = BREATHING_SHADER

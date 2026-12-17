@@ -45,6 +45,10 @@ window/size/resizable=false
 window/size/borderless=true
 window/stretch/mode="canvas_items"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/yard/plugin.cfg")
+
 [importer_defaults]
 
 animation_library={

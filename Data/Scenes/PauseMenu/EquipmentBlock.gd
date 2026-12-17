@@ -13,20 +13,17 @@ func _ready() -> void:
 
 
 func SetSkill(item : ItemClass, blank_slot : String = "BLANK"):
-	print(blank_slot)
 	if item == null:
 		match blank_slot:
 			&"WEP1":
 				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.main_hand).capitalize().replace("_", " ")
 			&"WEP2":
-				print("trying weapon")
 				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.off_hand).capitalize().replace("_", " ")
 			&"HEAD":
 				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.head).capitalize().replace("_", " ")
 			&"BODY":
 				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.body).capitalize().replace("_", " ")
 			&"SHOES":
-				print("trying shoes")
 				%item_slot.text = ItemClass.slot.find_key(ItemClass.slot.footwear).capitalize().replace("_", " ")
 			#_:
 			#	%item_slot.text = "BLANK"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MonsterClass" format=3 uid="uid://n5yt10f2w3n3"]
+
+[ext_resource type="Script" uid="uid://dppsl1jyo2lj6" path="res://Enemies/Monsters.gd" id="1_jjcb2"]
+[ext_resource type="Texture2D" uid="uid://c6wa7vlr8qpfh" path="res://Assets/Enemies/Brain Rot.png" id="2_jjcb2"]
+
+[resource]
+script = ExtResource("1_jjcb2")
+sprite = ExtResource("2_jjcb2")
+monster_id = &"mon-brainrot"
+monster_name = "Brainrot"
+level = 5
+weapontype = 0
+row = 1
+loot_table = Dictionary[StringName, Vector2]({
+&"b0002": Vector2(1, 10),
+&"bp0001c-dancer": Vector2(1, 10),
+&"bp0001d-dancer": Vector2(1, 10),
+&"c0001": Vector2(1, 10),
+&"c0002": Vector2(1, 10),
+&"c0003": Vector2(1, 10),
+&"c0004": Vector2(1, 10),
+&"h0002": Vector2(1, 10),
+&"w0002": Vector2(1, 20)
+})
+attack_list = Dictionary[StringName, int]({
+&"ATTACK": 50,
+&"brainrot-s01": 50
+})
+metadata/_custom_type_script = "uid://dppsl1jyo2lj6"

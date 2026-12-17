@@ -21,8 +21,8 @@ var currentzone = "arid"
 
 func _ready():
 	enemies = EnemyDict.GetEncounter(currentzone)
-	await $CombatGUI.CreateLabels(party, enemies)
-	await CreateNodes(party, enemies)
+	await $CombatGUI.CreatePartyLabels(party)
+	await CreateNodes(party, enemies) #Enemy labels are created individually in this transaction.
 	await CombatStartPassives()
 	MainBattleLoop()
 	
@@ -40,14 +40,27 @@ func CreateNodes(party, enemy_array):
 		%Party.add_child(node)
 		%SignalBus.ConnectSignals(node)
 		party[n]["combatnode"] = node
-	for enemy in enemy_array:
-			var monid = enemy["id"]
-			var enode = EnemyDict.GetNode(monid).duplicate()
-			enode.charid = enemy
-			enode.combatlabel = enemy["combatlabel"]
+
+	for monster_id :StringName in enemy_array:
+			var enemy:  MonsterClass = EnemyDict.monsters_by_id.get(monster_id)
+			var enode = Monster.new()
+			
+			enode.monsterfile = enemy
+			enode.charname = enemy.monster_name
+			enode.attack_list = enemy.attack_list
+			var instance_stats: Dictionary[Entity.stat, int] = {}
+			for stat : Entity.stat in enemy.stats:
+				if stat == Entity.stat.HP or stat == Entity.stat.MAXHP or stat == Entity.stat.MP or stat == Entity.stat.MAXMP:
+					instance_stats[stat] = (enemy.stats[stat] + int(enemy.level * 1.1))*10 
+				else:
+					instance_stats[stat] = enemy.stats[stat] + int(enemy.level * 1.1) 
+			
+			enode.stats = instance_stats # include level scaling mechanics here.
+			enode.charid = monster_id
 			%Enemies.add_child(enode)
 			%SignalBus.ConnectSignals(enode)
-			enemy["combatnode"] = enode
+
+			enode.combatlabel = $CombatGUI.CreateEnemyLabel(enode)
 
 func CombatStartPassives():
 	var p = %Party.get_children()
@@ -110,6 +123,8 @@ func EnemyTurnOrder():
 	await self.player_turns_selected
 	for n : Monster in %Enemies.get_children():
 		var mon_action = await n.DecideTurnandTarget()
+		print(n.charname)
+		print(mon_action)
 		#second var is a skillaction
 		%CombatGUI.QueueAction(n, mon_action.action, mon_action.target)
 
@@ -154,7 +169,7 @@ func win():
 	#Calculate XP to gain. Queue it in Globals, and display / reward it in the end of combat screen.
 	var total_xp :int = 0
 	for n in %Enemies.get_children():
-		total_xp += n.reward_xp
+		total_xp += Globals.RNG_range(n.monsterfile.xp_reward_range.y, n.monsterfile.xp_reward_range.x)
 	
 	#queue up to handle on the end of combat screen
 	Globals.queuedxp = int(total_xp * Globals.XP_MODIFIER)

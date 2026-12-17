@@ -26,10 +26,10 @@ func _process(delta):
 		ClearSecondMenu()
 		get_node("%Menu/" + lastpushed).grab_focus()
 
-func CreateLabels(party, enemy_array):
+func CreatePartyLabels(party):
 	ClearSecondMenu()
 	var prepbox = partylabels.instantiate()
-	var preebox = enemylabels.instantiate()
+	#var preebox = enemylabels.instantiate()
 	
 	#Create party labels from party dictionary
 	for n in PlayerData.party_order:
@@ -47,21 +47,23 @@ func CreateLabels(party, enemy_array):
 		#Confirm label placement is correct based on Row setting.
 		pbox.SwitchRows(party[n]["row"])
 		pbox.charid = n
-	
+
+func CreateEnemyLabel(enemy_node:Monster):
 	#Create enemy labels from enemy dictionary
-	for enemy in enemy_array:
-		var monid = enemy["id"]
-		var ebox = preebox.duplicate()
-		var name = EnemyDict.GetName(monid)
-		var hp = EnemyDict.GetStat(monid, Entity.stat.HP)
-		var mp = EnemyDict.GetStat(monid, Entity.stat.MP)
-		var hpmax = EnemyDict.GetStat(monid, Entity.stat.MAXHP)
-		var mpmax = EnemyDict.GetStat(monid, Entity.stat.MAXMP)
-		var image = EnemyDict.GetImage(monid)
-		var row = EnemyDict.GetRow(monid)
-		enemy["combatlabel"] = ebox
-		%EnemyGUI.add_child(ebox)
-		ebox.SetStats(name, hp, mp, hpmax, mpmax, row, image)
+	var monid = enemy_node.charid
+	var ebox = enemylabels.instantiate()
+	var monname = enemy_node.charname
+	var hp = EnemyDict.GetStat(monid, Entity.stat.MAXHP)
+	var mp = EnemyDict.GetStat(monid, Entity.stat.MAXMP)
+	var hpmax = EnemyDict.GetStat(monid, Entity.stat.MAXHP)
+	var mpmax = EnemyDict.GetStat(monid, Entity.stat.MAXMP)
+	var image = EnemyDict.GetImage(monid)
+	var row = EnemyDict.GetRow(monid)
+	enemy_node["combatlabel"] = ebox
+	%EnemyGUI.add_child(ebox)
+	await ebox.SetStats(monname, hp, mp, hpmax, mpmax, row, image)
+	return ebox
+
 
 func TargetList(function):
 	var active_character = Combat.active_character
@@ -273,7 +275,7 @@ func StatusLabels(target):
 
 func QueueAction(active_character: Entity, action_string: SkillActions, target = null):
 	ClearSecondMenu()
-	
+
 	var action = ActionforQueue.new()
 	action.owner = active_character
 	action.action = action_string
