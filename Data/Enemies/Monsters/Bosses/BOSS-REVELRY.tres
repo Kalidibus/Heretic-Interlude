@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MonsterClass" format=3 uid="uid://d2x0nu8jl2t02"]
+
+[ext_resource type="Script" uid="uid://dppsl1jyo2lj6" path="res://Enemies/Monsters.gd" id="1_aaspu"]
+
+[resource]
+script = ExtResource("1_aaspu")
+monster_id = &"BOSS-REVELRY"
+monster_name = "Major Lamentation - [REVELRY]"
+description = "The joyous gathering of celebration, would Humanity truly exist with only suffering? Without REVELRY do we really live, and grow. Even since the age of Apes have Humans participated in excess."
+level = 50
+weapontype = 5
+attack_list = Dictionary[StringName, int]({
+&"ATTACK": 100
+})
+xp_reward_range = Vector2(400, 500)
+money_reward_range = Vector2(400, 500)
+metadata/_custom_type_script = "uid://dppsl1jyo2lj6"

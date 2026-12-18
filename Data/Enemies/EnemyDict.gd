@@ -2,9 +2,11 @@ extends Node
 
 enum zone {ARID, DEEP}
 
-const MONSTER_DIR := "res://Enemies"
+const MONSTER_DIR := "res://Enemies/Monsters"
 var monsters_by_id: Dictionary = {}
 
+const ENCOUNTERS_DIR := "res://Enemies/Encounters"
+var encounters_by_id: Dictionary = {}
 
 func _ready() -> void:
 	for path in _get_files_recursive(MONSTER_DIR):
@@ -12,6 +14,10 @@ func _ready() -> void:
 			var monster := load(path) as MonsterClass
 			monsters_by_id[monster.monster_id] = monster
 
+	for path in _get_files_recursive(ENCOUNTERS_DIR):
+		if path.get_extension() == "tres":
+			var encounter := load(path) as EncounterClass
+			encounters_by_id[encounter.encounter_id] = encounter
 
 
 func _get_files_recursive(directory_path: String) -> Array[String]:
@@ -29,9 +35,10 @@ func _get_files_recursive(directory_path: String) -> Array[String]:
 func GetEncounter(area): # use this in the future to determine which zone / level / etc the enemies are.
 	match area:
 		&"arid":
-			return %Arid.Encounters()
+			var encounter : EncounterClass = encounters_by_id.get(&"arid-1")
+			return encounter.encounters.pick_random()
 		_:
-			return %Arid.Encounters()
+			return [&"mon-pylon"]
 			print("not implemented")
 			
 func GetStat(monid: StringName, stat: Entity.stat):

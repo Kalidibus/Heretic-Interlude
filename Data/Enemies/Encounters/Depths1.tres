@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EncounterClass" format=3 uid="uid://b4x7fra1mc3ga"]
+
+[ext_resource type="Script" uid="uid://jqnjlbcm4rv6" path="res://Enemies/Encounters.gd" id="1_bysw7"]
+
+[resource]
+script = ExtResource("1_bysw7")
+encounter_id = &"depths-1"
+encounters = Array[Array]([[&"mon-fundament", &"mon-fundament"], [&"mon-distrust"], [&"mon-fundament", &"mon-distrust", &"mon-fundament"], [&"mon-misalignment", &"mon-fundament", &"mon-misalignment"]])
+metadata/_custom_type_script = "uid://jqnjlbcm4rv6"

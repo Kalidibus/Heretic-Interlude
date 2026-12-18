@@ -1,14 +1,6 @@
 [gd_scene format=3 uid="uid://c7spw3ltsk5b8"]
 
 [ext_resource type="Script" uid="uid://dkg7n4qd4ji06" path="res://Enemies/EnemyDict.gd" id="1_pmhbi"]
-[ext_resource type="Script" uid="uid://bvafqsv6nci1v" path="res://Enemies/Encounters/arid.gd" id="2_u8r5a"]
 
 [node name="EnemyDict" type="Node" unique_id=1389936641]
 script = ExtResource("1_pmhbi")
-
-[node name="Encounters" type="Node" parent="." unique_id=708049663]
-unique_name_in_owner = true
-
-[node name="Arid" type="Node" parent="Encounters" unique_id=2098564828]
-unique_name_in_owner = true
-script = ExtResource("2_u8r5a")

@@ -1,4 +1,4 @@
-res://Scenes/InnShop/InnShopMenu.tscn
+res://Scenes/Start.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -6,13 +6,16 @@ res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Scenes/Global System/quest_manager.gd
-res://Scenes/Quest Selection/QuestSelect.tscn
-res://Scenes/Quest Selection/QuestSelect.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Skills/Skill Files/Monster Skills/brainrot-s01.gd
-res://Items/LootTables.gd
-res://Items/Loot Tables/loottable-ARID1.tres
-res://Items/LootTableDict.tscn
-res://Items/LootTableDict.gd
-res://Scenes/Start.tscn
+res://Enemies/Encounters/Encounters.gd
+res://Enemies/Encounters/Arid1.tres
+res://Enemies/EnemyDict.gd
+res://Registries/EncounterRegistry.tres
+res://Enemies/Encounters/IndEncounterDef.gd
+res://Registries/JobsRegistry.tres
+res://Classes/JobResources/j0001-fortress.tres
+res://Enemies/Encounters/Arid1_2.tres
+res://Enemies/EnemyDict.tscn
+res://Enemies/Monsters/Bosses/BOSS-MAW.tres
+res://Registries/MonsterRegistry.tres
+res://Enemies/Monsters/Bosses/BOSS-REVELRY.tres
+res://Enemies/Monsters/Regular/mon-brainrot.tres

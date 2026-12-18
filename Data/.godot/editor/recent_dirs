@@ -1,15 +1,17 @@
-res://Items/
-res://Items/Loot Tables/
-/home/zilla/Games/
+res://Enemies/Monsters/Bosses/
+res://Classes/JobResources/
 res://Registries/
+res://Items/Loot Tables/
 res://Enemies/
+res://Enemies/Encounters/
+res://Items/
+/home/zilla/Games/
 res://Skills/Skill Files/
 res://Items/Item Files/
 res://Assets/Enemies/
 res://Assets/UI/
 res://Scenes/Cutscenes/
 res://Skills/Skill Files/zzDEBUG/
-res://Enemies/Arid/Regular/
 res://Skills/Skill Files/Class Skills/Fel Mage/
 res://Skills/Skill Files/Class Skills/Erde Cleric/
 res://Shaders/
@@ -19,5 +21,3 @@ res://Scenes/ItemShop/
 res://Items/Item Files/Blueprints/
 res://Skills/Skill Files/Class Skills/Dancer/
 res://Skills/Skill Files/Class Skills/Bastard Fist/
-res://Skills/Skill Files/Class Skills/Shade Hunter/
-res://Skills/Skill Files/Gear Skills/

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EncounterClass" format=3 uid="uid://dpbfxvealys7p"]
+
+[ext_resource type="Script" uid="uid://jqnjlbcm4rv6" path="res://Enemies/Encounters.gd" id="1_imbkw"]
+
+[resource]
+script = ExtResource("1_imbkw")
+encounter_id = &"arid-1"
+encounters = Array[Array]([[&"mon-pylon", &"mon-pylon"], [&"mon-brainrot", &"mon-brainrot"], [&"mon-pylon", &"mon-brainrot", &"mon-pylon"], [&"mon-pylon", &"mon-misalignment", &"mon-pylon"]])
+metadata/_custom_type_script = "uid://jqnjlbcm4rv6"

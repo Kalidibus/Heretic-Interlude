@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MonsterClass" format=3 uid="uid://ceqg64f5nss8h"]
+
+[ext_resource type="Script" uid="uid://dppsl1jyo2lj6" path="res://Enemies/Monsters.gd" id="1_8afmp"]
+
+[resource]
+script = ExtResource("1_8afmp")
+monster_id = &"BOSS-MAW"
+monster_name = "Major Lamentation - [MAW]"
+description = "A primordial Major Lamentation. Growth cannot occur without consumption. The critical path to Perfected Humanity chooses the route of supreme authority in Violence, and the method chosen was MAW."
+level = 50
+weapontype = 0
+attack_list = Dictionary[StringName, int]({
+&"ATTACK": 100
+})
+xp_reward_range = Vector2(500, 500)
+money_reward_range = Vector2(200, 300)
+metadata/_custom_type_script = "uid://dppsl1jyo2lj6"
