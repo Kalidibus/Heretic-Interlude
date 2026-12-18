@@ -4,6 +4,9 @@ enum quest {TITLE, DESC, NEEDED_TEXT, NEEDED_QTY}
 
 enum quest_type {NONE, COMPLETE, EXTERMINATE_1, EXTERMINATE_3, EXTERMINATE_5, ASSISSINATE_MAW}
 
+var quest_level_mod : int = 1
+var quest_completion_loot_table: LootTable  #this will replace the quest reward function below. Have loot tables as resources and load them per quest / floor.
+
 var active_quest: quest_type = quest_type.NONE
 var previous_quest: quest_type = quest_type.NONE
 
@@ -36,22 +39,17 @@ func CheckCompletion():
 		active_quest = quest_type.COMPLETE
 		quest_progress = 0
 
-func BonusLoot():
-	 #Update this eventually to use some kind of broad loot table.
-	var goodreward = &"c0005"
-	var mediumreward = &"r0001"
-	var badreward = &"c0000"
-	
-	var bonusloot: Dictionary = {}
-	var rng = Globals.RNG()
-	if rng >= 95:
-		bonusloot[goodreward] = 1
-	elif rng >= 50:
-		bonusloot[mediumreward] = 1
-	else:
-		bonusloot[badreward] = 30
 
-	for item in bonusloot:
-		CharacterChanges.AddtoInventory(item, bonusloot[item])
+
+func BonusLoot() -> Dictionary:
+	var rng = Globals.RNG()
+	var bonusloot : Dictionary = {}
+	quest_completion_loot_table = LootTableDict.loot_tables_by_id.get("loottable-ARID1")
 	
+	
+	for option: StringName in quest_completion_loot_table.loot_table:
+		if rng <= quest_completion_loot_table.loot_table[option].y:
+			CharacterChanges.AddtoInventory(option, int(quest_completion_loot_table.loot_table[option].x))
+			bonusloot[option] = quest_completion_loot_table.loot_table[option].x
+			return bonusloot
 	return bonusloot

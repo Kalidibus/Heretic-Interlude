@@ -1,4 +1,4 @@
-res://Enemies/EnemyDict.tscn
+res://Scenes/InnShop/InnShopMenu.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -6,23 +6,13 @@ res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Enemies/Arid/Regular/mon-distrust.tres
-res://Enemies/Arid/Regular/mon-fundament.tres
+res://Scenes/Global System/quest_manager.gd
+res://Scenes/Quest Selection/QuestSelect.tscn
+res://Scenes/Quest Selection/QuestSelect.gd
 res://Scenes/Battle Scenes/Combat.gd
-res://Scenes/Battle Scenes/UI/CombatGUI.gd
-res://Enemies/Arid/arid.gd
-res://Enemies/Arid/Regular/mon-brainrot.tres
-res://Enemies/EnemyDict.gd
-res://Enemies/Arid/Regular/mon-misalignment.tres
-res://Skills/Skill Files/Monster Skills/distrust-s02.gd
-res://Skills/Skill Files/Monster Skills/fundament-s01.gd
-res://Skills/Skill Files/Monster Skills/distrust-s01.gd
-res://Scenes/Battle Scenes/UI/EnemyLabel.tscn
-res://Enemies/Monsters.gd
-res://Items/Item Files/Rings/r0001-ringofgentlerepose.tres
-res://Scenes/Battle Scenes/UI/EnemyBlock.gd
-res://Enemies/Arid/Regular/mon-pylon.tres
+res://Skills/Skill Files/Monster Skills/brainrot-s01.gd
+res://Items/LootTables.gd
+res://Items/Loot Tables/loottable-ARID1.tres
+res://Items/LootTableDict.tscn
+res://Items/LootTableDict.gd
 res://Scenes/Start.tscn
-res://Scenes/Global System/Globals.gd
-res://Scenes/InnShop/InnShopMenu.tscn
-res://Scenes/InnShop/InnShopMenu.gd

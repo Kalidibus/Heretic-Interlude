@@ -49,11 +49,12 @@ func CreateNodes(party, enemy_array):
 			enode.charname = enemy.monster_name
 			enode.attack_list = enemy.attack_list
 			var instance_stats: Dictionary[Entity.stat, int] = {}
+			var quest_level : int = QuestManager.quest_level_mod + enemy.level
 			for stat : Entity.stat in enemy.stats:
 				if stat == Entity.stat.HP or stat == Entity.stat.MAXHP or stat == Entity.stat.MP or stat == Entity.stat.MAXMP:
-					instance_stats[stat] = (enemy.stats[stat] + int(enemy.level * 1.1))*10 
+					instance_stats[stat] = (enemy.stats[stat] + int(quest_level * 1.1))*10 
 				else:
-					instance_stats[stat] = enemy.stats[stat] + int(enemy.level * 1.1) 
+					instance_stats[stat] = enemy.stats[stat] + int(quest_level * 1.1) 
 			
 			enode.stats = instance_stats # include level scaling mechanics here.
 			enode.charid = monster_id

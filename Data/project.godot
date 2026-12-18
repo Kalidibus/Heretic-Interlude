@@ -35,6 +35,7 @@ JobDict="*res://Classes/Classes.tscn"
 ItemDict="*uid://cuygk1sl8ww2a"
 SkillDict="*uid://rjdqsbwsun6i"
 CutsceneDict="*uid://bygblpbeo5rdq"
+LootTableDict="*uid://on16fyt56ckl"
 
 [display]
 

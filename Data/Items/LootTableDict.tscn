@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ddcnln6sbdcog"]
+
+[ext_resource type="Script" uid="uid://on16fyt56ckl" path="res://Items/LootTableDict.gd" id="1_pq2l5"]
+
+[node name="LootTableDict" type="Node2D" unique_id=2129247225]
+script = ExtResource("1_pq2l5")

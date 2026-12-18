@@ -27,10 +27,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -319.0
-offset_right = 200.0
-offset_bottom = 319.0
+offset_left = -95.0
+offset_top = -171.0
+offset_right = 95.0
+offset_bottom = 171.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_eolj1")
@@ -41,8 +41,6 @@ layout_mode = 2
 
 [node name="MainMenu" type="VBoxContainer" parent="." unique_id=195400426]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="MainMenu" unique_id=29877133]
@@ -58,19 +56,27 @@ layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainMenu" unique_id=1933257627]
 layout_mode = 2
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/HBoxContainer" unique_id=22773307]
+[node name="ARID" type="VBoxContainer" parent="MainMenu/HBoxContainer" unique_id=22773307]
 layout_mode = 2
 
-[node name="Assassinate" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=529897359]
+[node name="Label" type="Label" parent="MainMenu/HBoxContainer/ARID" unique_id=1960760941]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "THE ARID"
+horizontal_alignment = 1
+
+[node name="ARID3" type="Button" parent="MainMenu/HBoxContainer/ARID" unique_id=529897359]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("8_55a0s")
-text = "ASSASSINATE
-[Cull 1 Packs]"
+text = "Floor 3"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/VBoxContainer/Assassinate" unique_id=187932364]
+[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/ARID/ARID3" unique_id=187932364]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -91,14 +97,13 @@ patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
 
-[node name="Exterminate" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2108049059]
+[node name="ARID2" type="Button" parent="MainMenu/HBoxContainer/ARID" unique_id=2108049059]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("8_55a0s")
-text = "EXTERMINATE
-[Cull 3 Packs]"
+text = "Floor 2"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/VBoxContainer/Exterminate" unique_id=454393839]
+[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/ARID/ARID2" unique_id=454393839]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -119,14 +124,13 @@ patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
 
-[node name="Eradicate" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1224611169]
+[node name="ARID1" type="Button" parent="MainMenu/HBoxContainer/ARID" unique_id=1224611169]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("8_55a0s")
-text = "ERADICATE
-[Cull 5 Packs]"
+text = "Floor 1"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/VBoxContainer/Eradicate" unique_id=1295138811]
+[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/ARID/ARID1" unique_id=1295138811]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -147,11 +151,109 @@ patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
 
-[node name="Spacer3" type="Control" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=1376557853]
+[node name="Spacer3" type="Control" parent="MainMenu/HBoxContainer/ARID" unique_id=1376557853]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="QuitButton" type="Button" parent="MainMenu/HBoxContainer/VBoxContainer" unique_id=2063258075]
+[node name="DEPTHS" type="VBoxContainer" parent="MainMenu/HBoxContainer" unique_id=2086677966]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMenu/HBoxContainer/DEPTHS" unique_id=617445204]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "THE DEPTHS"
+
+[node name="DEPTH3" type="Button" parent="MainMenu/HBoxContainer/DEPTHS" unique_id=880824092]
+layout_mode = 2
+theme = ExtResource("8_55a0s")
+text = "Floor 3"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/DEPTHS/DEPTH3" unique_id=1946563685]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -20.0
+offset_right = 75.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_7o5ih")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="DEPTHS2" type="Button" parent="MainMenu/HBoxContainer/DEPTHS" unique_id=327019991]
+layout_mode = 2
+theme = ExtResource("8_55a0s")
+text = "Floor 2"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/DEPTHS/DEPTHS2" unique_id=1702873911]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -20.0
+offset_right = 75.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_7o5ih")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="DEPTHS1" type="Button" parent="MainMenu/HBoxContainer/DEPTHS" unique_id=997879147]
+layout_mode = 2
+theme = ExtResource("8_55a0s")
+text = "Floor 1"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MainMenu/HBoxContainer/DEPTHS/DEPTHS1" unique_id=37355625]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -20.0
+offset_right = 75.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_7o5ih")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="Spacer3" type="Control" parent="MainMenu/HBoxContainer/DEPTHS" unique_id=1916477704]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="MainMenu/HBoxContainer/DEPTHS" unique_id=524978834]
+visible = false
+layout_mode = 2
+theme = ExtResource("8_55a0s")
+text = "Return"
+
+[node name="QuitButton" type="Button" parent="MainMenu" unique_id=2063258075]
 layout_mode = 2
 theme = ExtResource("8_55a0s")
 text = "Return"
@@ -167,7 +269,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Assassinate" to="." method="_on_assassinate_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Exterminate" to="." method="_on_exterminate_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/Eradicate" to="." method="_on_eradicate_pressed"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/ARID/ARID3" to="." method="_on_arid_3_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/ARID/ARID2" to="." method="_on_arid_2_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/ARID/ARID1" to="." method="_on_arid_1_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/DEPTHS/DEPTHS1" to="." method="_on_depths_1_pressed"]
+[connection signal="pressed" from="MainMenu/HBoxContainer/DEPTHS/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MainMenu/QuitButton" to="." method="_on_quit_button_pressed"]
