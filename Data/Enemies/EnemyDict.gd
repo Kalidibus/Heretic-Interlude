@@ -32,15 +32,17 @@ func _get_files_recursive(directory_path: String) -> Array[String]:
 		)
 	return paths
 
-func GetEncounter(area): # use this in the future to determine which zone / level / etc the enemies are.
-	match area:
-		&"arid":
-			var encounter : EncounterClass = encounters_by_id.get(&"arid-1")
-			return encounter.encounters.pick_random()
+func GetEncounter(): # use this in the future to determine which zone / level / etc the enemies are.
+	var encounter : EncounterClass 
+	match QuestManager.current_zone:
+		QuestManager.zones.ARID1:
+			encounter = encounters_by_id.get(&"arid-1")
+		QuestManager.zones.DEPTHS1:
+			encounter = encounters_by_id.get(&"depths-1")
 		_:
 			return [&"mon-pylon"]
-			print("not implemented")
-			
+	return encounter.encounters.pick_random()
+
 func GetStat(monid: StringName, stat: Entity.stat):
 	return monsters_by_id.get(monid).stats[stat]
 

@@ -17,6 +17,7 @@ extends Resource
 
 @export var xp_reward_range:Vector2 = Vector2(5,10)
 @export var money_reward_range:Vector2 = Vector2(5,20)
+@export var unique_loot_table: bool = false
 @export var loot_table: Dictionary[StringName, Vector2] #would be good to change to reference actual loot table files later. int is percentage chance for that drop.
 
 

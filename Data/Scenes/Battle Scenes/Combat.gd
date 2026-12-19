@@ -20,7 +20,7 @@ signal combat_won
 var currentzone = &"arid"
 
 func _ready():
-	enemies = EnemyDict.GetEncounter(currentzone)
+	enemies = EnemyDict.GetEncounter()
 	await $CombatGUI.CreatePartyLabels(party)
 	await CreateNodes(party, enemies) #Enemy labels are created individually in this transaction.
 	await CombatStartPassives()

@@ -1,4 +1,5 @@
-res://Scenes/Start.tscn
+res://Registries/LootTableRegistry.tres
+res://Enemies/EnemyDict.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -6,16 +7,19 @@ res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Enemies/Encounters/Encounters.gd
-res://Enemies/Encounters/Arid1.tres
+res://Items/Loot Tables/loottable-ARID1.tres
+res://Items/Loot Tables/loottable-ARID1_2.tres
+res://Items/Loot Tables/loottable-ARID1_3.tres
+res://Scenes/Quest Selection/QuestSelect.tscn
+res://Items/Loot Tables/ARID1-Common.tres
+res://Scenes/Quest Selection/QuestSelect.gd
+res://Scenes/Global System/quest_manager.gd
 res://Enemies/EnemyDict.gd
-res://Registries/EncounterRegistry.tres
-res://Enemies/Encounters/IndEncounterDef.gd
-res://Registries/JobsRegistry.tres
-res://Classes/JobResources/j0001-fortress.tres
-res://Enemies/Encounters/Arid1_2.tres
-res://Enemies/EnemyDict.tscn
-res://Enemies/Monsters/Bosses/BOSS-MAW.tres
-res://Registries/MonsterRegistry.tres
-res://Enemies/Monsters/Bosses/BOSS-REVELRY.tres
-res://Enemies/Monsters/Regular/mon-brainrot.tres
+res://Scenes/Battle Scenes/Combat.gd
+res://Enemies/Encounters/Depths1.tres
+res://Enemies/Entity-Monster.gd
+res://Enemies/Monsters.gd
+res://Enemies/Monsters/Regular/mon-pylon.tres
+res://Items/Loot Tables/DEPTHS1-EndofMission.tres
+res://Items/Loot Tables/DEPTHS1-Common.tres
+res://Items/Loot Tables/DEPTHS1-Boss.tres

@@ -29,16 +29,20 @@ func AttackList(rng):
 
 #loot_table and roll_count are defined on individual monster scripts
 func LootRolls():
-	var total_chance = 0
 
 	var earned_loot = {}
-	var loot_table = monsterfile.loot_table
+	var loot_table:Dictionary
+	if monsterfile.unique_loot_table == true:
+		loot_table = monsterfile.loot_table
+	else:
+		loot_table = QuestManager.enemy_loot_table
 	
 
 	var rng = Globals.RNG()
 	for loot: StringName in loot_table:
 		if rng <= loot_table[loot].y: 
 			earned_loot[loot] = loot_table[loot].x
+			break
 
 	earned_loot[&"c0000"] = Globals.RNG_range(monsterfile.money_reward_range.y, monsterfile.money_reward_range.x)
 

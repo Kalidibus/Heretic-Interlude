@@ -1,11 +1,15 @@
 extends Node
 
+enum zones {ARID1 = 0, ARID2 = 1, ARID3 = 2, DEPTHS1 = 3, DEPTHS2 = 4, DEPTHS3 = 5 }
 enum quest {TITLE, DESC, NEEDED_TEXT, NEEDED_QTY}
 
 enum quest_type {NONE, COMPLETE, EXTERMINATE_1, EXTERMINATE_3, EXTERMINATE_5, ASSISSINATE_MAW}
 
 var quest_level_mod : int = 1
 var quest_completion_loot_table: LootTable  #this will replace the quest reward function below. Have loot tables as resources and load them per quest / floor.
+
+var current_zone : zones = zones.ARID1
+var enemy_loot_table: Dictionary
 
 var active_quest: quest_type = quest_type.NONE
 var previous_quest: quest_type = quest_type.NONE
@@ -44,7 +48,7 @@ func CheckCompletion():
 func BonusLoot() -> Dictionary:
 	var rng = Globals.RNG()
 	var bonusloot : Dictionary = {}
-	quest_completion_loot_table = LootTableDict.loot_tables_by_id.get("loottable-ARID1")
+	quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-EndofMission")
 	
 	
 	for option: StringName in quest_completion_loot_table.loot_table:

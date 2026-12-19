@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_acxgt")
-loot_table_id = &"loottable-ARID1"
+loot_table_id = &"ARID1-EndofMission"
 loot_table = Dictionary[StringName, Vector2]({
 &"c0000": Vector2(40, 50),
 &"c0005": Vector2(1, 100),

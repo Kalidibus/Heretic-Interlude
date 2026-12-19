@@ -19,7 +19,7 @@ loot_table = Dictionary[StringName, Vector2]({
 &"c0001": Vector2(1, 45),
 &"c0002": Vector2(1, 60),
 &"c0003": Vector2(1, 80),
-&"w0002": Vector2(1, 90)
+&"w0002": Vector2(1, 100)
 })
 statres = Dictionary[int, int]({
 0: 50,
