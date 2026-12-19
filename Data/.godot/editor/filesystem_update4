@@ -23,3 +23,10 @@ res://Enemies/Monsters/Regular/mon-pylon.tres
 res://Items/Loot Tables/DEPTHS1-EndofMission.tres
 res://Items/Loot Tables/DEPTHS1-Common.tres
 res://Items/Loot Tables/DEPTHS1-Boss.tres
+res://Items/Loot Tables/ARID1-EndofMission.tres
+res://Scenes/Dungeon/World.tscn
+res://Scenes/Dungeon/DEPTHSenvironment.tres
+res://Scenes/Dungeon/World.gd
+res://Enemies/Monsters/Regular/mon-distrust.tres
+res://Enemies/Monsters/Regular/mon-fundament.tres
+res://Scenes/Start.tscn

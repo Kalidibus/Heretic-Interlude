@@ -1,3 +1,4 @@
+res://Scenes/Dungeon/
 res://Enemies/Monsters/Bosses/
 res://Classes/JobResources/
 res://Registries/
@@ -20,4 +21,3 @@ res://Items/Item Files/Class Parts/
 res://Scenes/ItemShop/
 res://Items/Item Files/Blueprints/
 res://Skills/Skill Files/Class Skills/Dancer/
-res://Skills/Skill Files/Class Skills/Bastard Fist/

@@ -14,7 +14,7 @@ level = 5
 weapontype = 7
 attack_list = Dictionary[StringName, int]({
 &"ATTACK": 30,
-&"fundament-s01": 70
+&"fundament-s01": 100
 })
 loot_table = Dictionary[StringName, Vector2]({
 &"b0002": Vector2(1, 10),

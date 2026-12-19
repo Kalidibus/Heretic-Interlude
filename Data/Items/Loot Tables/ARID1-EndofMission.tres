@@ -1,15 +1,16 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://digjjhk662o1q"]
 
-[ext_resource type="Script" uid="uid://dqet065rh3ygg" path="res://Items/LootTables.gd" id="1_acxgt"]
+[ext_resource type="Script" uid="uid://dqet065rh3ygg" path="res://Items/LootTables.gd" id="1_l3oo5"]
 
 [resource]
-script = ExtResource("1_acxgt")
+script = ExtResource("1_l3oo5")
 loot_table_id = &"ARID1-EndofMission"
 loot_table = Dictionary[StringName, Vector2]({
 &"c0000": Vector2(40, 50),
 &"c0005": Vector2(1, 100),
 &"w0003a": Vector2(1, 60),
 &"w0003b": Vector2(1, 70),
-&"w0003c": Vector2(1, 80)
+&"w0003c": Vector2(1, 80),
+&"w0003d": Vector2(1, 95)
 })
 metadata/_custom_type_script = "uid://dqet065rh3ygg"

@@ -6,9 +6,9 @@
 script = ExtResource("1_ohx82")
 loot_table_id = &"DEPTHS1-Common"
 loot_table = Dictionary[StringName, Vector2]({
-&"c0001": Vector2(500, 25),
-&"c0002": Vector2(500, 50),
-&"c0003": Vector2(500, 75),
-&"c0004": Vector2(500, 100)
+&"c0001": Vector2(1, 25),
+&"c0002": Vector2(1, 50),
+&"c0003": Vector2(1, 75),
+&"c0004": Vector2(1, 100)
 })
 metadata/_custom_type_script = "uid://dqet065rh3ygg"

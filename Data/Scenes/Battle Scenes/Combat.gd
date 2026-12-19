@@ -7,17 +7,14 @@ var active_character
 
 var auras: Array[SkillActions] = [] #Whenever a skill is initiated, whether as a passive or on usage, if it needs to perform further actions during a round - store it here.
 
-#var partylist = []
-#var battlers = []
-
 signal AttackList
 signal update_players
 signal player_turns_selected
 signal all_turns_selected
 signal combat_won
 
-#this should change depending on the level entered. Can have this as an input.
-var currentzone = &"arid"
+##this should change depending on the level entered. Can have this as an input.
+#var currentzone = &"arid"
 
 func _ready():
 	enemies = EnemyDict.GetEncounter()

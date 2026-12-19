@@ -11,6 +11,7 @@ var mapobj_pillar = Vector2i(0, 3)
 
 func _ready():
 	Globals.player_state = &"DUNGEON"
+	SetEnvironment() 
 	generate_map()
 	
 	if Globals.mappos != null:
@@ -20,6 +21,14 @@ func _ready():
 	FillQuestGUI()
 
 
+func SetEnvironment() -> void:
+		match QuestManager.current_zone:
+			QuestManager.zones.ARID1:
+				%WorldEnvironment.environment = load("res://Scenes/Dungeon/ARIDenvironment.tres")
+			QuestManager.zones.DEPTHS1:
+				%WorldEnvironment.environment = load("res://Scenes/Dungeon/DEPTHSenvironment.tres")
+			_:
+				pass 
 
 func generate_map():
 	Map = load("res://Scenes/Dungeon/Map.tscn")

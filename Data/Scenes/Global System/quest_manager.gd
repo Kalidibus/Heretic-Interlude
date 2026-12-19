@@ -30,6 +30,7 @@ func ReturnQuestInfo():
 func StartNewQuest(newquest: quest_type):
 	if active_quest == quest_type.NONE:
 		active_quest = newquest
+	FillTables()
 
 func BattleWon():
 	if active_quest == quest_type.EXTERMINATE_1 or active_quest == quest_type.EXTERMINATE_3 or active_quest == quest_type.EXTERMINATE_5:
@@ -43,14 +44,25 @@ func CheckCompletion():
 		active_quest = quest_type.COMPLETE
 		quest_progress = 0
 
-
-
+func FillTables():
+	match current_zone:
+		zones.ARID1:
+			print("arid tables loaded")
+			enemy_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-Common").loot_table
+			quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-EndofMission")
+		zones.DEPTHS1:
+			print("depths tables loaded")
+			enemy_loot_table = LootTableDict.loot_tables_by_id.get(&"DEPTHS1-Common").loot_table
+			quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"DEPTHS1-EndofMission")
+		_:
+			print("fucky wucky")
+			enemy_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-Common").loot_table
+			quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-EndofMission")
+	
 func BonusLoot() -> Dictionary:
 	var rng = Globals.RNG()
 	var bonusloot : Dictionary = {}
-	quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-EndofMission")
-	
-	
+		
 	for option: StringName in quest_completion_loot_table.loot_table:
 		if rng <= quest_completion_loot_table.loot_table[option].y:
 			CharacterChanges.AddtoInventory(option, int(quest_completion_loot_table.loot_table[option].x))
