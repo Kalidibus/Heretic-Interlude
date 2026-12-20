@@ -6,6 +6,20 @@
 script = ExtResource("1_hfjmw")
 loot_table_id = &"ARID1-Treasure"
 loot_table = Dictionary[StringName, Vector2]({
-&"c0005": Vector2(1, 100)
+&"b0002": Vector2(1, 30),
+&"bp0001a-dancer": Vector2(1, 92.5),
+&"bp0001b-dancer": Vector2(1, 95),
+&"bp0001c-dancer": Vector2(1, 97.5),
+&"bp0001d-dancer": Vector2(1, 100),
+&"c0000": Vector2(50, 50),
+&"c0001": Vector2(1, 75),
+&"c0002": Vector2(1, 80),
+&"c0003": Vector2(1, 85),
+&"c0004": Vector2(1, 90),
+&"f0001": Vector2(1, 10),
+&"h0002": Vector2(1, 20),
+&"i0001": Vector2(1, 60),
+&"i0002": Vector2(1, 70),
+&"w0002": Vector2(1, 40)
 })
 metadata/_custom_type_script = "uid://dqet065rh3ygg"

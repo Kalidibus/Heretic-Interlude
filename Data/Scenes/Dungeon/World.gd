@@ -38,9 +38,7 @@ func generate_map():
 	if not Map is PackedScene: return
 	var maps = Map.instantiate()
 	var zone_name := str("%"+QuestManager.zones.find_key(QuestManager.current_zone))
-	print(zone_name)
 	var tileMap = maps.get_node(NodePath(zone_name))
-	print(tileMap)
 	var used_tiles = tileMap.get_used_cells()
 	
 	#map.free() # We don't need it now that we have the tile data
@@ -54,17 +52,13 @@ func generate_map():
 		elif atlas_coords == mapobj_chest:
 			var id = QuestManager.chest_id(tile)
 			
+			#already checked and it wasn't spawned or was opened already
+			if QuestManager.no_spawned_chests.has(id):
+				cell = Cells.instantiate()
+				cell.chest_id = id
 			#spawned but not yet opened
-			if QuestManager.spawned_chests.has(id) and not QuestManager.opened_chests.has(id):
+			elif QuestManager.spawned_chests.has(id):
 				cell = Chest.instantiate()
-				cell.chest_id = id
-			#already checked and it wasn't spawned
-			elif QuestManager.no_spawned_chests.has(id):
-				cell = Cells.instantiate()
-				cell.chest_id = id
-			#already opened
-			elif QuestManager.opened_chests.has(id):
-				cell = Cells.instantiate()
 				cell.chest_id = id
 			#haven't checked yet - time to see if a chest spawns.
 			elif Globals.RNG() > Globals.CHEST_SPAWN_RATE: 

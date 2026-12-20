@@ -169,7 +169,7 @@ func FillCharInfo_Equip(current_char):
 			ItemClass.slot.footwear:
 				equipment_to_fill.erase(&"SHOES")
 				armour_holder_node.add_child(equipnode)
-			_: print("no slot")
+			_: pass
 				
 	for remaining_slots :StringName in equipment_to_fill:
 		var equipnode = equip_node.instantiate()

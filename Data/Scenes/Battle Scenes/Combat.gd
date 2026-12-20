@@ -66,7 +66,6 @@ func CombatStartPassives():
 	
 	
 	for passive_owner:Entity in %Party.get_children():
-		print(passive_owner)
 		for skill :SkillClass in PlayerData.KnownSkills(passive_owner.charid):
 			var skillaction = SkillDict.skill_actions_by_id.get(skill.skill_action)
 			skillaction.Combat = self
@@ -121,8 +120,7 @@ func EnemyTurnOrder():
 	await self.player_turns_selected
 	for n : Monster in %Enemies.get_children():
 		var mon_action = await n.DecideTurnandTarget()
-		print(n.charname)
-		print(mon_action)
+
 		#second var is a skillaction
 		%CombatGUI.QueueAction(n, mon_action.action, mon_action.target)
 
@@ -150,9 +148,7 @@ func CheckWin(): #checked each turn by the ActionQueue
 			return true
 
 func win():
-	#Globals.system_message("MANIFESTATIONS SLAIN")
 	%Menu.visible = false
-
 	
 	#Get Loot
 	var total_loot: Dictionary[StringName, int] = {}

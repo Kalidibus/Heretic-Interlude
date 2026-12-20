@@ -79,8 +79,7 @@ func fill_blueprints():
 				node.fill_blueprint_requirements(item)
 				node.get_node("%UnlockButton").pressed.connect(_on_blueprint_button_pressed.bind(item))
 
-	if container.get_children().is_empty():
-		print(PlayerData.inventory)
+	if container.get_children().is_empty(): #this makes it so repeatedly clicking the crafting button causes it to empty every other time. fix later.
 		var label = Label.new()
 		label.text = "No Blueprints Available."
 		container.add_child(label)

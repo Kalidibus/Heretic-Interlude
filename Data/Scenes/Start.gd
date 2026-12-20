@@ -7,6 +7,12 @@ func _ready():
 		CharacterChanges.AddtoInventory(&"c0000", 15)
 		Globals.FIRST_BOOT = false
 		
+	RefreshPage()
+	
+	%AnimationPlayer.play(&"fade_in")
+	await %AnimationPlayer.animation_finished
+	
+func RefreshPage():
 	if not PlayerData.party:
 		%Dungeon.disabled = true
 		%Refractory.disabled = true
@@ -19,9 +25,6 @@ func _ready():
 		%Inn.disabled = false
 		%Party.disabled = false
 		%Dungeon.grab_focus()
-	%AnimationPlayer.play(&"fade_in")
-	await %AnimationPlayer.animation_finished
-	
 
 func _on_StartButton_pressed():
 	if not PlayerData.party:
@@ -56,7 +59,8 @@ func _on_save_button_pressed():
 
 func _on_load_button_pressed():
 	SaveandLoad.load_file()
-
+	RefreshPage()
+	
 func _on_hire_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Guild/CharacterCreate.tscn")
 
@@ -101,9 +105,7 @@ func _on_inn_pressed() -> void:
 
 
 func _on_button_3_pressed() -> void:
-	TransitionScreen.black_transition()
-	await TransitionScreen.on_transition_finished
-	get_tree().change_scene_to_file("res://Scenes/Cutscenes/Cutscenes.tscn")
+	print(Globals.RNG())
 
 
 func _on_button_4_pressed() -> void:
@@ -159,7 +161,7 @@ func _on_button_4_pressed() -> void:
 		PlayerData.party_order.append(str(newcharid))
 		#
 		CharacterChanges.LearnSkill(PlayerData.party[str(newcharid)], &"POWERWORDKILL", 1)
-
+		RefreshPage()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

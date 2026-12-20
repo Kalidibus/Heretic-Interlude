@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://bdhq6h5fa3iba"]
+
+[ext_resource type="Resource" uid="uid://cqpl51h4jm0r0" path="res://Skills/Skill Files/Item Skills/item-s0001-meagerpotion.tres" id="1_0150b"]
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="2_dtfoj"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="3_4hakr"]
+
+[resource]
+script = ExtResource("3_4hakr")
+item_id = &"i0002"
+item_type = 4
+item_subtype = 15
+item_name = "Gall Tincture"
+description = "A billious extract in a small ampoule. Synthesized from recovered Lamentation organelles.
+On Use: Removes Poison	"
+sell_value = 40
+purchase_price = 80
+can_be_used = 1
+effect_on_use = ExtResource("1_0150b")
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

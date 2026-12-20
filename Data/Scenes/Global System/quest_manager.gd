@@ -12,7 +12,7 @@ var current_zone : zones = zones.ARID1
 var enemy_loot_table: Dictionary
 var treasure_chest_loot_table: LootTable
 var spawned_chests:Dictionary = {}
-var opened_chests: Dictionary = {}
+#var opened_chests: Dictionary = {}
 var no_spawned_chests:Dictionary = {}
 
 var active_quest: quest_type = quest_type.NONE
@@ -62,18 +62,21 @@ func BonusLoot() -> Dictionary:
 		if rng <= quest_completion_loot_table.loot_table[option].y:
 			CharacterChanges.AddtoInventory(option, int(quest_completion_loot_table.loot_table[option].x))
 			bonusloot[option] = quest_completion_loot_table.loot_table[option].x
-			return bonusloot
+			break
 	return bonusloot
 
 func ChestLoot() -> Dictionary:
 	var rng = Globals.RNG()
+	print(rng)
 	var bonusloot : Dictionary = {}
 		
 	for option: StringName in treasure_chest_loot_table.loot_table:
+		print(option)
+		print(treasure_chest_loot_table.loot_table[option].y)
 		if rng <= treasure_chest_loot_table.loot_table[option].y:
 			CharacterChanges.AddtoInventory(option, int(treasure_chest_loot_table.loot_table[option].x))
 			bonusloot[option] = treasure_chest_loot_table.loot_table[option].x
-			return bonusloot
+			break
 	return bonusloot
 
 func chest_id(tile: Vector2i) -> String:

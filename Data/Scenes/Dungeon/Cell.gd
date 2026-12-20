@@ -39,8 +39,14 @@ func on_player_entered() -> bool: #include other logic here like gathering point
 			lines.append("%s (%s)" % [item.item_name, qty])
 			CharacterChanges.AddtoInventory(item_id, qty)
 			
+			if Globals.missionloot.has(item_id):
+				Globals.missionloot[item_id] += loot[item_id]
+			else:
+				Globals.missionloot[item_id] = loot[item_id]
+			
 		Globals.system_message("Items Acquired:\n" + "\n".join(lines))
-		QuestManager.opened_chests[chest_id] = true
+		QuestManager.no_spawned_chests[chest_id] = true
+		has_chest = false
 		%Chest.queue_free()
 		return true
 	return false
