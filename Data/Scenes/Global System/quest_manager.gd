@@ -56,27 +56,40 @@ func FillTables():
 
 func BonusLoot() -> Dictionary:
 	var rng = Globals.RNG()
-	var bonusloot : Dictionary = {}
-		
-	for option: StringName in quest_completion_loot_table.loot_table:
-		if rng <= quest_completion_loot_table.loot_table[option].y:
-			CharacterChanges.AddtoInventory(option, int(quest_completion_loot_table.loot_table[option].x))
-			bonusloot[option] = quest_completion_loot_table.loot_table[option].x
+	var loot_table = quest_completion_loot_table.loot_table
+	var options = loot_table.keys()
+
+	options.sort_custom(func(a, b):
+		return loot_table[a].y < loot_table[b].y
+	)
+
+	var bonusloot: Dictionary = {}
+
+	for option: StringName in options:
+		if rng <= loot_table[option].y:
+			CharacterChanges.AddtoInventory(option, int(loot_table[option].x))
+			bonusloot[option] = loot_table[option].x
 			break
+
 	return bonusloot
 
 func ChestLoot() -> Dictionary:
 	var rng = Globals.RNG()
-	print(rng)
-	var bonusloot : Dictionary = {}
-		
-	for option: StringName in treasure_chest_loot_table.loot_table:
-		print(option)
-		print(treasure_chest_loot_table.loot_table[option].y)
-		if rng <= treasure_chest_loot_table.loot_table[option].y:
-			CharacterChanges.AddtoInventory(option, int(treasure_chest_loot_table.loot_table[option].x))
-			bonusloot[option] = treasure_chest_loot_table.loot_table[option].x
+	var loot_table = treasure_chest_loot_table.loot_table
+	var options = loot_table.keys()
+
+	options.sort_custom(func(a, b):
+		return loot_table[a].y < loot_table[b].y
+	)
+
+	var bonusloot: Dictionary = {}
+
+	for option: StringName in options:
+		if rng <= loot_table[option].y:
+			CharacterChanges.AddtoInventory(option, int(loot_table[option].x))
+			bonusloot[option] = loot_table[option].x
 			break
+
 	return bonusloot
 
 func chest_id(tile: Vector2i) -> String:

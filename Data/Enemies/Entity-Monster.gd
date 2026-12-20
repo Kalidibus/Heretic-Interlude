@@ -31,16 +31,20 @@ func AttackList(rng):
 func LootRolls():
 
 	var earned_loot = {}
-	var loot_table:Dictionary
+	var loot_table: Dictionary
 	if monsterfile.unique_loot_table == true:
 		loot_table = monsterfile.loot_table
 	else:
 		loot_table = QuestManager.enemy_loot_table
-	
+
+	var loot_options = loot_table.keys()
+	loot_options.sort_custom(func(a, b):
+		return loot_table[a].y < loot_table[b].y
+	)
 
 	var rng = Globals.RNG()
-	for loot: StringName in loot_table:
-		if rng <= loot_table[loot].y: 
+	for loot: StringName in loot_options:
+		if rng <= loot_table[loot].y:
 			earned_loot[loot] = loot_table[loot].x
 			break
 

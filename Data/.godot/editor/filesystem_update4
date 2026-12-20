@@ -25,3 +25,4 @@ res://Scenes/Dungeon/World.gd
 res://Scenes/PauseMenu/PartyMenu.gd
 res://Scenes/ItemShop/ItemShopMenu.gd
 res://Scenes/Start.tscn
+res://Enemies/Entity-Monster.gd
