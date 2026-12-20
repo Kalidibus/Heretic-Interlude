@@ -1,5 +1,4 @@
-res://Registries/LootTableRegistry.tres
-res://Enemies/EnemyDict.tscn
+res://Scenes/Dungeon/Map.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -7,26 +6,18 @@ res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Items/Loot Tables/loottable-ARID1.tres
-res://Items/Loot Tables/loottable-ARID1_2.tres
-res://Items/Loot Tables/loottable-ARID1_3.tres
-res://Scenes/Quest Selection/QuestSelect.tscn
-res://Items/Loot Tables/ARID1-Common.tres
-res://Scenes/Quest Selection/QuestSelect.gd
-res://Scenes/Global System/quest_manager.gd
-res://Enemies/EnemyDict.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Enemies/Encounters/Depths1.tres
-res://Enemies/Entity-Monster.gd
-res://Enemies/Monsters.gd
-res://Enemies/Monsters/Regular/mon-pylon.tres
-res://Items/Loot Tables/DEPTHS1-EndofMission.tres
-res://Items/Loot Tables/DEPTHS1-Common.tres
-res://Items/Loot Tables/DEPTHS1-Boss.tres
-res://Items/Loot Tables/ARID1-EndofMission.tres
-res://Scenes/Dungeon/World.tscn
-res://Scenes/Dungeon/DEPTHSenvironment.tres
+res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Scenes/Dungeon/World.gd
+res://Scenes/Quest Selection/QuestSelect.gd
+res://Skills/Skill Files/Monster Skills/fundament-s01.gd
+res://Scenes/Battle Scenes/Combat.gd
+res://Enemies/Monsters/Regular/mon-brainrot.tres
 res://Enemies/Monsters/Regular/mon-distrust.tres
 res://Enemies/Monsters/Regular/mon-fundament.tres
-res://Scenes/Start.tscn
+res://Enemies/Monsters/Regular/mon-misalignment.tres
+res://Enemies/Monsters/Regular/mon-pylon.tres
+res://Items/Loot Tables/ARID1-EndofMission.tres
+res://Enemies/Monsters.gd
+res://Scenes/Dungeon/Chest.tscn
+res://Scenes/Dungeon/3DShimmer.gdshader
+res://Scenes/Dungeon/Chest2.tscn

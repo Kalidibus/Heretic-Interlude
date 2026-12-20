@@ -10,7 +10,6 @@ monster_id = &"mon-fundament"
 monster_name = "Fundament"
 description = "Risen pillars of fractal stone from jetisoned during the fall of the 13th Wall. Emits a searing light."
 sprite_scale_front = 0.6
-level = 5
 weapontype = 7
 attack_list = Dictionary[StringName, int]({
 &"ATTACK": 30,

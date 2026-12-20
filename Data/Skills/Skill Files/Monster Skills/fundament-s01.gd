@@ -13,7 +13,7 @@ func execute(actionfromqueue):
 	for n in target.get_party_targets():
 		var result = await actionowner.Damage(n, actionowner.Stat(Entity.stat.INT), Entity.damage_type.VIRTUOS)
 		if not result.missed:
-			actionowner.BattleLog(target.charname + " is hit for " + str(result.damage) + " damage!")
+			actionowner.BattleLog(n.charname + " is hit for " + str(result.damage) + " damage!")
 		await actionowner.get_tree().create_timer(Globals.PLAY_SPEED).timeout
 
 	actionowner.CloseTurn()

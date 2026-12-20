@@ -9,7 +9,6 @@ sprite = ExtResource("2_jjcb2")
 monster_id = &"mon-brainrot"
 monster_name = "Brainrot"
 description = "A minor Lamentation, barely even a pebble in the road towards the Perfect Nightmare, it's hard to see what evolutionary benefit intentional self-destruction ever had."
-level = 5
 weapontype = 0
 row = 1
 attack_list = Dictionary[StringName, int]({

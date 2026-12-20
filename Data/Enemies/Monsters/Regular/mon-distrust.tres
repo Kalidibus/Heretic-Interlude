@@ -9,7 +9,6 @@ sprite = ExtResource("2_6njxe")
 monster_id = &"mon-distrust"
 monster_name = "Distrust"
 description = "A fragile and treasonous Lamentation. Borne of the learned trait of treachery and distrust, do not turn your back on it. "
-level = 5
 weapontype = 5
 row = 1
 attack_list = Dictionary[StringName, int]({

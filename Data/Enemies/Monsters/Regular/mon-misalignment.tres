@@ -9,7 +9,6 @@ sprite = ExtResource("2_asatc")
 monster_id = &"mon-misalignment"
 monster_name = "Misalignment"
 description = "A particularily horrific Lamentation. Barely pieced together, and yet capable of ennervating nearby allies with it's exposed beating heart-like structure."
-level = 5
 weapontype = 2
 row = 1
 attack_list = Dictionary[StringName, int]({

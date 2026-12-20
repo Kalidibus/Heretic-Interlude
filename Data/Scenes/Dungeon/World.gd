@@ -2,12 +2,15 @@ extends Node3D
 
 const Cells = preload("res://Scenes/Dungeon/Cell.tscn")
 const Pillar = preload("res://Scenes/Dungeon/Pillar.tscn")
+const Chest = preload("res://Scenes/Dungeon/Chest.tscn")
+
 @export var Map: PackedScene
 
 var cells = []
 
 var mapobj_default = "TileData#36037461163"
 var mapobj_pillar = Vector2i(0, 3)
+var mapobj_chest = Vector2i(1, 3)
 
 func _ready():
 	Globals.player_state = &"DUNGEON"
@@ -33,15 +36,21 @@ func SetEnvironment() -> void:
 func generate_map():
 	Map = load("res://Scenes/Dungeon/Map.tscn")
 	if not Map is PackedScene: return
-	var map = Map.instantiate()
-	var tileMap = map.get_tilemap()
-	var used_tiles = tileMap.get_used_cells_by_id(0)
+	var maps = Map.instantiate()
+	var zone_name := str("%"+QuestManager.zones.find_key(QuestManager.current_zone))
+	print(zone_name)
+	var tileMap = maps.get_node(NodePath(zone_name))
+	print(tileMap)
+	var used_tiles = tileMap.get_used_cells()
+	
 	#map.free() # We don't need it now that we have the tile data
 	for tile in used_tiles:
 		var cell
 		
-		if tileMap.get_cell_atlas_coords(0, tile) == mapobj_pillar:
+		if tileMap.get_cell_atlas_coords(tile) == mapobj_pillar:
 			cell = Pillar.instantiate()
+		elif tileMap.get_cell_atlas_coords(tile) == mapobj_chest:
+			cell = Chest.instantiate()
 		else:
 			cell = Cells.instantiate()
 		

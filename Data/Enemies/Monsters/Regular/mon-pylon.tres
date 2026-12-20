@@ -9,7 +9,6 @@ sprite = ExtResource("2_jlv8i")
 monster_id = &"mon-pylon"
 monster_name = "Pylon"
 description = "A common, and meager manifestation. Researchers have presumed it to be a Minor Lamentation of a basic mono-cellular trait, perhaps a stepping stone of the evolutationary process that has long since turned vestigal, and is now forgotten to time entirely. "
-level = 5
 attack_list = Dictionary[StringName, int]({
 &"ATTACK": 75,
 &"pylon-s01": 90,

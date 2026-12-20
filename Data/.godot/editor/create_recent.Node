@@ -1,5 +1,8 @@
-Label
+MeshInstance3D
+Node2D
+TileMapLayer
 Node
+Label
 Panel
 MarginContainer
 HBoxContainer
@@ -9,6 +12,3 @@ OptionButton
 ColorRect
 AnimationPlayer
 RichTextLabel
-AnimationTree
-TextureRect
-ScrollContainer
