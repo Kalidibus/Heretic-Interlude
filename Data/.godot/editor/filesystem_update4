@@ -1,4 +1,4 @@
-res://Scenes/Dungeon/Map.tscn
+res://Scenes/Dungeon/Chest.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -7,17 +7,18 @@ res://Shaders/Grayout.gdshader
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Scenes/Dungeon/DungeonMapTileset.tres
-res://Scenes/Dungeon/World.gd
-res://Scenes/Quest Selection/QuestSelect.gd
-res://Skills/Skill Files/Monster Skills/fundament-s01.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Enemies/Monsters/Regular/mon-brainrot.tres
-res://Enemies/Monsters/Regular/mon-distrust.tres
-res://Enemies/Monsters/Regular/mon-fundament.tres
-res://Enemies/Monsters/Regular/mon-misalignment.tres
-res://Enemies/Monsters/Regular/mon-pylon.tres
-res://Items/Loot Tables/ARID1-EndofMission.tres
-res://Enemies/Monsters.gd
-res://Scenes/Dungeon/Chest.tscn
 res://Scenes/Dungeon/3DShimmer.gdshader
-res://Scenes/Dungeon/Chest2.tscn
+res://Scenes/Dungeon/World.tscn
+res://Scenes/Dungeon/DEPTHSenvironment.tres
+res://Scenes/Dungeon/ARIDenvironment.tres
+res://Scenes/Dungeon/Cell.gd
+res://Scenes/Dungeon/Chest.gd
+res://Scenes/Dungeon/Player.gd
+res://Scenes/Guild/CharacterCreate.tscn
+res://Scenes/Dungeon/World.gd
+res://Items/Loot Tables/ARID1-Treasure.tres
+res://Registries/LootTableRegistry.tres
+res://Items/Loot Tables/DEPTHS1-Treasure.tres
+res://Scenes/Global System/quest_manager.gd
+res://Scenes/Dungeon/Map.tscn
+res://Scenes/Global System/Globals.gd

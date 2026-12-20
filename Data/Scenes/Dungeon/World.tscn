@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cw6xq0knrcov3" path="res://Scenes/Dungeon/World.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dgfj21p534fww" path="res://Scenes/Dungeon/Player.tscn" id="3"]
 [ext_resource type="Texture2D" uid="uid://dhy1bjfiiqt5n" path="res://Assets/UI/PartyLabel.png" id="3_bwd65"]
-[ext_resource type="Environment" uid="uid://cjcj7r0pmqmte" path="res://Scenes/Dungeon/DEPTHSenvironment.tres" id="3_r8dcs"]
+[ext_resource type="Environment" uid="uid://bhbapn6w4e7pi" path="res://Scenes/Dungeon/ARIDenvironment.tres" id="3_r8dcs"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_bdle7"]
 dof_blur_near_distance = 0.04

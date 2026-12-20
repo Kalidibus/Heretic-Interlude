@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://c5575od2pwku2"]
+
+[ext_resource type="Script" uid="uid://dqet065rh3ygg" path="res://Items/LootTables.gd" id="1_drt1n"]
+
+[resource]
+script = ExtResource("1_drt1n")
+loot_table_id = &"DEPTHS1-Treasure"
+loot_table = Dictionary[StringName, Vector2]({
+&"c0005": Vector2(1, 100)
+})
+metadata/_custom_type_script = "uid://dqet065rh3ygg"

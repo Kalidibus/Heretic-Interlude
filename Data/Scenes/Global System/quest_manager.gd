@@ -10,6 +10,10 @@ var quest_completion_loot_table: LootTable  #this will replace the quest reward 
 
 var current_zone : zones = zones.ARID1
 var enemy_loot_table: Dictionary
+var treasure_chest_loot_table: LootTable
+var spawned_chests:Dictionary = {}
+var opened_chests: Dictionary = {}
+var no_spawned_chests:Dictionary = {}
 
 var active_quest: quest_type = quest_type.NONE
 var previous_quest: quest_type = quest_type.NONE
@@ -45,20 +49,11 @@ func CheckCompletion():
 		quest_progress = 0
 
 func FillTables():
-	match current_zone:
-		zones.ARID1:
-			print("arid tables loaded")
-			enemy_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-Common").loot_table
-			quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-EndofMission")
-		zones.DEPTHS1:
-			print("depths tables loaded")
-			enemy_loot_table = LootTableDict.loot_tables_by_id.get(&"DEPTHS1-Common").loot_table
-			quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"DEPTHS1-EndofMission")
-		_:
-			print("fucky wucky")
-			enemy_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-Common").loot_table
-			quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(&"ARID1-EndofMission")
-	
+	var zone_key: String = zones.keys()[current_zone]
+	enemy_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-Common").loot_table
+	quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-EndofMission")
+	treasure_chest_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-Treasure")
+
 func BonusLoot() -> Dictionary:
 	var rng = Globals.RNG()
 	var bonusloot : Dictionary = {}
@@ -69,3 +64,17 @@ func BonusLoot() -> Dictionary:
 			bonusloot[option] = quest_completion_loot_table.loot_table[option].x
 			return bonusloot
 	return bonusloot
+
+func ChestLoot() -> Dictionary:
+	var rng = Globals.RNG()
+	var bonusloot : Dictionary = {}
+		
+	for option: StringName in treasure_chest_loot_table.loot_table:
+		if rng <= treasure_chest_loot_table.loot_table[option].y:
+			CharacterChanges.AddtoInventory(option, int(treasure_chest_loot_table.loot_table[option].x))
+			bonusloot[option] = treasure_chest_loot_table.loot_table[option].x
+			return bonusloot
+	return bonusloot
+
+func chest_id(tile: Vector2i) -> String:
+	return "%d:%d" % [tile.x, tile.y]

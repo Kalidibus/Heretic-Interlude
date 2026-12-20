@@ -68,6 +68,14 @@ func _on_timer_timeout():
 	if collision_check(ray_dir):
 		timerprocessor.stop()
 		await tween_translation(get_direction(ray_dir))
+		
+		var entered_cell = get_parent().get_cell_at_world_position(global_position)
+
+		if entered_cell != null:
+			var event = await entered_cell.on_player_entered()
+			if not event:
+				encounter_check()
+		
 		timerprocessor.start()
 
 #translates camera
@@ -76,8 +84,6 @@ func tween_translation(change):
 	var tween = create_tween()
 	tween.tween_property(self, "position", position + change,spd)
 	await tween.finished
-	#if not QuestManager.active_quest == QuestManager.quest_type.COMPLETE: 
-	encounter_check()
 
 #rotates camera
 func tween_rotation(change):

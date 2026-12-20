@@ -46,11 +46,36 @@ func generate_map():
 	#map.free() # We don't need it now that we have the tile data
 	for tile in used_tiles:
 		var cell
+		var atlas_coords = tileMap.get_cell_atlas_coords(tile)
 		
-		if tileMap.get_cell_atlas_coords(tile) == mapobj_pillar:
+		if atlas_coords == mapobj_pillar:
 			cell = Pillar.instantiate()
-		elif tileMap.get_cell_atlas_coords(tile) == mapobj_chest:
-			cell = Chest.instantiate()
+			
+		elif atlas_coords == mapobj_chest:
+			var id = QuestManager.chest_id(tile)
+			
+			#spawned but not yet opened
+			if QuestManager.spawned_chests.has(id) and not QuestManager.opened_chests.has(id):
+				cell = Chest.instantiate()
+				cell.chest_id = id
+			#already checked and it wasn't spawned
+			elif QuestManager.no_spawned_chests.has(id):
+				cell = Cells.instantiate()
+				cell.chest_id = id
+			#already opened
+			elif QuestManager.opened_chests.has(id):
+				cell = Cells.instantiate()
+				cell.chest_id = id
+			#haven't checked yet - time to see if a chest spawns.
+			elif Globals.RNG() > Globals.CHEST_SPAWN_RATE: 
+				cell = Cells.instantiate()
+				cell.chest_id = id
+				QuestManager.no_spawned_chests[id] = true
+			else:
+				cell = Chest.instantiate()
+				cell.chest_id = id
+				QuestManager.spawned_chests[id] = true
+		
 		else:
 			cell = Cells.instantiate()
 		
@@ -68,3 +93,13 @@ func FillQuestGUI():
 	else: 
 		%QuestProgress.visible = true
 		%QuestProgress.text = str(QuestManager.quest_progress) + QuestManager.ReturnQuestInfo()[QuestManager.quest.NEEDED_TEXT]
+
+func get_cell_at_world_position(world_position: Vector3) -> Node3D:
+	var player_xz := Vector2(world_position.x, world_position.z)
+
+	for cell in cells:
+		var cell_xz := Vector2(cell.global_position.x, cell.global_position.z)
+		if cell_xz.distance_to(player_xz) < 0.1:
+			return cell
+
+	return null

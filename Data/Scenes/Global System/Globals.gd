@@ -10,9 +10,9 @@ var camera = null
 const GRID_SIZE = 2
 const PLAY_SPEED = 0.5 #lower is faster. Controls time between actions in combat
 const WALK_SPEED = 0.3 #lower is faster. Controls speed of walking in dungeon
-const ENCOUNTER_RATE = 5 #higher is more encounters
-const FLEE_CHANCE = 50 #percent chance to escape on flee attempt. higher is easier to flee, max 100
-
+const ENCOUNTER_RATE = 0 #higher is more encounters
+const FLEE_CHANCE = 90 #percent chance to escape on flee attempt. higher is easier to flee, max 100
+const CHEST_SPAWN_RATE = 70 #percent chance for a chest to spawn in predefined locations.
 
 const BASE_MISS_CHANCE = 10 #higher is fighters miss more often.
 const ROLL_COUNT = 2 #the base number of times the enemy loot table is rolled on.
