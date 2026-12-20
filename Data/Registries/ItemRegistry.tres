@@ -14,6 +14,7 @@ _scan_rulesets = Array[Dictionary]([{
 &"scan_regex_include": ""
 }])
 _uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://5dfgycuoi7jg": &"c0007-tenarite",
 &"uid://6g7gbo64oy0k": &"c0002-oilybonefragments",
 &"uid://6l7t850ktcoc": &"dancer-part3",
 &"uid://b7q1s2lpgoja1": &"w0003a-simplesword",
@@ -26,6 +27,7 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://c78m1oqnaefce": &"BP0001c-dancer",
 &"uid://cjms4nc0ydaxx": &"w0002-salvagedwep",
 &"uid://cmhymp5bqn84i": &"i0001-weakpotion",
+&"uid://cqme80qjxaby4": &"c0006-carnineore",
 &"uid://cqynenh0oq3ct": &"BP0001b-dancer",
 &"uid://cv1ok45xiryqx": &"c0004-billiousremnant",
 &"uid://dbfddx3cphr3h": &"w0001-corrodedwep",
@@ -33,6 +35,7 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://ddce0284rtg4": &"dancer-part4",
 &"uid://dfckf8mxm2btg": &"BP0001-dancer",
 &"uid://dl00ih1pn8md1": &"h0002-salvagedhelm",
+&"uid://dmv40ugf3bb8b": &"c0008-Hellicyte",
 &"uid://dp7oadh1f32i4": &"w0003c-simplebow",
 &"uid://e48qp6l5u4my": &"w0003b-simplearcana",
 &"uid://eryww4cb7q18": &"BP0001d-dancer",
@@ -58,6 +61,9 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"c0003-arcanetraces": &"uid://bcnbhkhd51mmj",
 &"c0004-billiousremnant": &"uid://cv1ok45xiryqx",
 &"c0005-ruinouscitrine": &"uid://ia55buoxrg4t",
+&"c0006-carnineore": &"uid://cqme80qjxaby4",
+&"c0007-tenarite": &"uid://5dfgycuoi7jg",
+&"c0008-Hellicyte": &"uid://dmv40ugf3bb8b",
 &"dancer-part1": &"uid://m7usm0ynakl2",
 &"dancer-part2": &"uid://bvbb7jacytyik",
 &"dancer-part3": &"uid://6l7t850ktcoc",

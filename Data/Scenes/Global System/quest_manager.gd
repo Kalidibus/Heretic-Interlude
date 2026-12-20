@@ -11,9 +11,10 @@ var quest_completion_loot_table: LootTable  #this will replace the quest reward 
 var current_zone : zones = zones.ARID1
 var enemy_loot_table: Dictionary
 var treasure_chest_loot_table: LootTable
-var spawned_chests:Dictionary = {}
-#var opened_chests: Dictionary = {}
-var no_spawned_chests:Dictionary = {}
+var event_cell:Dictionary = {}
+var no_event:Dictionary = {}
+var mining_point_loot_table : LootTable
+
 
 var active_quest: quest_type = quest_type.NONE
 var previous_quest: quest_type = quest_type.NONE
@@ -53,7 +54,8 @@ func FillTables():
 	enemy_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-Common").loot_table
 	quest_completion_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-EndofMission")
 	treasure_chest_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-Treasure")
-
+	mining_point_loot_table = LootTableDict.loot_tables_by_id.get(zone_key+"-Mining")
+	
 func BonusLoot() -> Dictionary:
 	var rng = Globals.RNG()
 	var loot_table = quest_completion_loot_table.loot_table
@@ -82,15 +84,38 @@ func ChestLoot() -> Dictionary:
 		return loot_table[a].y < loot_table[b].y
 	)
 
-	var bonusloot: Dictionary = {}
+	var loot: Dictionary = {}
 
 	for option: StringName in options:
 		if rng <= loot_table[option].y:
 			CharacterChanges.AddtoInventory(option, int(loot_table[option].x))
-			bonusloot[option] = loot_table[option].x
+			loot[option] = loot_table[option].x
 			break
 
-	return bonusloot
+	return loot
 
-func chest_id(tile: Vector2i) -> String:
+func MiningLoot() -> Dictionary:
+	var loot_table = mining_point_loot_table.loot_table
+	var options = loot_table.keys()
+
+	options.sort_custom(func(a, b):
+		return loot_table[a].y < loot_table[b].y
+	)
+
+	var loot: Dictionary = {}
+	
+	for n in Globals.RNG_range(1, Globals.MINING_ROLLS):
+		var rng = Globals.RNG()
+		for option: StringName in options:
+			if rng <= loot_table[option].y:
+				CharacterChanges.AddtoInventory(option, int(loot_table[option].x))
+				if loot.has(option):
+					loot[option] += loot_table[option].x
+				else:
+					loot[option] = loot_table[option].x
+				break
+
+	return loot
+
+func event_cell_id(tile: Vector2i) -> String:
 	return "%d:%d" % [tile.x, tile.y]

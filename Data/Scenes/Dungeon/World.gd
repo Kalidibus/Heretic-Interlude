@@ -1,8 +1,10 @@
 extends Node3D
 
-const Cells = preload("res://Scenes/Dungeon/Cell.tscn")
-const Pillar = preload("res://Scenes/Dungeon/Pillar.tscn")
-const Chest = preload("res://Scenes/Dungeon/Chest.tscn")
+const Cells = preload("res://Scenes/Dungeon/Cell Types/Cell.tscn")
+const Pillar = preload("res://Scenes/Dungeon/Cell Types/Pillar.tscn")
+const Chest = preload("res://Scenes/Dungeon/Cell Types/Chest.tscn")
+const Mining = preload("res://Scenes/Dungeon/Cell Types/MiningPointCell.tscn")
+const Entrance = preload("res://Scenes/Dungeon/Cell Types/EntranceCell.tscn")
 
 @export var Map: PackedScene
 
@@ -11,6 +13,8 @@ var cells = []
 var mapobj_default = "TileData#36037461163"
 var mapobj_pillar = Vector2i(0, 3)
 var mapobj_chest = Vector2i(1, 3)
+var mapobj_mining = Vector2i(1, 0)
+var mapobj_entrance = Vector2i(2, 0)
 
 func _ready():
 	Globals.player_state = &"DUNGEON"
@@ -49,26 +53,50 @@ func generate_map():
 		if atlas_coords == mapobj_pillar:
 			cell = Pillar.instantiate()
 			
-		elif atlas_coords == mapobj_chest:
-			var id = QuestManager.chest_id(tile)
+		elif atlas_coords == mapobj_mining:
+			var id = QuestManager.event_cell_id(tile)
 			
 			#already checked and it wasn't spawned or was opened already
-			if QuestManager.no_spawned_chests.has(id):
+			if QuestManager.no_event.has(id):
 				cell = Cells.instantiate()
-				cell.chest_id = id
+				cell.event_id = id
 			#spawned but not yet opened
-			elif QuestManager.spawned_chests.has(id):
+			elif QuestManager.event_cell.has(id):
+				cell = Mining.instantiate()
+				cell.event_id = id
+			#haven't checked yet - time to see if a chest spawns.
+			elif Globals.RNG() > Globals.MINING_SPAWN_RATE: 
+				cell = Cells.instantiate()
+				cell.event_id = id
+				QuestManager.no_event[id] = true
+			else:
+				cell = Mining.instantiate()
+				cell.event_id = id
+				QuestManager.event_cell[id] = true
+			
+		elif atlas_coords == mapobj_entrance:
+			cell = Entrance.instantiate()
+			
+		elif atlas_coords == mapobj_chest:
+			var id = QuestManager.event_cell_id(tile)
+			
+			#already checked and it wasn't spawned or was opened already
+			if QuestManager.no_event.has(id):
+				cell = Cells.instantiate()
+				cell.event_id = id
+			#spawned but not yet opened
+			elif QuestManager.event_cell.has(id):
 				cell = Chest.instantiate()
-				cell.chest_id = id
+				cell.event_id = id
 			#haven't checked yet - time to see if a chest spawns.
 			elif Globals.RNG() > Globals.CHEST_SPAWN_RATE: 
 				cell = Cells.instantiate()
-				cell.chest_id = id
-				QuestManager.no_spawned_chests[id] = true
+				cell.event_id = id
+				QuestManager.no_event[id] = true
 			else:
 				cell = Chest.instantiate()
-				cell.chest_id = id
-				QuestManager.spawned_chests[id] = true
+				cell.event_id = id
+				QuestManager.event_cell[id] = true
 		
 		else:
 			cell = Cells.instantiate()
@@ -78,6 +106,7 @@ func generate_map():
 		cells.append(cell)
 	for cell in cells:
 		cell.update_faces(used_tiles)
+
 
 func FillQuestGUI():
 	var quest = QuestManager.ReturnQuestInfo()

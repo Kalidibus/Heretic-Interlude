@@ -91,7 +91,10 @@ func LevelUp(charid):
 	#increase stats
 	for n in stats:
 		if n == Entity.stat.CRIT or n == Entity.stat.CRITDMG or n == Entity.stat.HATE: pass
-		else: PlayerData.party[charid]["stats"][n] = int(stats[n] * JobDict.StatScaling(jobid, n)) + 1
+		if n == Entity.stat.HP or n == Entity.stat.MP or n == Entity.stat.MAXHP or n == Entity.stat.MAXMP:
+			PlayerData.party[charid]["stats"][n] = int(stats[n] * JobDict.StatScaling(jobid, n)) + Globals.HPMP_STATMOD_PLAYERS
+		else: 
+			PlayerData.party[charid]["stats"][n] = int(stats[n] * JobDict.StatScaling(jobid, n)) + 1
 	
 	#Fill up HP / MP
 	PlayerData.party[charid]["stats"][Entity.stat.HP] = PlayerData.party[charid]["stats"][Entity.stat.MAXHP]

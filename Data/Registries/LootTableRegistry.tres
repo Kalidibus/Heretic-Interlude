@@ -14,11 +14,13 @@ _scan_rulesets = Array[Dictionary]([{
 &"scan_regex_include": ""
 }])
 _uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://5n5lsylki61a": &"ARID1-Mining",
 &"uid://b50n0ei6v2lhe": &"DEPTHS1-EndofMission",
 &"uid://c5575od2pwku2": &"DEPTHS1-Treasure",
 &"uid://c8sl0vcofgl5v": &"ARID1-Treasure",
 &"uid://chnwe2kkdhpy0": &"DEPTHS1-Boss",
 &"uid://cte8rell1ltwn": &"ARID1-Boss",
+&"uid://dgwgtya2or25": &"DEPTHS1-Mining",
 &"uid://digjjhk662o1q": &"ARID1-EndofMission",
 &"uid://dm8y5pcwal2nd": &"DEPTHS1-Common",
 &"uid://si6ojd5smywj": &"ARID1-Common"
@@ -27,9 +29,11 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"ARID1-Boss": &"uid://cte8rell1ltwn",
 &"ARID1-Common": &"uid://si6ojd5smywj",
 &"ARID1-EndofMission": &"uid://digjjhk662o1q",
+&"ARID1-Mining": &"uid://5n5lsylki61a",
 &"ARID1-Treasure": &"uid://c8sl0vcofgl5v",
 &"DEPTHS1-Boss": &"uid://chnwe2kkdhpy0",
 &"DEPTHS1-Common": &"uid://dm8y5pcwal2nd",
 &"DEPTHS1-EndofMission": &"uid://b50n0ei6v2lhe",
+&"DEPTHS1-Mining": &"uid://dgwgtya2or25",
 &"DEPTHS1-Treasure": &"uid://c5575od2pwku2"
 })

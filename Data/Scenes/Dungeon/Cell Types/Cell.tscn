@@ -1,6 +1,6 @@
-[gd_scene load_steps=15 format=3 uid="uid://cn2dvxybxxoon"]
+[gd_scene format=3 uid="uid://cn2dvxybxxoon"]
 
-[ext_resource type="Script" path="res://Scenes/Dungeon/Cell.gd" id="1_ygsmk"]
+[ext_resource type="Script" uid="uid://cn03l2nyn6q2o" path="res://Scenes/Dungeon/Cell Types/Cell.gd" id="1_ygsmk"]
 [ext_resource type="ArrayMesh" uid="uid://b5fkspr4e3sr" path="res://Scenes/Dungeon/Floor.obj" id="2_kdg7j"]
 [ext_resource type="Texture2D" uid="uid://ctj2b4ckf00l4" path="res://Scenes/Dungeon/Floor.png" id="3_jgmvr"]
 [ext_resource type="Texture2D" uid="uid://dymp4mnqcrqkt" path="res://Scenes/Dungeon/FloorNormals.png" id="4_slt37"]

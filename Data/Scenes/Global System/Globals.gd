@@ -10,9 +10,14 @@ var camera = null
 const GRID_SIZE = 2
 const PLAY_SPEED = 0.5 #lower is faster. Controls time between actions in combat
 const WALK_SPEED = 0.3 #lower is faster. Controls speed of walking in dungeon
-const ENCOUNTER_RATE = 5 #higher is more encounters
+const ENCOUNTER_RATE = 2 #higher is more encounters
 const FLEE_CHANCE = 90 #percent chance to escape on flee attempt. higher is easier to flee, max 100
-const CHEST_SPAWN_RATE = 30 #percent chance for a chest to spawn in predefined locations.
+const CHEST_SPAWN_RATE = 10 #percent chance for a chest to spawn in predefined locations.
+const MINING_SPAWN_RATE = 100#10 #percent chance for a mining point to spawn in predefined locations.
+const MINING_ROLLS = 9 # number of times to roll on mining node.
+
+const HPMP_STATMOD_MONSTERS = 5 # Higher means Monsters have more HP
+const HPMP_STATMOD_PLAYERS = 5
 
 const BASE_MISS_CHANCE = 10 #higher is fighters miss more often.
 const ROLL_COUNT = 2 #the base number of times the enemy loot table is rolled on.
@@ -41,6 +46,13 @@ func system_message(text):
 
 	var message = popup.instantiate()
 	message.set_text(text)
+	var panel = message.get_node("%PopupPanel")
+	
+	#await get_tree().process_frame
+	#panel.reset_size()
+	await get_tree().process_frame
+	panel.popup_centered()
+	
 	add_child(message)
 	message.focusOK()
 	await Signal(message, "confirmation")
@@ -50,6 +62,13 @@ func system_message_no_button(text: String, timer: float):
 
 	var message = popup.instantiate()
 	message.set_text(text)
+	var panel = message.get_node("%PopupPanel")
+	
+	#await get_tree().process_frame
+	#panel.reset_size()
+	await get_tree().process_frame
+	panel.popup_centered()
+	
 	message.get_node("%Button").visible = false
 	add_child(message)
 	await get_tree().create_timer(timer).timeout
@@ -60,6 +79,14 @@ func system_message_choice(text, selection1, selection2):
 	var message = choice_popup.instantiate()
 	message.set_text(text)
 	message.set_buttons(selection1, selection2)
+	
+	var panel = message.get_node("%PopupPanel")
+	
+	#await get_tree().process_frame
+	#panel.reset_size()
+	await get_tree().process_frame
+	panel.popup_centered()
+	
 	add_child(message)
 	message.focusOK()
 	await Signal(message, "confirmation")

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b6m651i38o237"]
+
+[ext_resource type="Texture2D" uid="uid://bddvuqvm6iyxs" path="res://Scenes/Dungeon/Wall.png" id="1_ji3w5"]
+[ext_resource type="Texture2D" uid="uid://ncn14uex701l" path="res://Scenes/Dungeon/WallNormals.png" id="2_edvir"]
+
+[resource]
+albedo_texture = ExtResource("1_ji3w5")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("2_edvir")

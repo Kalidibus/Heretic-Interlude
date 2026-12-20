@@ -1,28 +1,18 @@
-res://Scenes/Dungeon/World.tscn
+res://Scenes/Dungeon/Map.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Scenes/Dungeon/3DShimmer.gdshader
+res://Scenes/Dungeon/MiningPointMaterial.tres
 res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Items/Loot Tables/ARID1-Treasure.tres
-res://Registries/LootTableRegistry.tres
-res://Skills/Skill Files/Item Skills/item-s0001-meagerpotion.tres
-res://Items/Item Files/Consumables/i0002-antivenom.tres
-res://Registries/ItemRegistry.tres
-res://Scenes/Global System/Globals.gd
-res://Scenes/Dungeon/Cell.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Enemies/Monsters/Regular/mon-pylon.tres
-res://Scenes/Start.gd
+res://Scenes/Dungeon/Cell Types/Cell.gd
 res://Scenes/Global System/quest_manager.gd
-res://Skills/Skill Files/Monster Skills/pylon-s01.gd
-res://Skills/Skill Files/Monster Skills/pylon-s02.gd
-res://Scenes/Dungeon/World.gd
-res://Scenes/PauseMenu/PartyMenu.gd
-res://Scenes/ItemShop/ItemShopMenu.gd
-res://Scenes/Start.tscn
-res://Enemies/Entity-Monster.gd
+res://Scenes/Global System/Globals.gd
+res://Items/Item Files/Components/c0008-Hellicyte.tres
+res://Registries/LootTableRegistry.tres
+res://Items/Loot Tables/ARID1-Mining.tres
+res://Registries/ItemRegistry.tres

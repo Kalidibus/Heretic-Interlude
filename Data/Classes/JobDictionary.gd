@@ -132,7 +132,7 @@ func Starting_Stats(jobid):
 			Entity.stat_scale.E: stat_amount = E
 			Entity.stat_scale.F: stat_amount = F
 			
-		if stat == Entity.stat.MAXHP or stat == Entity.stat.MAXMP or stat == Entity.stat.HP or stat == Entity.stat.MP: stat_amount = stat_amount * 10
+		if stat == Entity.stat.MAXHP or stat == Entity.stat.MAXMP or stat == Entity.stat.HP or stat == Entity.stat.MP: stat_amount = stat_amount * Globals.HPMP_STATMOD_PLAYERS
 		if stat == Entity.stat.CRIT: stat_amount = 10
 		if stat == Entity.stat.CRITDMG: stat_amount = 1.5
 		

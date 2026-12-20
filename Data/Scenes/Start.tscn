@@ -103,6 +103,7 @@ visible = false
 layout_mode = 2
 
 [node name="DebugMenu" type="Control" parent="MarginContainer" unique_id=835506155]
+visible = false
 layout_mode = 2
 
 [node name="StartButton" type="Button" parent="MarginContainer/DebugMenu" unique_id=578371607]

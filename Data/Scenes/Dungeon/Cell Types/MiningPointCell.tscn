@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://ckaj2iyw2j7s4"]
+
+[ext_resource type="Script" uid="uid://cn03l2nyn6q2o" path="res://Scenes/Dungeon/Cell Types/Cell.gd" id="1_bx1dg"]
+[ext_resource type="ArrayMesh" uid="uid://b5fkspr4e3sr" path="res://Scenes/Dungeon/Floor.obj" id="2_elwbk"]
+[ext_resource type="Texture2D" uid="uid://ctj2b4ckf00l4" path="res://Scenes/Dungeon/Floor.png" id="3_e6qt4"]
+[ext_resource type="Texture2D" uid="uid://dymp4mnqcrqkt" path="res://Scenes/Dungeon/FloorNormals.png" id="4_osi2q"]
+[ext_resource type="ArrayMesh" uid="uid://bs6335gcykt40" path="res://Scenes/Dungeon/Wall.obj" id="5_vtc3p"]
+[ext_resource type="Texture2D" uid="uid://bddvuqvm6iyxs" path="res://Scenes/Dungeon/Wall.png" id="6_b213a"]
+[ext_resource type="Texture2D" uid="uid://ncn14uex701l" path="res://Scenes/Dungeon/WallNormals.png" id="7_0napn"]
+[ext_resource type="Material" uid="uid://b6m651i38o237" path="res://Scenes/Dungeon/WallMaterial.tres" id="8_elwbk"]
+[ext_resource type="Material" uid="uid://c6r3j60rol5vf" path="res://Scenes/Dungeon/MiningPointMaterial.tres" id="8_y84us"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0e7f5"]
+albedo_texture = ExtResource("3_e6qt4")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("4_osi2q")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ailm1"]
+albedo_texture = ExtResource("6_b213a")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("7_0napn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_04c7r"]
+albedo_texture = ExtResource("6_b213a")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("7_0napn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pj6hk"]
+albedo_texture = ExtResource("3_e6qt4")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("4_osi2q")
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_45hv8"]
+top_radius = 0.0
+bottom_radius = 0.2
+height = 1.285
+radial_segments = 8
+
+[node name="Cell" type="Area3D" unique_id=346677088]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_bx1dg")
+
+[node name="TopFace" type="MeshInstance3D" parent="." unique_id=304419145]
+transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, 2, 0)
+mesh = ExtResource("2_elwbk")
+surface_material_override/0 = SubResource("StandardMaterial3D_0e7f5")
+
+[node name="NorthFace" type="MeshInstance3D" parent="." unique_id=450601372]
+transform = Transform3D(-1, 4.37114e-08, -4.37114e-08, -4.37114e-08, 4.37114e-08, 1, 4.37114e-08, 1, -4.37114e-08, 0, 1, -1)
+mesh = ExtResource("5_vtc3p")
+surface_material_override/0 = SubResource("StandardMaterial3D_ailm1")
+
+[node name="EastFace" type="MeshInstance3D" parent="." unique_id=1369984994]
+transform = Transform3D(-4.37114e-08, -1, 0, -4.37114e-08, 1.91069e-15, 1, -1, 4.37114e-08, -4.37114e-08, 1, 1, 0)
+mesh = ExtResource("5_vtc3p")
+surface_material_override/0 = ExtResource("8_elwbk")
+
+[node name="SouthFace" type="MeshInstance3D" parent="." unique_id=775560069]
+transform = Transform3D(1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1.31134e-07, 1, -4.37114e-08, -1, 1.31134e-07, 0, 1, 1)
+mesh = ExtResource("5_vtc3p")
+surface_material_override/0 = ExtResource("8_elwbk")
+
+[node name="WestFace" type="MeshInstance3D" parent="." unique_id=220183799]
+transform = Transform3D(4.37114e-08, 1, -8.74228e-08, -4.37114e-08, 8.74228e-08, 1, 1, -4.37114e-08, 4.37114e-08, -1, 1, 0)
+mesh = ExtResource("5_vtc3p")
+surface_material_override/0 = SubResource("StandardMaterial3D_04c7r")
+
+[node name="BottomFace" type="MeshInstance3D" parent="." unique_id=2033990271]
+mesh = ExtResource("2_elwbk")
+surface_material_override/0 = SubResource("StandardMaterial3D_pj6hk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=153713435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("2")
+
+[node name="MiningPoint" type="Node3D" parent="." unique_id=6512495]
+unique_name_in_owner = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MiningPoint" unique_id=1749493608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.054442674, 0.301863, -0.11319506)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="MiningPoint" unique_id=1192398597]
+transform = Transform3D(1, 0, 0, 0, 0.9260358, -0.3774356, 0, 0.3774356, 0.9260358, -0.054442674, 0.301863, 0.185449)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="MiningPoint" unique_id=1547989179]
+transform = Transform3D(0.8605919, 0.19222613, 0.47162557, 0, 0.9260358, -0.3774356, -0.50929517, 0.32481802, 0.7969389, 0.17361686, 0.0038628578, 0.185449)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MiningPoint" unique_id=2092040866]
+transform = Transform3D(0.9285034, -0.37132388, 0, 0.37132388, 0.9285034, 0, 0, 0, 1, -0.30889463, 0.19969815, -0.11319506)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MiningPoint" unique_id=546510131]
+transform = Transform3D(-0.547424, -0.28518215, -0.78676426, -0.54233354, 0.83689845, 0.07399665, 0.6373393, 0.4671962, -0.61280227, -0.26588297, -0.07153952, -0.008243442)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MiningPoint" unique_id=1678188064]
+transform = Transform3D(-0.61418015, -0.061520956, -0.7867645, -0.19279817, 0.9784446, 0.07399663, 0.76525295, 0.19713399, -0.61280227, -0.09745428, -0.019043326, -0.21814668)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="MiningPoint" unique_id=1417110565]
+transform = Transform3D(-0.650449, 0, 0.7595499, 0, 1, 0, -0.7595499, 0, -0.650449, 0.061631083, 0.2846167, -0.20982954)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="MiningPoint" unique_id=923198151]
+transform = Transform3D(-0.60394406, 0.24152723, 0.75955, 0.37132388, 0.9285034, 0, -0.70524466, 0.28203902, -0.650449, 0.22713909, 0.18245184, -0.016560584)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="MiningPoint" unique_id=1622082413]
+transform = Transform3D(0.84016234, 0.5403553, 0.04629603, -0.54233366, 0.8368987, 0.07399664, 0.0012391806, -0.08727725, 0.9961836, 0.27887824, -0.08878583, -0.117495716)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="MiningPoint" unique_id=1237844090]
+transform = Transform3D(0.98074067, 0.18974933, 0.046296164, -0.19279815, 0.9784445, 0.073996626, -0.031257495, -0.08149734, 0.9961835, 0.009891987, -0.036289632, -0.10889441)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="MiningPoint" unique_id=1254620276]
+transform = Transform3D(-0.1091507, 0, 0.99402523, 0, 1, 0, -0.99402523, 0, -0.1091507, -0.056752514, 0.301863, 0.004192479)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="MiningPoint" unique_id=1107032724]
+transform = Transform3D(-0.1091507, 0.3751805, 0.92050296, 0, 0.9260358, -0.3774356, -0.99402523, -0.04119736, -0.10107746, 0.24010724, 0.301863, -0.028404728)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="MiningPoint" unique_id=1520621870]
+transform = Transform3D(-0.60018647, 0.30189565, 0.7406991, 0, 0.9260358, -0.3774356, -0.7998601, -0.22653173, -0.5557941, 0.21521437, 0.0038628578, -0.25510165)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="MiningPoint" unique_id=37149958]
+transform = Transform3D(-0.1013468, 0.04053026, 0.99402523, 0.37132388, 0.9285034, 0, -0.9229558, 0.3691053, -0.1091507, -0.028978901, 0.19969815, 0.25712413)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="MiningPoint" unique_id=572277452]
+transform = Transform3D(0.693283, 0.4955327, -0.52326506, -0.5423336, 0.83689857, 0.07399664, 0.47458726, 0.23248348, 0.84895146, 0.070650905, -0.07153952, 0.20291393)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="MiningPoint" unique_id=38572866]
+transform = Transform3D(0.827719, 0.2026712, -0.523265, -0.19279815, 0.9784445, 0.073996626, 0.5269827, 0.03963607, 0.8489516, -0.15638232, -0.019043326, 0.058402646)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="MiningPoint" unique_id=1317676339]
+transform = Transform3D(-0.68401486, 0, -0.7294681, 0, 1, 0, 0.7294681, 0, -0.68401486, -0.16547915, 0.2846167, -0.10064004)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="MiningPoint" unique_id=1702903255]
+transform = Transform3D(-0.6351101, 0.2539911, -0.7294681, 0.37132388, 0.9285035, 2.2636351e-08, 0.6773136, -0.27086887, -0.68401486, 0.008569753, 0.18245184, -0.2862546)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="MiningPoint" unique_id=1667790870]
+transform = Transform3D(-0.09047251, -0.14573598, 0.9851784, -0.5423337, 0.8368988, 0.07399665, -0.8352778, -0.52760047, -0.15475357, -0.09740968, -0.08878583, -0.32666752)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="MiningPoint" unique_id=2141382131]
+transform = Transform3D(-0.13811925, -0.10172165, 0.9851782, -0.19279812, 0.97844446, 0.07399662, -0.97146916, -0.17972009, -0.15475367, -0.059499726, -0.036289632, -0.060227215)
+mesh = SubResource("CylinderMesh_45hv8")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_y84us")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="MiningPoint" unique_id=1618803817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.033334136, 0.33903188, -0.1461389)
+light_color = Color(0.9999998, 0.3063424, 0.91397864, 1)
+light_energy = 0.15
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MiningPoint" unique_id=1915161031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("2")

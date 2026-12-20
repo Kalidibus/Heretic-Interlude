@@ -15,8 +15,8 @@ func _ready() -> void:
 	$Timer.start()
 	%QuitButton.grab_focus()
 	
-	if QuestManager.active_quest == QuestManager.quest_type.COMPLETE and Globals.player_state == &"DUNGEON":
-		%ExitButton.visible = true
+	#if QuestManager.active_quest == QuestManager.quest_type.COMPLETE and Globals.player_state == &"DUNGEON":
+	#	%ExitButton.visible = true
 
 
 func ClearScreen() -> void:
@@ -53,11 +53,11 @@ func _on_party_button_pressed() -> void:
 		%MenuContainer.add_child(menu.instantiate())
 		currentscreen = "party"
 
-func _on_exit_button_pressed() -> void:
-	if QuestManager.active_quest == QuestManager.quest_type.COMPLETE:
-		get_tree().change_scene_to_file("res://Scenes/End of Combat/EndOfCombat.tscn")
-	else:
-		get_tree().change_scene_to_file("res://Scenes/Start.tscn")
+#func _on_exit_button_pressed() -> void:
+#	if QuestManager.active_quest == QuestManager.quest_type.COMPLETE:
+#		get_tree().change_scene_to_file("res://Scenes/End of Combat/EndOfCombat.tscn")
+#	else:
+#		get_tree().change_scene_to_file("res://Scenes/Start.tscn")
 
 #This function checks for Escape key being hit during pause menun and returns to world. Update to be generic so you can return to anywhere. 
 #Requires a Timer node (see this scene for example)

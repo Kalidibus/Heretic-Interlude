@@ -49,7 +49,7 @@ func CreateNodes(party, enemy_array):
 			var quest_level : int = QuestManager.quest_level_mod + enemy.level
 			for stat : Entity.stat in enemy.stats:
 				if stat == Entity.stat.HP or stat == Entity.stat.MAXHP or stat == Entity.stat.MP or stat == Entity.stat.MAXMP:
-					instance_stats[stat] = (enemy.stats[stat] + int(quest_level * 1.1))*10 
+					instance_stats[stat] = (enemy.stats[stat] + int(quest_level * 1.1))*Globals.HPMP_STATMOD_MONSTERS 
 				else:
 					instance_stats[stat] = enemy.stats[stat] + int(quest_level * 1.1) 
 			

@@ -18,7 +18,7 @@ func _ready():
 	num.randomize()
 	rng = num.randi_range(20, 100)
 
-#checks for collisions against walls 
+#checks for collisions against walls, and play a step side-to-side animation even if you don't move forward.
 func collision_check(direction):
 	if direction != null:
 		$AnimationPlayer.play("Step")
@@ -67,10 +67,19 @@ func _on_timer_timeout():
 
 	if collision_check(ray_dir):
 		timerprocessor.stop()
-		await tween_translation(get_direction(ray_dir))
 		
-		var entered_cell = get_parent().get_cell_at_world_position(global_position)
+		var destination = ray_dir.get_collider()
+		if destination != null:
+			var event = await destination.on_player_approach()
+			if destination.has_exit:
+				pass
+			elif event:
+				await get_tree().create_timer(spd).timeout
+			else:
+				#encounter_check()
+				await tween_translation(get_direction(ray_dir))
 
+		var entered_cell = get_parent().get_cell_at_world_position(global_position)
 		if entered_cell != null:
 			var event = await entered_cell.on_player_entered()
 			if not event:
