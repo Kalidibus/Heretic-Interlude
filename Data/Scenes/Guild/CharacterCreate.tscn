@@ -55,17 +55,20 @@ text = "Unlock New Classes"
 
 [node name="AdjustParty" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1554337990]
 layout_mode = 2
+focus_neighbor_right = NodePath("../../../../Select_and_Stats/VBoxContainer2/Job/BackButton")
 theme = ExtResource("3_m3uef")
 text = "Reconfigure Party"
 
 [node name="SkillsButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1158586739]
 layout_mode = 2
+focus_neighbor_right = NodePath("../../../../Select_and_Stats/VBoxContainer2/Job/BackButton")
 theme = ExtResource("3_m3uef")
 text = "Learn Skills"
 
 [node name="ReturnButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=533178039]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_right = NodePath("../../../../Select_and_Stats/VBoxContainer2/Job/BackButton")
 theme = ExtResource("3_m3uef")
 text = "Return to the Main Screen"
 
@@ -99,12 +102,18 @@ text = "Character Vocation:"
 [node name="BackButton" type="Button" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=46774443]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../../MainMenu/HBoxContainer/VBoxContainer/AdjustParty")
+focus_neighbor_right = NodePath("../OptionButton")
+focus_neighbor_bottom = NodePath("../../CreateCharButton")
 theme = ExtResource("3_m3uef")
 text = "<-"
 
 [node name="OptionButton" type="OptionButton" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=45899556]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../BackButton")
+focus_neighbor_right = NodePath("../ForwardButton")
+focus_neighbor_bottom = NodePath("../../CreateCharButton")
 theme = ExtResource("3_m3uef")
 item_count = 9
 popup/item_0/text = "Fortress"
@@ -129,6 +138,8 @@ popup/item_8/id = 8
 [node name="ForwardButton" type="Button" parent="HBoxContainer/Select_and_Stats/VBoxContainer2/Job" unique_id=762146687]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../OptionButton")
+focus_neighbor_bottom = NodePath("../../CreateCharButton")
 theme = ExtResource("3_m3uef")
 text = "->"
 
@@ -231,6 +242,8 @@ text = "-"
 [node name="CreateCharButton" type="Button" parent="HBoxContainer/Select_and_Stats/VBoxContainer2" unique_id=488795993]
 unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_left = NodePath("../../../MainMenu/HBoxContainer/VBoxContainer/ReturnButton")
+focus_neighbor_top = NodePath("../Job/BackButton")
 theme = ExtResource("3_m3uef")
 text = "Create a new Character"
 
@@ -312,9 +325,9 @@ expand_mode = 5
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/CharUnlock" to="." method="_on_char_unlock_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/AdjustParty" to="." method="_on_adjust_party_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/SkillsButton" to="." method="_on_skills_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_ReturnButton_pressed"]
-[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_RETURN_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_Button3_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_RETURN_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_ReturnButton_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
 [connection signal="text_submitted" from="HBoxContainer/Select_and_Stats/VBoxContainer2/Name/UserEnteredName" to="." method="_on_user_entered_name_text_submitted"]
 [connection signal="pressed" from="HBoxContainer/Select_and_Stats/VBoxContainer2/Job/BackButton" to="." method="_on_back_button_pressed"]

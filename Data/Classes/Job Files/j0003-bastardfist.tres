@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="JobsClass" format=3 uid="uid://cpfda6gvb42l8"]
+
+[ext_resource type="PackedScene" uid="uid://clbllotnds8ie" path="res://Classes/Bastard Fist/SkillTree-BastardFist.tscn" id="1_kte6i"]
+[ext_resource type="Texture2D" uid="uid://1s5kagy5rbqi" path="res://Assets/Classes/Bastard Fist/Bastard Fist-splash.png" id="2_lfaj5"]
+[ext_resource type="Script" uid="uid://bnypl80u8otx2" path="res://Classes/Jobs.gd" id="3_uagrk"]
+
+[resource]
+script = ExtResource("3_uagrk")
+job_id = &"j0003"
+job_name = "Bastard Fist"
+job_description = "In a flury of crushing blows, the Bastard Fist Vocation unleashes hell with it's massive gauntlets.
+
+Specializing in combination attacks, Bastard Fists become stronger with repeated attacks. They also boast impressive self buffing capabilities.
+
+Their buffs often come at a cost however, granting incredible damage at the cost of Defense or Health."
+job_splash_image = ExtResource("2_lfaj5")
+job_skill_tree = ExtResource("1_kte6i")
+stat_scaling = Dictionary[int, int]({
+0: 4,
+1: 4,
+2: 3,
+3: 3,
+4: 5,
+5: 4,
+6: 4,
+7: 3,
+8: 2,
+9: 2,
+10: 4,
+11: 4,
+12: 5,
+13: 3,
+14: 3,
+15: 4
+})
+metadata/_custom_type_script = "uid://bnypl80u8otx2"

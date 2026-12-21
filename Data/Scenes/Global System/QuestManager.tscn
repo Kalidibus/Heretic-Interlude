@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://cx0wrc551xlm2" path="res://Scenes/Global System/quest_manager.gd" id="1_wv523"]
 
-[node name="QuestManager" type="Node"]
+[node name="QuestManager" type="Node" unique_id=932679168]
 script = ExtResource("1_wv523")

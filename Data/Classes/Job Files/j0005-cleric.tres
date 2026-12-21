@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="JobsClass" format=3 uid="uid://dng12lm6frddo"]
+
+[ext_resource type="PackedScene" uid="uid://b6d3i4khoretu" path="res://Classes/Erde Cleric/SkillTree-ErdeCleric.tscn" id="1_gowij"]
+[ext_resource type="Texture2D" uid="uid://cuk64eey7amyb" path="res://Assets/Classes/Erde Cleric/Cleric-splash.png" id="2_seuw3"]
+[ext_resource type="Script" uid="uid://bnypl80u8otx2" path="res://Classes/Jobs.gd" id="3_6y23e"]
+
+[resource]
+script = ExtResource("3_6y23e")
+job_id = &"j0005"
+job_name = "Redeemer"
+job_description = "The Redeemer is a healer capable of powerful restorations. 
+
+The party can safely soak massive damage with minimal fear while a Redeemer is present, as they are one of the most powerful healing Vocations known.
+
+Their high focus on healing leaves them unable to contribute much to offense."
+job_splash_image = ExtResource("2_seuw3")
+job_skill_tree = ExtResource("1_gowij")
+stat_scaling = Dictionary[int, int]({
+0: 4,
+1: 4,
+2: 5,
+3: 5,
+4: 5,
+5: 3,
+6: 3,
+7: 6,
+8: 4,
+9: 6,
+10: 4,
+11: 4,
+12: 4,
+13: 3,
+14: 3,
+15: 3
+})
+metadata/_custom_type_script = "uid://bnypl80u8otx2"

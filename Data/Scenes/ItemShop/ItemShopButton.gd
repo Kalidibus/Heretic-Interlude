@@ -4,6 +4,8 @@ var price: int = 0
 var item_shop_main_script: Node
 var buysell: StringName 
 
+signal purchased
+
 func _on_unlock_button_pressed() -> void:
 	var name = ItemDict.items_by_id.get(item).item_name
 	
@@ -30,3 +32,4 @@ func _on_unlock_button_pressed() -> void:
 			item_shop_main_script.fill_items(&"sell")
 	else:
 		pass
+	emit_signal("purchased")

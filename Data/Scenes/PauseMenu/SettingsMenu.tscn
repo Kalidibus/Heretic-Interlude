@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bfhwfe36lbube"]
+
+[ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="2_bap8v"]
+
+[node name="SettingsMenu" type="MarginContainer" unique_id=390448050]
+offset_right = 100.0
+offset_bottom = 66.0
+size_flags_horizontal = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1492999683]
+layout_mode = 2
+
+[node name="DEBUG" type="Button" parent="VBoxContainer" unique_id=176605473]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+theme = ExtResource("2_bap8v")
+text = "DEBUG"
+
+[node name="DEBUG2" type="Button" parent="VBoxContainer" unique_id=2030024476]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+theme = ExtResource("2_bap8v")
+text = "DEBUG 2"
+
+[connection signal="pressed" from="VBoxContainer/DEBUG" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/DEBUG2" to="." method="_on_load_button_pressed"]

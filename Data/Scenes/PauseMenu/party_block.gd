@@ -36,6 +36,10 @@ func _on_down_button_pressed() -> void:
 
 func _on_char_select_button_pressed() -> void:
 	partymenu.FillCharInfo(charid)
-	partymenu.disable_clicked_character(self)
+	#partymenu.disable_clicked_character(self)
+	
+	##if there are enough nodes, grab focus on the next one's char select button.
+	#if get_index() + 1 < get_parent().get_child_count():
+	#	get_parent().get_child(get_index() + 1).get_node("%CharSelectButton").grab_focus()
 	
 	

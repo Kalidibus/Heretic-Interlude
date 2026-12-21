@@ -43,7 +43,8 @@ func _on_timer_timeout():
 	var GO_A := Input.is_action_pressed("ui_left")
 	var GO_D := Input.is_action_pressed("ui_right")
 	var Escape := Input.is_action_pressed("Escape")
-
+	var Start := Input.is_action_pressed("ui_start")
+	
 	var ray_dir
 	var turn_dir = int(TURN_Q) - int(TURN_E)
 
@@ -56,7 +57,7 @@ func _on_timer_timeout():
 		ray_dir = left
 	elif GO_D: 
 		ray_dir = right
-	elif Escape:
+	elif Escape or Start:
 		Globals.mappos = position
 		Globals.maprotation = rotation
 		get_tree().change_scene_to_file("res://Scenes/PauseMenu/PauseMenu.tscn")

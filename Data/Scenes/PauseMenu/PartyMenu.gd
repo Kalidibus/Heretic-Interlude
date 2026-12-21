@@ -7,7 +7,7 @@ signal added
 @onready var equip_menu = preload("res://Scenes/PauseMenu/EquipMenu.tscn")
 @onready var equip_node = preload("res://Scenes/PauseMenu/EquipmentBlock.tscn")
 var skills_or_equip = "skills"
-var first_check: bool = true
+#var first_check: bool = true
 var current_char: String 
 
 const SKILL_NAME_COLOUR: Color = Color("794c29")
@@ -75,9 +75,9 @@ func AddBlocks():
 		if char.row == Entity.row_line.FRONT: button.text = "FRONT"
 		if char.row == Entity.row_line.BACK: button.text = "BACK"
 		
-		if first_check == true:
-			block.get_node("%CharSelectButton").visible = false
-			first_check = false
+		#if first_check == true:
+		#	block.get_node("%CharSelectButton").visible = false
+		#	first_check = false
 			
 		
 		%PartyBlockHolder.add_child(block)
@@ -206,8 +206,8 @@ func _on_equipment_button_pressed() -> void:
 	
 	FillCharInfo(current_char)
 
-func disable_clicked_character(node:Node) -> void:
-	for n in %PartyBlockHolder.get_children():
-		var other_node = n.get_node("%CharSelectButton")
-		other_node.visible = true
-	node.get_node("%CharSelectButton").visible = false
+#func disable_clicked_character(node:Node) -> void:
+#	for n in %PartyBlockHolder.get_children():
+#		var other_node = n.get_node("%CharSelectButton")
+#		other_node.visible = true
+#	#node.get_node("%CharSelectButton").visible = false

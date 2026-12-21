@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="JobsClass" format=3 uid="uid://ci6mc14xsto0"]
+
+[ext_resource type="PackedScene" uid="uid://cpy1xi33yeaf8" path="res://Classes/Fel Mage/SkillTree-FelMage.tscn" id="1_trf81"]
+[ext_resource type="Texture2D" uid="uid://0gp0a602to8y" path="res://Assets/Classes/Fel Mage/Fel Mage-splash.png" id="2_d308e"]
+[ext_resource type="Script" uid="uid://bnypl80u8otx2" path="res://Classes/Jobs.gd" id="3_uhqc0"]
+
+[resource]
+script = ExtResource("3_uhqc0")
+job_id = &"j0002"
+job_name = "Fel Mage"
+job_description = "The Fel Mage is destruction incarnate.
+
+Master of all elements, and capable of raining massive damage down upon foes regardless of their resistances or position. Their ability to recover MP also makes them excellent sustainers for long journies.
+
+However Fel Mage's lack much in the way of defenses, and must be protected."
+job_splash_image = ExtResource("2_d308e")
+job_skill_tree = ExtResource("1_trf81")
+stat_scaling = Dictionary[int, int]({
+0: 2,
+1: 2,
+2: 6,
+3: 6,
+4: 0,
+5: 1,
+6: 0,
+7: 5,
+8: 6,
+9: 6,
+10: 5,
+11: 4,
+12: 4,
+13: 3,
+14: 3,
+15: 2
+})
+metadata/_custom_type_script = "uid://bnypl80u8otx2"

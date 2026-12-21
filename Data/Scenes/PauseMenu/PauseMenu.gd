@@ -13,7 +13,7 @@ func _ready() -> void:
 	#This prevents the escape key from getting read too early and closing the pause menu immediately 
 	await get_tree().create_timer(0.2).timeout
 	$Timer.start()
-	%QuitButton.grab_focus()
+	%PartyButton.grab_focus()
 	
 	#if QuestManager.active_quest == QuestManager.quest_type.COMPLETE and Globals.player_state == &"DUNGEON":
 	#	%ExitButton.visible = true
@@ -63,11 +63,20 @@ func _on_party_button_pressed() -> void:
 #Requires a Timer node (see this scene for example)
 func _on_timer_timeout() -> void:
 	var Escape := Input.is_action_pressed("Escape")
-
-	if Escape:
+	var Start := Input.is_action_pressed("ui_start")
+	
+	if Escape or Start:
 		TransitionScreen.transition()
 		await TransitionScreen.on_transition_finished
 		if Globals.player_state == &"TOWN":
 			get_tree().call_deferred("change_scene_to_file", "res://Scenes/Start.tscn")
 		else:
 			get_tree().call_deferred("change_scene_to_file", "res://Scenes/Dungeon/World.tscn")
+
+
+func _on_settings_button_pressed() -> void:
+	if not currentscreen == "settings":
+		var menu = load("res://Scenes/PauseMenu/SettingsMenu.tscn")
+		ClearScreen()
+		%MenuContainer.add_child(menu.instantiate())
+		currentscreen = "party"

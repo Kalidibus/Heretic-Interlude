@@ -1,4 +1,4 @@
-res://Scenes/Dungeon/Map.tscn
+res://Classes/Fortress/SkillTree-Fortress.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -9,10 +9,33 @@ res://Scenes/Dungeon/MiningPointMaterial.tres
 res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Scenes/Dungeon/Cell Types/Cell.gd
-res://Scenes/Global System/quest_manager.gd
+res://Classes/JobResources/j0001-fortress.tres
+res://Classes/Jobs.gd
+res://Classes/JobResources/j0002-felmage.tres
+res://Classes/JobResources/j0003-bastardfist.tres
+res://Classes/JobResources/j0004-shadehunter.tres
+res://Classes/JobResources/j0005-cleric.tres
+res://Classes/JobResources/j0006-dancer.tres
+res://Classes/JobDictionary.gd
+res://Registries/JobsRegistry.tres
+res://Scenes/PauseMenu/PartyBlock.tscn
+res://Scenes/PauseMenu/party_block.gd
+res://Scenes/PauseMenu/PartyMenu.gd
+res://Scenes/PauseMenu/PauseMenu.gd
+res://Scenes/PauseMenu/PauseMenu.tscn
+res://Scenes/PauseMenu/SettingsMenu.tscn
+res://Scenes/PauseMenu/ItemMenu.tscn
+res://Scenes/PauseMenu/ItemMenu.gd
+res://Scenes/Start.tscn
+res://Scenes/Start.gd
+res://Scenes/InnShop/InnShopMenu.tscn
+res://Scenes/InnShop/InnShopMenu.gd
+res://Scenes/Global System/QuestManager.tscn
 res://Scenes/Global System/Globals.gd
-res://Items/Item Files/Components/c0008-Hellicyte.tres
-res://Registries/LootTableRegistry.tres
-res://Items/Loot Tables/ARID1-Mining.tres
-res://Registries/ItemRegistry.tres
+res://Scenes/ItemShop/ItemShopButton.gd
+res://Scenes/ItemShop/ItemShopMenu.tscn
+res://Scenes/ItemShop/ItemShopMenu.gd
+res://Scenes/Guild/CharacterCreate.tscn
+res://Scenes/Guild/PartyBuild.tscn
+res://Scenes/Guild/PartyBuild.gd
+res://Scenes/Dungeon/Player.gd

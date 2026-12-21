@@ -55,7 +55,7 @@ func fill_items(buysell:StringName):
 				node.price = cost
 				node.item_shop_main_script = self
 				node.buysell = buysell
-				
+				node.purchased.connect(ReturnFocus)
 				if buysell == &"buy" and ItemDict.items_by_id.get(n).purchase_price > PlayerData.inventory.get(&"c0000", 0):
 					node.get_node("%Price").add_theme_color_override("font_color", CANT_AFFORD_COLOUR)
 			
@@ -136,3 +136,10 @@ func ShopKeeperAnimation():
 	material.shader = BREATHING_SHADER
 	material.set_shader_parameter("phase", randf_range(0.0, 5))
 	$ShopKeeper.material = material
+
+func ReturnFocus():
+	%CraftingButton.grab_focus()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://Scenes/Start.tscn")

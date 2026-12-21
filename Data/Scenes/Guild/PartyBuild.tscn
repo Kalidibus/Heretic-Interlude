@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://b0pkcycd8e3lj"]
+[gd_scene format=3 uid="uid://b0pkcycd8e3lj"]
 
-[ext_resource type="Script" path="res://Scenes/Guild/PartyBuild.gd" id="1_2iht4"]
+[ext_resource type="Script" uid="uid://q3ti4rmiqhv5" path="res://Scenes/Guild/PartyBuild.gd" id="1_2iht4"]
 [ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="2_lohpp"]
 
-[node name="PartyBuild" type="MarginContainer"]
+[node name="PartyBuild" type="MarginContainer" unique_id=1809592402]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -13,38 +13,44 @@ offset_bottom = 170.0
 grow_horizontal = 2
 script = ExtResource("1_2iht4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=613947303]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="VBoxContainer"]
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=2109927448]
+unique_name_in_owner = true
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../HBoxContainer2/AddtoRoster")
 theme = ExtResource("2_lohpp")
 text = "Go Back"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1657717482]
 layout_mode = 2
 
-[node name="AddtoRoster" type="Button" parent="VBoxContainer/HBoxContainer2"]
+[node name="AddtoRoster" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=253874874]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_top = NodePath("../../Button")
+focus_neighbor_right = NodePath("../AddtoParty")
 theme = ExtResource("2_lohpp")
 text = "Remove from Party"
 
-[node name="AddtoParty" type="Button" parent="VBoxContainer/HBoxContainer2"]
+[node name="AddtoParty" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1077681632]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../AddtoRoster")
+focus_neighbor_top = NodePath("../../Button")
 theme = ExtResource("2_lohpp")
 text = "Add to Party"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=180564979]
 layout_mode = 2
 
-[node name="PartyBlockHolder" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+[node name="PartyBlockHolder" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1714964260]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="RosterBlockHolder" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+[node name="RosterBlockHolder" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=827604403]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

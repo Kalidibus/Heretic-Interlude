@@ -10,7 +10,7 @@ func _ready() -> void:
 	await FillWeaponTypes()
 	await ClearItems()
 	await FillItems(ItemClass.subtype.consumable)
-	%Consumables.grab_focus()
+	#%Consumables.grab_focus()
 
 func FillWeaponTypes():
 	var dropdown = %WeaponDropdown

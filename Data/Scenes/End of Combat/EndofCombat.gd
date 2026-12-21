@@ -194,7 +194,7 @@ func CheckifMissionEnd():
 		
 		%BonusLootText.visible = true
 		
-		var bonus_loot :Dictionary = await QuestManager.BonusLoot()
+		var bonus_loot :Dictionary = QuestManager.BonusLoot()
 		
 		var sorted_items: Array = bonus_loot.keys()
 		sorted_items.sort_custom(func(a, b):
@@ -216,4 +216,6 @@ func CheckifMissionEnd():
 				label.add_theme_color_override("font_color", LEGENDARY_ITEM_COLOUR)
 		
 			%BonusLootContainer.add_child(label)
-	
+		QuestManager.active_quest = QuestManager.quest_type.NONE
+		Globals.missionbonusxp = 0
+		Globals.missionloot = {}

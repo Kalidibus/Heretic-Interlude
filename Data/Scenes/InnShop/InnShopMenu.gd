@@ -3,7 +3,7 @@ extends MarginContainer
 func _ready() -> void:
 	await load_party()
 	UpdateDregs()
-	%ReturnButton.grab_focus()
+	%RestButton.grab_focus()
 
 func InnCost():
 	var costmod = 0
@@ -70,3 +70,7 @@ func _on_rest_button_pressed() -> void:
 			Globals.system_message("The party has been rested, and has recovered their strength to continue.")
 			load_party() #change this to a nice animation for health refill at some point.
 			UpdateDregs()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://Scenes/Start.tscn")

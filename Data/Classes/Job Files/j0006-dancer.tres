@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="JobsClass" format=3 uid="uid://fjbebffsioq3"]
+
+[ext_resource type="PackedScene" uid="uid://7v60l3ydawyy" path="res://Classes/Dancer/SkillTree-Dancer.tscn" id="1_3wmly"]
+[ext_resource type="Texture2D" uid="uid://bxcwde2vs6a11" path="res://Assets/Classes/Dancer/Dancer-splash.png" id="2_siqil"]
+[ext_resource type="Script" uid="uid://bnypl80u8otx2" path="res://Classes/Jobs.gd" id="3_msp0w"]
+
+[resource]
+script = ExtResource("3_msp0w")
+job_id = &"j0006"
+job_name = "Dancer"
+job_description = "A whirlwind of blades that bolsters the parties damage.
+
+Dancer's are a potent addition to any party, especially those focused on physical damage types. Using a variety of dances, they bolster damage and MP regeneration, or follow up with ally attacks to devestating effect.
+
+They are less effective at bolstering the abilities of Casters."
+job_splash_image = ExtResource("2_siqil")
+job_skill_tree = ExtResource("1_3wmly")
+stat_scaling = Dictionary[int, int]({
+0: 4,
+1: 4,
+2: 3,
+3: 3,
+4: 5,
+5: 3,
+6: 4,
+7: 3,
+8: 2,
+9: 2,
+10: 5,
+11: 4,
+12: 5,
+13: 3,
+14: 3,
+15: 3
+})
+metadata/_custom_type_script = "uid://bnypl80u8otx2"

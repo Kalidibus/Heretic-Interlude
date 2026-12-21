@@ -22,7 +22,9 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="PartyButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=436983650]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 theme = ExtResource("2_gqw84")
 text = "Party"
@@ -43,6 +45,7 @@ text = "Equipment"
 
 [node name="ItemsButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1985433988]
 custom_minimum_size = Vector2(200, 40)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 theme = ExtResource("2_gqw84")
 text = "Items"
@@ -52,6 +55,13 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme = ExtResource("2_gqw84")
 text = "Options"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1406422633]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+theme = ExtResource("2_gqw84")
+text = "Settings"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=552083034]
 unique_name_in_owner = true
@@ -86,6 +96,7 @@ wait_time = 0.05
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/PartyButton" to="." method="_on_party_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ItemsButton" to="." method="_on_items_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

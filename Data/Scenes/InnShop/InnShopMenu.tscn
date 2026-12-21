@@ -60,6 +60,7 @@ text = "Rest"
 [node name="AffinityButton" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=1563272470]
 unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("4_wgxf4")
 disabled = true
 text = "Talk with Remnants"
@@ -67,6 +68,7 @@ text = "Talk with Remnants"
 [node name="AffinityButton2" type="Button" parent="HBoxContainer/MainMenu/HBoxContainer/VBoxContainer" unique_id=787005816]
 unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("4_wgxf4")
 disabled = true
 text = "Talk with Innkeeper"

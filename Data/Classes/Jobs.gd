@@ -1,27 +1,27 @@
 class_name JobsClass
 extends Resource
 
-enum type {player = 0, monster = 1}
+#enum type {player = 0, monster = 1}
 
 @export_group("Identity")
 @export var job_id: StringName
 @export var job_name: String
-@export var job_type: type
+#@export var job_type: type
 @export_multiline var job_description: String = "Job description placeholder"
 
 @export_group("Assets")
 @export var job_splash_image: Texture2D
-@export var job_profile_image: Texture2D
-@export var job_label_image: Texture2D
+#@export var job_profile_image: Texture2D
+#@export var job_label_image: Texture2D
 @export var job_skill_tree: PackedScene
 
 @export_group("Creation")
-@export var job_unlock_requirements: Dictionary[StringName, int] = {
-		&"c0001":20,
-		&"c0002":20,
-		&"c0003":20,
-		&"c0004":20
-}
+#@export var job_unlock_requirements: Dictionary[StringName, int] = {
+#		&"c0001":20,
+#		&"c0002":20,
+#		&"c0003":20,
+#		&"c0004":20
+#}
 
 @export var job_starting_eqp: Dictionary[StringName, int] = {
 		&"w0001":1,
@@ -30,24 +30,24 @@ enum type {player = 0, monster = 1}
 	
 }
 @export_group("Stats")
-@export var starting_stats: Dictionary[JobDict.stats, int]= {
-	JobDict.stats.HP: 25,
-	JobDict.stats.MAXHP: 25,
-	JobDict.stats.MP: 50,
-	JobDict.stats.MAXMP: 50,
-	JobDict.stats.STR: 8,
-	JobDict.stats.DEF: 8,
-	JobDict.stats.DEX: 8,
-	JobDict.stats.RES: 8,
-	JobDict.stats.INT: 8,
-	JobDict.stats.FTH: 8,
-	JobDict.stats.EVD: 8,
-	JobDict.stats.ACC: 8,
-	JobDict.stats.SPD: 8,
-	JobDict.stats.CRIT: 10,
-	JobDict.stats.CRITDMG: 150,
-	JobDict.stats.HATE: 10,
-}
+#@export var starting_stats: Dictionary[JobDict.stats, int]= {
+#	JobDict.stats.HP: 25,
+#	JobDict.stats.MAXHP: 25,
+#	JobDict.stats.MP: 50,
+#	JobDict.stats.MAXMP: 50,
+#	JobDict.stats.STR: 8,
+#	JobDict.stats.DEF: 8,
+#	JobDict.stats.DEX: 8,
+#	JobDict.stats.RES: 8,
+#	JobDict.stats.INT: 8,
+#	JobDict.stats.FTH: 8,
+#	JobDict.stats.EVD: 8,
+#	JobDict.stats.ACC: 8,
+#	JobDict.stats.SPD: 8,
+#	JobDict.stats.CRIT: 10,
+#	JobDict.stats.CRITDMG: 150,
+#	JobDict.stats.HATE: 10,
+#}
 
 @export var stat_scaling: Dictionary[JobDict.stats, JobDict.stat_scale] = {
 	JobDict.stats.HP: JobDict.stat_scale.C,

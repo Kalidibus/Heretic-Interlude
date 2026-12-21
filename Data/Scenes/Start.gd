@@ -26,6 +26,13 @@ func RefreshPage():
 		%Party.disabled = false
 		%Dungeon.grab_focus()
 
+	%Dungeon.focus_mode = Control.FOCUS_NONE if %Dungeon.disabled else Control.FOCUS_ALL
+	%Refractory.focus_mode = Control.FOCUS_NONE if %Refractory.disabled else Control.FOCUS_ALL
+	%Inn.focus_mode = Control.FOCUS_NONE if %Inn.disabled else Control.FOCUS_ALL
+	%Party.focus_mode = Control.FOCUS_NONE if %Party.disabled else Control.FOCUS_ALL
+	%HireButton.focus_mode = Control.FOCUS_NONE if %HireButton.disabled else Control.FOCUS_ALL
+	
+	
 func _on_StartButton_pressed():
 	if not PlayerData.party:
 		Globals.system_message("Party has not yet been created")
@@ -92,7 +99,8 @@ func _on_button_pressed() -> void:
 	CharacterChanges.AddtoInventory(&"bp0001d-dancer", 1)
 
 func _on_refractory_pressed() -> void:
-
+	TransitionScreen.transition()
+	await TransitionScreen.on_transition_finished
 	get_tree().change_scene_to_file("res://Scenes/ItemShop/ItemShopMenu.tscn")
 
 
@@ -101,6 +109,8 @@ func _on_button_2_pressed() -> void:
 
 
 func _on_inn_pressed() -> void:
+	TransitionScreen.transition()
+	await TransitionScreen.on_transition_finished
 	get_tree().change_scene_to_file("res://Scenes/InnShop/InnShopMenu.tscn")
 
 
@@ -164,7 +174,7 @@ func _on_button_4_pressed() -> void:
 		RefreshPage()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_start"):
 		if PlayerData.party.is_empty():
 			Globals.system_message("Create a Party first.")
 		else:

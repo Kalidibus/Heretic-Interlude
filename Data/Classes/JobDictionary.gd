@@ -38,6 +38,33 @@ const D = 6
 const E = 5
 const F = 4
 
+const JOBS_DIR := "res://Classes/Job Files"
+
+var jobs_by_id: Dictionary = {}
+
+#func _ready() -> void:
+#	for path in _get_files_recursive(JOBS_DIR):
+#		if path.get_extension() == "tres":
+#			var job := load(path) as JobsClass
+#			jobs_by_id[job.job_id] = job
+#
+#
+#
+#func _get_files_recursive(directory_path: String) -> Array[String]:
+#	var paths: Array[String] = []
+#	var directory := DirAccess.open(directory_path)
+#
+#	for file_name in directory.get_files():
+#		paths.append(directory_path.path_join(file_name))
+#	for subdirectory in directory.get_directories():
+#		paths.append_array(
+#			_get_files_recursive(directory_path.path_join(subdirectory))
+#		)
+#	return paths
+#
+#
+#
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	job_dictionary = {
