@@ -2,7 +2,9 @@
 
 [ext_resource type="StyleBox" uid="uid://tkw270srurvc" path="res://Assets/UI/Button/Normal_Button.tres" id="1_2sbyt"]
 [ext_resource type="StyleBox" uid="uid://b07nf64syp5nn" path="res://Assets/UI/Button/Focus_Button.tres" id="1_ampot"]
+[ext_resource type="AudioStream" uid="uid://bgnp2cevh47gb" path="res://addons/kenney_ui_audio/click3.wav" id="1_ef4sb"]
 [ext_resource type="StyleBox" uid="uid://doljl3uclmpau" path="res://Assets/UI/Button/Disabled_Button.tres" id="1_wrpi7"]
+[ext_resource type="AudioStream" uid="uid://cjwx0ty1xd7by" path="res://addons/kenney_ui_audio/click1.wav" id="2_ef4sb"]
 [ext_resource type="Texture2D" uid="uid://byeunqoyl00hi" path="res://Assets/UI/Panel/panel-border-008.png" id="4_3mkgw"]
 [ext_resource type="StyleBox" uid="uid://c5n473klf8oug" path="res://Assets/UI/Panel/System_Panel.tres" id="5_upvra"]
 
@@ -14,6 +16,8 @@ texture_margin_right = 20.0
 texture_margin_bottom = 20.0
 
 [resource]
+Button/sounds/focus_sound = ExtResource("1_ef4sb")
+Button/sounds/pressed_sound = ExtResource("2_ef4sb")
 Button/styles/disabled = ExtResource("1_wrpi7")
 Button/styles/focus = ExtResource("1_ampot")
 Button/styles/hover = ExtResource("1_ampot")

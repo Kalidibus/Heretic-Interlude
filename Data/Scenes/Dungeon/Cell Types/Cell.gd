@@ -5,6 +5,7 @@ var has_chest: bool = false
 var has_mining_point: bool = false
 var has_exit: bool = false
 var event_id: String
+var has_pillar: bool = false
 
 @onready var topFace: = $TopFace
 @onready var northFace: = $NorthFace
@@ -21,6 +22,8 @@ func _ready() -> void:
 		has_mining_point = true
 	if get_node_or_null("%StairsUP") != null:
 		has_exit = true
+	if get_node_or_null("%Pillar") != null:
+		has_pillar = true
 		
 func update_faces(cell_list) -> void:
 	var my_grid_position = Vector2i(position.x/Globals.GRID_SIZE, position.z/2)
@@ -69,8 +72,9 @@ func on_player_approach() -> bool:
 			else: 
 				print("stay")
 		return true 
+	if has_pillar:
+		return true
 	return false
-
 func on_player_entered() -> bool: #include other logic here like gathering points, npcs, events, exits etc
 	if has_chest:
 		var loot :Dictionary = QuestManager.ChestLoot()

@@ -18,7 +18,7 @@ signal combat_won
 
 func _ready():
 	enemies = EnemyDict.GetEncounter()
-	await $CombatGUI.CreatePartyLabels(party)
+	await %CombatGUI.CreatePartyLabels(party)
 	await CreateNodes(party, enemies) #Enemy labels are created individually in this transaction.
 	await CombatStartPassives()
 	MainBattleLoop()
@@ -45,6 +45,7 @@ func CreateNodes(party, enemy_array):
 			enode.monsterfile = enemy
 			enode.charname = enemy.monster_name
 			enode.attack_list = enemy.attack_list
+			enode.row = enemy.row
 			var instance_stats: Dictionary[Entity.stat, int] = {}
 			var quest_level : int = QuestManager.quest_level_mod + enemy.level
 			for stat : Entity.stat in enemy.stats:
@@ -58,7 +59,7 @@ func CreateNodes(party, enemy_array):
 			%Enemies.add_child(enode)
 			%SignalBus.ConnectSignals(enode)
 
-			enode.combatlabel = $CombatGUI.CreateEnemyLabel(enode)
+			enode.combatlabel = %CombatGUI.CreateEnemyLabel(enode)
 
 func CombatStartPassives():
 	var p = %Party.get_children()

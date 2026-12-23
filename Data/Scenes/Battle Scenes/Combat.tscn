@@ -219,7 +219,9 @@ unique_name_in_owner = true
 [node name="Enemies" type="Node" parent="Combatants" unique_id=128457516]
 unique_name_in_owner = true
 
-[node name="CombatGUI" type="MarginContainer" parent="." unique_id=806338064]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=196219271]
+
+[node name="CombatGUI" type="MarginContainer" parent="CanvasLayer" unique_id=806338064]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
@@ -235,80 +237,74 @@ damage_colour = Color(0.745191, 0.251363, 0.187616, 1)
 dead_colour = Color(0.288518, 0.288518, 0.288518, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CombatGUI" unique_id=180755804]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CombatGUI" unique_id=180755804]
 layout_mode = 2
 
-[node name="EnemyGUI" type="HBoxContainer" parent="CombatGUI/VBoxContainer" unique_id=602022197]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-alignment = 1
-
-[node name="CenterContainer" type="MarginContainer" parent="CombatGUI/VBoxContainer" unique_id=1018534256]
+[node name="CenterContainer" type="MarginContainer" parent="CanvasLayer/CombatGUI/VBoxContainer" unique_id=1018534256]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CombatGUI/VBoxContainer/CenterContainer" unique_id=1336774770]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer" unique_id=1336774770]
 layout_mode = 2
 
-[node name="Menu" type="VBoxContainer" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1771465152]
+[node name="Menu" type="VBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1771465152]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 alignment = 1
 
-[node name="Attack" type="Button" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1268628759]
+[node name="Attack" type="Button" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1268628759]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("6_jafx1")
 text = "Attack"
 
-[node name="Skills" type="Button" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1444164004]
+[node name="Skills" type="Button" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1444164004]
 layout_mode = 2
 theme = ExtResource("6_jafx1")
 text = "Skills"
 
-[node name="Defend" type="Button" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1778297946]
+[node name="Defend" type="Button" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1778297946]
 layout_mode = 2
 theme = ExtResource("6_jafx1")
 text = "Defend"
 
-[node name="Items" type="Button" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1239136798]
+[node name="Items" type="Button" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1239136798]
 layout_mode = 2
 theme = ExtResource("6_jafx1")
 text = "Items"
 
-[node name="Switch" type="Button" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1830295312]
+[node name="Switch" type="Button" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1830295312]
 layout_mode = 2
 theme = ExtResource("6_jafx1")
 text = "Switch"
 
-[node name="Flee" type="Button" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1824355532]
+[node name="Flee" type="Button" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu" unique_id=1824355532]
 layout_mode = 2
 theme = ExtResource("6_jafx1")
 text = "Flee"
 
-[node name="MarginContainer" type="VBoxContainer" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=199475359]
+[node name="MarginContainer" type="VBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=199475359]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/MarginContainer" unique_id=635802488]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/MarginContainer" unique_id=635802488]
 custom_minimum_size = Vector2(400, 350)
 layout_mode = 2
 size_flags_vertical = 4
 follow_focus = true
 
-[node name="SecondMenu" type="VBoxContainer" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/MarginContainer/ScrollContainer" unique_id=184131302]
+[node name="SecondMenu" type="VBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/MarginContainer/ScrollContainer" unique_id=184131302]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 
-[node name="Container" type="Container" parent="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1732624766]
+[node name="Container" type="Container" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1732624766]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerGUI" type="HBoxContainer" parent="CombatGUI/VBoxContainer" unique_id=1807665579]
+[node name="PlayerGUI" type="HBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer" unique_id=1807665579]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
@@ -317,28 +313,28 @@ size_flags_vertical = 5
 theme_override_constants/separation = 260
 alignment = 1
 
-[node name="CharaSplash" type="Sprite2D" parent="CombatGUI" unique_id=37113731]
+[node name="CharaSplash" type="Sprite2D" parent="CanvasLayer/CombatGUI" unique_id=37113731]
 z_index = -1
 position = Vector2(3000, 511)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1353468964]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1353468964]
 custom_minimum_size = Vector2(600, 0)
 offset_right = 600.0
-offset_bottom = 280.0
+offset_bottom = 310.0
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1224206575]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=1224206575]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="BattleLog_ScrollCont" type="ScrollContainer" parent="MarginContainer/MarginContainer" unique_id=171967858]
+[node name="BattleLog_ScrollCont" type="ScrollContainer" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=171967858]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 250)
 layout_mode = 2
@@ -349,43 +345,53 @@ follow_focus = true
 horizontal_scroll_mode = 3
 script = ExtResource("3_sdkss")
 
-[node name="BattleLog" type="VBoxContainer" parent="MarginContainer/MarginContainer/BattleLog_ScrollCont" unique_id=2090027565]
+[node name="BattleLog" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer/BattleLog_ScrollCont" unique_id=2090027565]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Panel2" type="Panel" parent="MarginContainer" unique_id=2121664802]
+[node name="Panel2" type="Panel" parent="CanvasLayer/MarginContainer" unique_id=2121664802]
 show_behind_parent = true
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1264743066]
+[node name="Panel" type="Panel" parent="CanvasLayer/MarginContainer" unique_id=1264743066]
 modulate = Color(0.332881, 0.332881, 0.332881, 1)
 show_behind_parent = true
 layout_mode = 2
 mouse_filter = 2
 theme = ExtResource("6_jafx1")
 
+[node name="Selector" type="Sprite2D" parent="CanvasLayer" unique_id=867714699]
+unique_name_in_owner = true
+visible = false
+modulate = Color(10.41, 0.01, 0.01, 0.8)
+texture = ExtResource("6")
+
+[node name="Targetor" type="Sprite2D" parent="CanvasLayer" unique_id=1111671433]
+unique_name_in_owner = true
+visible = false
+modulate = Color(10.41, 0.01, 0.01, 0.8)
+texture = ExtResource("6")
+
+[node name="EnemyGUI" type="HBoxContainer" parent="." unique_id=602022197]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1870.0
+offset_bottom = 70.0
+alignment = 1
+
 [node name="Camera2D" parent="." unique_id=132847012 instance=ExtResource("8")]
+unique_name_in_owner = true
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=658979241]
-
-[node name="ColorRect" type="ColorRect" parent="ParallaxBackground" unique_id=1861945446]
-offset_left = -405.0
-offset_top = 163.0
-offset_right = 2268.0
-offset_bottom = 1150.0
-color = Color(0, 0, 0, 1)
-
-[node name="Rwyzis" type="Sprite2D" parent="ParallaxBackground" unique_id=1589384071]
+[node name="Background" type="Sprite2D" parent="." unique_id=1589384071]
+unique_name_in_owner = true
+z_index = -100
 z_as_relative = false
 position = Vector2(942, 386)
 scale = Vector2(1.39398, 1.39398)
 texture = ExtResource("6_hqre3")
-
-[node name="Selector" type="Sprite2D" parent="." unique_id=867714699]
-unique_name_in_owner = true
-modulate = Color(10.41, 0.01, 0.01, 0.8)
-texture = ExtResource("6")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=785952726]
 environment = SubResource("1")
@@ -502,9 +508,9 @@ visible = false
 unique_name_in_owner = true
 script = ExtResource("3_j1whk")
 
-[connection signal="pressed" from="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Attack" to="CombatGUI" method="_on_Attack_pressed"]
-[connection signal="pressed" from="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Skills" to="CombatGUI" method="_on_Skills_pressed"]
-[connection signal="pressed" from="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Defend" to="CombatGUI" method="_on_Defend_pressed"]
-[connection signal="pressed" from="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Items" to="CombatGUI" method="_on_Items_pressed"]
-[connection signal="pressed" from="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Switch" to="CombatGUI" method="_on_Switch_pressed"]
-[connection signal="pressed" from="CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Flee" to="." method="_on_flee_pressed"]
+[connection signal="pressed" from="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Attack" to="CanvasLayer/CombatGUI" method="_on_Attack_pressed"]
+[connection signal="pressed" from="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Skills" to="CanvasLayer/CombatGUI" method="_on_Skills_pressed"]
+[connection signal="pressed" from="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Defend" to="CanvasLayer/CombatGUI" method="_on_Defend_pressed"]
+[connection signal="pressed" from="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Items" to="CanvasLayer/CombatGUI" method="_on_Items_pressed"]
+[connection signal="pressed" from="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Switch" to="CanvasLayer/CombatGUI" method="_on_Switch_pressed"]
+[connection signal="pressed" from="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer/Menu/Flee" to="." method="_on_flee_pressed"]

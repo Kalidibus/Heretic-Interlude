@@ -52,47 +52,48 @@ normal_enabled = true
 normal_scale = 0.2
 normal_texture = ExtResource("8_ycnvp")
 
-[node name="Cell" type="Area3D"]
+[node name="Cell" type="Area3D" unique_id=1021926556]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_1og5q")
 
-[node name="TopFace" type="MeshInstance3D" parent="."]
+[node name="TopFace" type="MeshInstance3D" parent="." unique_id=834717183]
 transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, 2, 0)
 mesh = ExtResource("2_riwmk")
 surface_material_override/0 = SubResource("StandardMaterial3D_ltcnj")
 
-[node name="BottomFace" type="MeshInstance3D" parent="."]
+[node name="BottomFace" type="MeshInstance3D" parent="." unique_id=1604066683]
 mesh = ExtResource("2_riwmk")
 surface_material_override/0 = SubResource("StandardMaterial3D_pj6hk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=678865598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("2")
 
-[node name="Pillar" type="MeshInstance3D" parent="."]
+[node name="Pillar" type="MeshInstance3D" parent="." unique_id=1019171387]
+unique_name_in_owner = true
 mesh = ExtResource("5_uog6c")
 surface_material_override/0 = SubResource("StandardMaterial3D_6011k")
 
-[node name="NorthFace" type="MeshInstance3D" parent="."]
+[node name="NorthFace" type="MeshInstance3D" parent="." unique_id=1521364052]
 transform = Transform3D(-1, 4.37114e-08, -4.37114e-08, -4.37114e-08, 4.37114e-08, 1, 4.37114e-08, 1, -4.37114e-08, 0, 1, -1)
 mesh = ExtResource("7_akyxm")
 skeleton = NodePath("../BottomFace")
 surface_material_override/0 = SubResource("StandardMaterial3D_rbne7")
 
-[node name="EastFace" type="MeshInstance3D" parent="."]
+[node name="EastFace" type="MeshInstance3D" parent="." unique_id=543745993]
 transform = Transform3D(-4.37114e-08, -1, 0, -4.37114e-08, 1.91069e-15, 1, -1, 4.37114e-08, -4.37114e-08, 1, 1, 0)
 mesh = ExtResource("7_akyxm")
 skeleton = NodePath("../BottomFace")
 surface_material_override/0 = SubResource("StandardMaterial3D_rmead")
 
-[node name="SouthFace" type="MeshInstance3D" parent="."]
+[node name="SouthFace" type="MeshInstance3D" parent="." unique_id=232769945]
 transform = Transform3D(1, -4.37114e-08, 4.37114e-08, -4.37114e-08, 1.31134e-07, 1, -4.37114e-08, -1, 1.31134e-07, 0, 1, 1)
 mesh = ExtResource("7_akyxm")
 skeleton = NodePath("../BottomFace")
 surface_material_override/0 = SubResource("StandardMaterial3D_4eah1")
 
-[node name="WestFace" type="MeshInstance3D" parent="."]
+[node name="WestFace" type="MeshInstance3D" parent="." unique_id=1271267572]
 transform = Transform3D(4.37114e-08, 1, -8.74228e-08, -4.37114e-08, 8.74228e-08, 1, 1, -4.37114e-08, 4.37114e-08, -1, 1, 0)
 mesh = ExtResource("7_akyxm")
 skeleton = NodePath("../BottomFace")

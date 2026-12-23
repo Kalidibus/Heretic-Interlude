@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5l4lrcsbwpq7"]
+
+[ext_resource type="AudioStream" uid="uid://bgnp2cevh47gb" path="res://addons/kenney_ui_audio/click3.wav" id="1_3jmdr"]
+
+[node name="AudioMaster" type="Node" unique_id=877363114]
+
+[node name="ButtonSelected" type="AudioStreamPlayer" parent="." unique_id=1248076822]
+unique_name_in_owner = true
+stream = ExtResource("1_3jmdr")

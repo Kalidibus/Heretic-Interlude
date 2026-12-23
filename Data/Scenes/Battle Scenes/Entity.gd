@@ -2,7 +2,7 @@ extends Node
 class_name Entity
 
 @onready var Combat = get_node("/root/Combat")
-@onready var CombatGUI = get_node("/root/Combat/CombatGUI")
+@onready var CombatGUI = get_node("/root/Combat/CanvasLayer/CombatGUI")
 @onready var party = get_node("/root/Combat/Combatants/Party")
 @onready var enemies = get_node("/root/Combat/Combatants/Enemies")
 @onready var SignalBus = get_node("/root/Combat/SignalBus")

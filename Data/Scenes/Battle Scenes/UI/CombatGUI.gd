@@ -1,6 +1,17 @@
 extends MarginContainer
 class_name CGUI
 
+const VERTICAL_OFFSET_DAMPENER: float = 0.2 #lower number is less camera movement when targetting
+const HORIZONTAL_OFFSET_DAMPENER: float = 0.5 #lower number is less camera movement when targetting
+const BACK_ROW_TARGETOR_ADJUSTMENT: float = -100
+const camera_target_zoom_amount = Vector2(1.05, 1.05) #lower number is less zoom effect when targetting
+const CAMERA_MOVE_SPEED = 0.3 #lower is faster
+
+
+enum states {PLAYER_SELECTION = 0, ENEMY_SELECTION = 1, TARGETTING_ALLY = 2, TARGETTING_ENEMY = 3, PLAYING_TURN = 4, START = 5}
+
+var state : states = states.START
+
 # Get blocks ready to be generated for the UI
 @onready var enemylabels = preload("res://Scenes/Battle Scenes/UI/EnemyLabel.tscn")
 @onready var partylabels = preload("res://Scenes/Battle Scenes/UI/PlayerBlock.tscn")
@@ -15,16 +26,103 @@ class_name CGUI
 
 
 var lastpushed = "Attack"
+var readied_action : SkillActions = null
+var camera_target : int
+var camera_original_pos
+var camera_original_zoom
 
-signal skillpress
+
+#signal skillpress
 signal children_deleted
 signal turn_selected
 
-func _process(delta):
-	#insert a way to go back to a previous characters turn here.
-	if (Input.is_action_just_pressed("ui_cancel")):
-		ClearSecondMenu()
-		get_node("%Menu/" + lastpushed).grab_focus()
+func _ready() -> void:
+	camera_original_pos = %Camera2D.offset
+	camera_original_zoom = %Camera2D.zoom
+
+func _process(_delta):
+	if state == states.TARGETTING_ENEMY:
+		if Input.is_action_just_pressed("ui_right"):
+			TargettoRight()
+		elif Input.is_action_just_pressed("ui_left"):
+			TargettoLeft()
+		elif Input.is_action_just_pressed("ui_accept"):
+			ConfirmTarget()
+		elif Input.is_action_just_pressed("ui_cancel"):
+			CancelTargeting()
+			return
+
+	#if Input.is_action_just_pressed("ui_cancel"):
+	#	ClearSecondMenu()
+	#	get_node("%Menu/" + lastpushed).grab_focus()
+
+func StartTargeting(function : SkillActions):
+	state = states.TARGETTING_ENEMY
+	camera_target = 0
+	readied_action = function
+	var target = %Enemies.get_child(camera_target)
+	MoveCamera(target)
+	
+func TargettoLeft():
+	if camera_target > 0:
+		camera_target -= 1
+		var target = %Enemies.get_child(camera_target)
+		MoveCamera(target)
+
+func TargettoRight():
+	if camera_target < %Enemies.get_child_count() -1:
+		camera_target += 1
+		var target = %Enemies.get_child(camera_target)
+		MoveCamera(target)
+
+func CancelTargeting():
+	state = states.START
+	RestoreCamera()
+
+func ConfirmTarget():
+	state = states.START
+	var active_character = Combat.active_character
+
+	QueueAction(active_character, readied_action, %Enemies.get_child(camera_target))
+	RestoreCamera()
+	
+func MoveCamera(target: Entity):
+	var target_sprite = target.combatlabel.get_node("Sprite2D")
+	var camera: Camera2D = Globals.camera
+	var focus_point: Vector2 = target_sprite.global_position
+	var delta_from_original = focus_point - camera_original_pos
+	var target_offset = camera_original_pos + Vector2(
+		delta_from_original.x * HORIZONTAL_OFFSET_DAMPENER,
+		delta_from_original.y * VERTICAL_OFFSET_DAMPENER
+	)
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(camera, "offset", target_offset, CAMERA_MOVE_SPEED)
+	tween.tween_property(camera, "zoom", camera_target_zoom_amount, CAMERA_MOVE_SPEED)
+
+	if target.row == Entity.row_line.BACK:
+		target_offset += Vector2(0, BACK_ROW_TARGETOR_ADJUSTMENT)
+	Targetor(target_offset)
+
+	
+func Targetor(target_pos : Vector2):
+	%Targetor.position = target_pos #+ Vector2(120, -85)
+	%Targetor.visible = true
+	#if targetor_tween and targetor_tween.is_running():
+	#    targetor_tween.kill()
+#
+	#targetor_tween = create_tween().set_loops()
+	#targetor_tween.tween_property(
+	#    %Targetor, "position", targetor_base_position + Vector2(0, -10), 0.5
+	#)
+	#targetor_tween.tween_property(%Targetor, "position", targetor_base_position, 0.5)
+
+func RestoreCamera():
+	var camera: Camera2D = Globals.camera
+	%Targetor.visible = false
+	
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(camera, "offset", camera_original_pos, CAMERA_MOVE_SPEED)
+	tween.tween_property(camera, "zoom", camera_original_zoom, CAMERA_MOVE_SPEED)
 
 func CreatePartyLabels(party):
 	ClearSecondMenu()
@@ -60,47 +158,47 @@ func CreateEnemyLabel(enemy_node:Monster):
 	var image = EnemyDict.GetImage(monid)
 	var row = EnemyDict.GetRow(monid)
 	enemy_node["combatlabel"] = ebox
-	%EnemyGUI.add_child(ebox)
+	Combat.get_node("%EnemyGUI").add_child(ebox)
 	await ebox.SetStats(monname, hp, mp, hpmax, mpmax, row, image, enemy_node.monsterfile)
 	return ebox
 
 
-func TargetList(function):
-	var active_character = Combat.active_character
-	var enemies = %Enemies.get_children()
-
-	
-	ClearSecondMenu()
-	
-	for n in enemies:
-		if n.dead == true: pass 
-		else:
-			var button = TargetButton.new()
-			button.text = n.charname
-			button.target = n
-			
-			var actiontoqueue = ActionforQueue.new()
-			actiontoqueue.owner = active_character
-			actiontoqueue.target = n
-			actiontoqueue.action = function
-			button.connect("pressed",Callable(self,"QueueAction").bind(active_character, function, n))
-
-			secondmenu.add_child(button)
-			#secondmenu.move_child(button, 0)
-
-	var label = Label.new()
-	label.text = "TARGET"
-	secondmenu.add_child(label)
-	secondmenu.move_child(label, 0)
-	if secondmenu.get_child_count() > 1: secondmenu.get_child(1).grab_focus() 
+#func TargetList(function : SkillActions):
+#	var active_character = Combat.active_character
+#	var enemies = %Enemies.get_children()
+#
+#	
+#	ClearSecondMenu()
+#	
+#	for n in enemies:
+#		if n.dead == true: pass 
+#		else:
+#			var button = TargetButton.new()
+#			button.text = n.charname
+#			button.target = n
+#			
+#			var actiontoqueue = ActionforQueue.new()
+#			actiontoqueue.owner = active_character
+#			actiontoqueue.target = n
+#			actiontoqueue.action = function
+#			button.connect("pressed",Callable(self,"QueueAction").bind(active_character, function, n))
+#
+#			secondmenu.add_child(button)
+#			#secondmenu.move_child(button, 0)
+#
+#	var label = Label.new()
+#	label.text = "TARGET"
+#	secondmenu.add_child(label)
+#	secondmenu.move_child(label, 0)
+#	if secondmenu.get_child_count() > 1: secondmenu.get_child(1).grab_focus() 
 
 func AllyTargetList(function):
 	ClearSecondMenu()
 	var active_character = Combat.active_character
 	
-	for char in PlayerData.party_order: 
+	for ally in PlayerData.party_order: 
 		for n in %Party.get_children():
-			if char == n.charid:
+			if ally == n.charid:
 				var button = TargetButton.new()
 				button.text = n.charname
 				button.target = n
@@ -208,10 +306,10 @@ func delete_children(node):
 func _on_Attack_pressed():
 	lastpushed = "Attack"
 	ClearSecondMenu()
-	var attack = SkillDict.skill_actions_by_id.get(&"ATTACK")
-	attack.CombatGUI = self
-	attack.Combat = Combat
-	TargetList(attack)
+	readied_action = SkillDict.skill_actions_by_id.get(&"ATTACK")
+	readied_action.CombatGUI = self
+	readied_action.Combat = Combat
+	StartTargeting(readied_action)
 	
 func _on_Switch_pressed(): #needs to be fixed for new card style config
 	var active_character = Combat.active_character
@@ -293,19 +391,19 @@ func QueueAction(active_character: Entity, action_string: SkillActions, target =
 
 func Selector(pos):
 	var ac = Combat.active_character
-	var tween
+#	var tween
 	
-	if tween != null: tween.kill()
+	#if tween != null: tween.kill()
 	
 	%Selector.position = pos + Vector2(120, -85)
 	%Selector.visible = true
 
 	while ac == Combat.active_character:
-		tween = create_tween().tween_property(%Selector, "position",pos + Vector2(120, -95), 0.5)
+		create_tween().tween_property(%Selector, "position",pos + Vector2(120, -95), 0.5)
 		await get_tree().create_timer(0.5).timeout
 
 		if ac == Combat.active_character:
-			tween = create_tween().tween_property(%Selector, "position",pos + Vector2(120, -85), 0.5)
+			create_tween().tween_property(%Selector, "position",pos + Vector2(120, -85), 0.5)
 			await get_tree().create_timer(0.5).timeout
 
 func DeadLabel(target):

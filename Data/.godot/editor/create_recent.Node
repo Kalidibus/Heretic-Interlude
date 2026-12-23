@@ -1,14 +1,14 @@
+CanvasLayer
+Node
+AudioStreamPlayer
 Button
 OmniLight3D
 Node3D
 Area3D
 AnimationPlayer
 MeshInstance3D
-Node
 Node2D
 TileMapLayer
 Label
 Panel
 MarginContainer
-HBoxContainer
-VBoxContainer

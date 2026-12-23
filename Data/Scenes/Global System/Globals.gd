@@ -7,10 +7,11 @@ var DEBUG_MODE :bool = true
 var FIRST_BOOT :bool = true
 var camera = null
 
+
 const GRID_SIZE = 2
 const PLAY_SPEED = 0.5 #lower is faster. Controls time between actions in combat
 const WALK_SPEED = 0.3 #lower is faster. Controls speed of walking in dungeon
-const ENCOUNTER_RATE = 2 #higher is more encounters
+const ENCOUNTER_RATE = 80#2 #higher is more encounters
 const FLEE_CHANCE = 90 #percent chance to escape on flee attempt. higher is easier to flee, max 100
 const CHEST_SPAWN_RATE = 10 #percent chance for a chest to spawn in predefined locations.
 const MINING_SPAWN_RATE = 10 #10 #percent chance for a mining point to spawn in predefined locations.
