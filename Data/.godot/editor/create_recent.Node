@@ -1,3 +1,6 @@
+MarginContainer
+Control
+ColorRect
 CanvasLayer
 Node
 AudioStreamPlayer
@@ -9,6 +12,3 @@ AnimationPlayer
 MeshInstance3D
 Node2D
 TileMapLayer
-Label
-Panel
-MarginContainer

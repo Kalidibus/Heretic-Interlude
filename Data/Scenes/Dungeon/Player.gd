@@ -10,6 +10,7 @@ extends Node3D
 @onready var spd: = Globals.WALK_SPEED
 
 var encounterRNG = 0
+var encounter_triggered: bool = false
 var num = RandomNumberGenerator.new()
 var rng
 
@@ -17,6 +18,7 @@ var rng
 func _ready():
 	num.randomize()
 	rng = num.randi_range(20, 100)
+	encounter_triggered = false
 
 #checks for collisions against walls, and play a step side-to-side animation even if you don't move forward.
 func collision_check(direction):
@@ -105,7 +107,8 @@ func tween_rotation(change):
 func encounter_check():
 	encounterRNG = encounterRNG + Globals.ENCOUNTER_RATE
 	
-	if encounterRNG >= rng:
+	if encounter_triggered == false and encounterRNG >= rng:
+		encounter_triggered = true
 		encounterRNG = 0
 		Globals.mappos = position
 		Globals.maprotation = rotation

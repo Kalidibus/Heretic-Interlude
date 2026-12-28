@@ -1,9 +1,8 @@
-res://Scenes/Global System/Globals.gd
-res://Scenes/Battle Scenes/Combat.gd
-res://Scenes/Battle Scenes/Combat.tscn
+res://Scenes/Battle Scenes/UI/PlayerBlock.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
+res://Shaders/AllyHighlight.gdshader
 res://Shaders/Greyscale.gdshader
 res://Shaders/Grayout.gdshader
 res://Scenes/Dungeon/3DShimmer.gdshader
@@ -11,9 +10,6 @@ res://Scenes/Dungeon/MiningPointMaterial.tres
 res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
+res://Scenes/Battle Scenes/Combat.tscn
 res://Scenes/Battle Scenes/UI/CombatGUI.gd
-res://Scenes/Battle Scenes/Entity.gd
-res://Scenes/Battle Scenes/UI/EnemyLabel.tscn
-res://Scenes/Battle Scenes/UI/EnemyBlock.gd
-res://Skills/SkillActions.gd
-res://Scenes/Battle Scenes/UI/TargetButton.gd
+res://Scenes/Battle Scenes/UI/PlayerBlock.gd

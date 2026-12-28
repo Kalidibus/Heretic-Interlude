@@ -304,13 +304,18 @@ size_flags_vertical = 6
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayerGUI" type="HBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer" unique_id=1807665579]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CombatGUI/VBoxContainer" unique_id=1918587770]
+layout_mode = 2
+size_flags_horizontal = 17
+theme_override_constants/margin_right = 200
+
+[node name="PlayerGUI" type="HBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/MarginContainer" unique_id=1807665579]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 180)
+custom_minimum_size = Vector2(0, 320)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 5
-theme_override_constants/separation = 260
+theme_override_constants/separation = 320
 alignment = 1
 
 [node name="CharaSplash" type="Sprite2D" parent="CanvasLayer/CombatGUI" unique_id=37113731]

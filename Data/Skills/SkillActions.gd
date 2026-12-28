@@ -67,7 +67,7 @@ func QueueSingleEnemy(skill_action_id: StringName):
 	mpcost = skillfile.skill_mp_cost  + (skillfile.skill_mp_level_scaling * skill_level) #saves for execute()
 	
 	if skillowner.MPCheck(skillfile) == false: return 
-	else: CombatGUI.StartTargeting(self)
+	else: CombatGUI.StartTargetingEnemy(self)
 
 func QueueSingleAlly(skill_action_id: StringName):
 	skillfile = SkillDict.skills_by_id.get(skill_action_id)
@@ -76,7 +76,7 @@ func QueueSingleAlly(skill_action_id: StringName):
 	mpcost = skillfile.skill_mp_cost  + (skillfile.skill_mp_level_scaling * skill_level) #saves for execute()
 	
 	if skillowner.MPCheck(skillfile) == false: return 
-	else: CombatGUI.AllyTargetList(self)
+	else: CombatGUI.StartTargetingAlly(self)
 
 func DamageSingleEnemy(actionfromqueue:ActionforQueue, damage :int) -> ActionResult:
 	var actionowner :Entity = actionfromqueue.owner

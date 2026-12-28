@@ -1,10 +1,13 @@
 extends Control
 
+const ALLYHIGHLIGHT = preload("res://Shaders/AllyHighlight.gdshader")
+
 var charid
 
 var baseMaxHP
 var baseMaxMP
 var firstpos = false
+
 
 var animated_HP = 0
 var animated_MP = 0
@@ -31,27 +34,30 @@ func SetStats(name, HP,MP,MaxHP,MaxMP):
 	baseMaxHP = MaxHP
 	baseMaxMP = MaxMP
 	
+	var material := ShaderMaterial.new()
+	material.shader = ALLYHIGHLIGHT
+	%Sprite2D.material = material
+	
 func UpdateStats(HP, MP):
 	%HP.text = "HP: " + str(HP) + "/" + str(baseMaxHP)
 	%MP.text = "MP: " + str(MP) + "/" + str(baseMaxMP)
 
-#func SetImage(string):
-	#%BG.set_texture(load(string))
-
 func SwitchRows(row):
+	return
+	
 	if row == Entity.row_line.FRONT:
 		%Vanguardlabel.visible = true
 		%Readguardlabel.visible = false
 		if firstpos != true: 
-			%BG.position = Vector2(0,-150)
+			%Sprite2D.position = Vector2(0,-150)
 			firstpos = true
 		else:
-			%BG.position = %BG.position + Vector2(0,-50)
+			%Sprite2D.position = %Sprite2D.position + Vector2(0,-50)
 	elif row == Entity.row_line.BACK:
 		%Vanguardlabel.visible = false
 		%Readguardlabel.visible = true
 		if firstpos != true: 
-			%BG.position = Vector2(0,-100)
+			%Sprite2D.position = Vector2(0,-100)
 			firstpos = true
 		else:
-			%BG.position = %BG.position + Vector2(0,+50)
+			%Sprite2D.position = %Sprite2D.position + Vector2(0,+50)

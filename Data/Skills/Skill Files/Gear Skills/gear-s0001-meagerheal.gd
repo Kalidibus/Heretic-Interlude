@@ -4,7 +4,7 @@ var skill_action_id: StringName = &"gear-s0001"
 const HEALAMOUNT = 35
 
 func queue():
-	CombatGUI.AllyTargetList(self)
+	QueueSingleAlly(skill_action_id)
 
 func execute(actionfromqueue :ActionforQueue):
 	var file: SkillClass = SkillDict.skills_by_id.get(skill_action_id)

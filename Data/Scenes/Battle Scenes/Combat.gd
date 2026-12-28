@@ -25,7 +25,7 @@ func _ready():
 	
 
 func CreateNodes(party, enemy_array):
-	for n in party:
+	for n in PlayerData.party_order:
 		var node = Entity.new() #JobDict.JobNode(party[n]["job_id"]).duplicate()
 		node.charid = n
 		node.stats = party[n]["stats"]
@@ -102,7 +102,7 @@ func PartyTurnOrder(): #next to fix
 			active_character.Turn()
 			count += 1
 		else:
-			%CombatGUI.Selector(active_char_label.get_node("%BG").global_position)
+			%CombatGUI.Selector(active_char_label.get_node("%Sprite2D").global_position)
 			%CombatGUI.SetCharaSplash(PlayerData.party[active_character.charid]["job_id"])
 			active_character.Turn()
 			%Menu.visible = true
