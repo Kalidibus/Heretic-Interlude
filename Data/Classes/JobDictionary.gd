@@ -1,7 +1,7 @@
 extends Node
 
 var job_dictionary
-enum resources {charname, node, resource, splash, splash_pos, profile, label, skill_tree}
+enum resources {charname, node, resource, splash, splash_pos, profile, label, skill_tree, job_id}
 enum stats {
 	HP = 0,
 	MAXHP = 1,
@@ -42,33 +42,17 @@ const JOBS_DIR := "res://Classes/Job Files"
 
 var jobs_by_id: Dictionary = {}
 
-#func _ready() -> void:
-#	for path in _get_files_recursive(JOBS_DIR):
-#		if path.get_extension() == "tres":
-#			var job := load(path) as JobsClass
-#			jobs_by_id[job.job_id] = job
-#
-#
-#
-#func _get_files_recursive(directory_path: String) -> Array[String]:
-#	var paths: Array[String] = []
-#	var directory := DirAccess.open(directory_path)
-#
-#	for file_name in directory.get_files():
-#		paths.append(directory_path.path_join(file_name))
-#	for subdirectory in directory.get_directories():
-#		paths.append_array(
-#			_get_files_recursive(directory_path.path_join(subdirectory))
-#		)
-#	return paths
-#
-#
-#
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	for path in _get_files_recursive(JOBS_DIR):
+		if path.get_extension() == "tres":
+			var job := load(path) as JobsClass
+			jobs_by_id[job.job_id] = job
+	
+	
 	job_dictionary = {
 		"0" = {resources.charname: "Fortress",
+			resources.job_id: &"j0001",
 			resources.node: $"Fortress",
 			resources.resource: "res://Classes/Fortress/Fortress.tscn",
 			resources.splash: "res://Assets/Classes/Fortress/Fortress-splash.png",
@@ -77,6 +61,7 @@ func _ready() -> void:
 			resources.label: "res://Assets/Classes/Fortress/Fortress-PartyLabel.png",
 			resources.skill_tree: "res://Classes/Fortress/SkillTree-Fortress.tscn"},
 		"1" = {resources.charname: "Fel Mage",
+			resources.job_id: &"j0002",
 			resources.node: $"Fel Mage",
 			resources.resource: "res://Classes/Fel Mage/Fel Mage.tscn",
 			resources.splash: "res://Assets/Classes/Fel Mage/Fel Mage-splash.png",
@@ -85,6 +70,7 @@ func _ready() -> void:
 			resources.label: "res://Assets/Classes/Fel Mage/Fel Mage-PartyLabel.png",
 			resources.skill_tree: "res://Classes/Fel Mage/SkillTree-FelMage.tscn"},
 		"2" = {resources.charname: "Bastard Fist",
+			resources.job_id: &"j0003",
 			resources.node: $"Bastard Fist",
 			resources.resource: "res://Classes/Bastard Fist/Bastard Fist.tscn",
 			resources.splash: "res://Assets/Classes/Bastard Fist/Bastard Fist-splash.png",
@@ -93,6 +79,7 @@ func _ready() -> void:
 			resources.label: "res://Assets/Classes/Bastard Fist/Bastard Fist-PartyLabel.png",
 			resources.skill_tree: "res://Classes/Bastard Fist/SkillTree-BastardFist.tscn"},
 		"3" = {resources.charname: "Strider",
+			resources.job_id: &"j0004",
 			resources.node: $"Shade Hunter",
 			resources.resource: "res://Classes/Shade Hunter/Shade Hunter.tscn",
 			resources.splash: "res://Assets/Classes/Shade Hunter/Shade Hunter-splash.png",
@@ -101,6 +88,7 @@ func _ready() -> void:
 			resources.label: "res://Assets/Classes/Shade Hunter/Shade Hunter-PartyLabel.png",
 			resources.skill_tree: "res://Classes/Shade Hunter/SkillTree-ShadeHunter.tscn"},
 		"4" = {resources.charname: "Redeemer",
+			resources.job_id: &"j0005",
 			resources.node: $"Erde Cleric",
 			resources.resource: "res://Classes/Erde Cleric/Erde Cleric.tscn",
 			resources.splash: "res://Assets/Classes/Erde Cleric/Cleric-splash.png",
@@ -109,6 +97,7 @@ func _ready() -> void:
 			resources.label: "res://Assets/Classes/Erde Cleric/Cleric-PartyLabel.png",
 			resources.skill_tree: "res://Classes/Erde Cleric/SkillTree-ErdeCleric.tscn"},
 		"5" = {resources.charname: "Dancer",
+			resources.job_id: &"j0006",
 			resources.node: $"Dancer",
 			resources.resource: "res://Classes/Dancer/Dancer.tscn",
 			resources.splash: "res://Assets/Classes/Dancer/Dancer-splash.png",
@@ -141,6 +130,18 @@ func _ready() -> void:
 
 }
 
+func _get_files_recursive(directory_path: String) -> Array[String]:
+	var paths: Array[String] = []
+	var directory := DirAccess.open(directory_path)
+
+	for file_name in directory.get_files():
+		paths.append(directory_path.path_join(file_name))
+	for subdirectory in directory.get_directories():
+		paths.append_array(
+			_get_files_recursive(directory_path.path_join(subdirectory))
+		)
+	return paths
+	
 func Stats(jobid):
 	return job_dictionary[str(jobid)][resources.node].starting_stats
 
@@ -186,8 +187,11 @@ func JobNode(jobid):
 	return job_dictionary[str(jobid)][resources.node]
 
 func JobSplash(jobid):
-	return job_dictionary[str(jobid)][resources.splash]
-
+	return jobs_by_id.get(jobid).job_splash_image
+	
+func JobTranslate(old_style_jobid) -> StringName:
+	return jobs_by_id.get(job_dictionary[str(old_style_jobid)][resources.job_id]).job_id
+	
 func JobLabel(jobid):
 	return job_dictionary[str(jobid)][resources.label]
 

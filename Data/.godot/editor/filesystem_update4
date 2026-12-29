@@ -1,4 +1,4 @@
-res://Scenes/Battle Scenes/UI/PlayerBlock.tscn
+res://Scenes/Battle Scenes/Combat.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -10,6 +10,13 @@ res://Scenes/Dungeon/MiningPointMaterial.tres
 res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Scenes/Battle Scenes/Combat.tscn
+res://Classes/JobDictionary.gd
 res://Scenes/Battle Scenes/UI/CombatGUI.gd
-res://Scenes/Battle Scenes/UI/PlayerBlock.gd
+res://Scenes/Battle Scenes/UI/PlayerBlock.tscn
+res://Classes/Jobs.gd
+res://Classes/Job Files/j0005-cleric.tres
+res://Scenes/Guild/CharacterCreate.gd
+res://Classes/Job Files/j0003-bastardfist.tres
+res://Classes/Job Files/j0001-fortress.tres
+res://Classes/Job Files/j0002-felmage.tres
+res://Classes/Job Files/j0004-shadehunter.tres

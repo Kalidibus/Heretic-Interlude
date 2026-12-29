@@ -228,6 +228,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
@@ -243,6 +245,7 @@ layout_mode = 2
 [node name="CenterContainer" type="MarginContainer" parent="CanvasLayer/CombatGUI/VBoxContainer" unique_id=1018534256]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/margin_top = 240
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer" unique_id=1336774770]
 layout_mode = 2
@@ -300,22 +303,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
 
-[node name="Container" type="Container" parent="CanvasLayer/CombatGUI/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1732624766]
-layout_mode = 2
-size_flags_horizontal = 3
-
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/CombatGUI/VBoxContainer" unique_id=1918587770]
 layout_mode = 2
-size_flags_horizontal = 17
-theme_override_constants/margin_right = 200
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_constants/margin_top = 40
 
 [node name="PlayerGUI" type="HBoxContainer" parent="CanvasLayer/CombatGUI/VBoxContainer/MarginContainer" unique_id=1807665579]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 320)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 5
-theme_override_constants/separation = 320
+offset_transform_enabled = true
 alignment = 1
 
 [node name="CharaSplash" type="Sprite2D" parent="CanvasLayer/CombatGUI" unique_id=37113731]

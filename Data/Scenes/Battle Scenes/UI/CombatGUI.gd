@@ -7,10 +7,11 @@ const BACK_ROW_TARGETOR_ADJUSTMENT: float = -100
 const camera_target_zoom_amount = Vector2(1.05, 1.05) #lower number is less zoom effect when targetting
 const CAMERA_MOVE_SPEED = 0.3 #lower is faster
 
-
 enum states {PLAYER_SELECTION = 0, ENEMY_SELECTION = 1, TARGETTING_ALLY = 2, TARGETTING_ENEMY = 3, PLAYING_TURN = 4, START = 5}
 
 var state : states = states.START
+var selector_tween: Tween
+var selector_generation := 0
 
 # Get blocks ready to be generated for the UI
 @onready var enemylabels = preload("res://Scenes/Battle Scenes/UI/EnemyLabel.tscn")
@@ -19,11 +20,9 @@ var state : states = states.START
 @onready var secondmenu = %SecondMenu
 @onready var Combat = $/root/Combat
 
-
 @export var normal_colour: Color
 @export var damage_colour: Color
 @export var dead_colour: Color
-
 
 var lastpushed = "Attack"
 var lastfocused : Node = null
@@ -33,7 +32,7 @@ var camera_original_pos
 var camera_original_zoom
 var target_outline_colour  = Color(1.0, 0.1, 0.1, 0.5)
 var target_ally_outline_colour  = Color(0.0, 0.628, 0.792, 1.0)
-#signal skillpress
+
 signal children_deleted
 signal turn_selected
 
@@ -65,7 +64,6 @@ func StartTargetingAlly(function : SkillActions):
 	StartTargeting(function)
 	
 func StartTargeting(function : SkillActions):
-	print(%Party.get_children())
 	lastfocused = get_viewport().gui_get_focus_owner()
 	
 	for n in %Menu.get_children():
@@ -163,23 +161,6 @@ func MoveCamera(target: Entity):
 		else:
 			target_sprite.material.set_shader_parameter("outline_color", target_ally_outline_colour)
 
-	if target.row == Entity.row_line.BACK:
-		target_offset += Vector2(0, BACK_ROW_TARGETOR_ADJUSTMENT)
-	
-
-	
-func Targetor(target_pos : Vector2):
-	%Targetor.position = target_pos #+ Vector2(120, -85)
-	%Targetor.visible = true
-	#if targetor_tween and targetor_tween.is_running():
-	#    targetor_tween.kill()
-#
-	#targetor_tween = create_tween().set_loops()
-	#targetor_tween.tween_property(
-	#    %Targetor, "position", targetor_base_position + Vector2(0, -10), 0.5
-	#)
-	#targetor_tween.tween_property(%Targetor, "position", targetor_base_position, 0.5)
-
 func RestoreCamera():
 	var camera: Camera2D = Globals.camera
 	%Targetor.visible = false
@@ -206,12 +187,19 @@ func CreatePartyLabels(party):
 		guy["combatlabel"] = pbox
 		#Update Stats on the Label
 		pbox.SetStats(guy["name"], stat[Entity.stat.HP], stat[Entity.stat.MP], stat[Entity.stat.MAXHP], stat[Entity.stat.MAXMP])
-		pbox.scale = Vector2(0.5,0.5)
+
 		#Set the Label Image
-		#pbox.get_node("%Sprite2D").texture = load(JobDict.JobLabel(party[n]["job_id"]))
+		var image = pbox.get_node("%CharacterArt")
+		var jobid_newstyle = JobDict.JobTranslate(party[n]["job_id"])
+		print(image)
+		image.texture = JobDict.jobs_by_id.get(jobid_newstyle).job_splash_image
+		image.offset_transform_position = JobDict.jobs_by_id.get(jobid_newstyle).battle_splash_position
+		image.offset_transform_scale = JobDict.jobs_by_id.get(jobid_newstyle).battle_splash_scale
+		
 		%PlayerGUI.add_child(pbox)
 		#Confirm label placement is correct based on Row setting.
-		pbox.SwitchRows(party[n]["row"])
+		if party[n]["row"] == Entity.row_line.FRONT:
+			pbox.SwitchRows(party[n]["row"])
 		pbox.charid = n
 
 func CreateEnemyLabel(enemy_node:Monster):
@@ -229,25 +217,6 @@ func CreateEnemyLabel(enemy_node:Monster):
 	Combat.get_node("%EnemyGUI").add_child(ebox)
 	await ebox.SetStats(monname, hp, mp, hpmax, mpmax, row, image, enemy_node.monsterfile)
 	return ebox
-#
-#func AllyTargetList(function):
-#	ClearSecondMenu()
-#	var active_character = Combat.active_character
-#	
-#	for ally in PlayerData.party_order: 
-#		for n in %Party.get_children():
-#			if ally == n.charid:
-#				var button = TargetButton.new()
-#				button.text = n.charname
-#				button.target = n
-#				button.connect("pressed",Callable(self,"QueueAction").bind(active_character, function, n))
-#				secondmenu.add_child(button)
-#	
-#	var label = Label.new()
-#	label.text = "ALLY TARGET"
-#	secondmenu.add_child(label)
-#	secondmenu.move_child(label, 0)
-#	if secondmenu.get_child_count() > 1: secondmenu.get_child(1).grab_focus()
 
 func UpdateStats(target, HP, MP):
 	if not target.enemy: target.combatlabel.UpdateStats(HP, MP)
@@ -311,7 +280,7 @@ func _on_Items_pressed():
 		secondmenu.add_child(itemnode)
 		itemnode.SetSkill(item)
 		item_skill_action.CombatGUI = %CombatGUI
-		itemnode.get_child(0).pressed.connect(item_skill_action.queue.bind()) #RESUME HERE WHEN BACK
+		itemnode.get_child(0).pressed.connect(item_skill_action.queue.bind()) 
 		emptycheck += 1
 	
 		var label = Label.new()
@@ -353,11 +322,13 @@ func _on_Switch_pressed(): #needs to be fixed for new card style config
 	var active_character = Combat.active_character
 	active_character.SwitchRows()
 	active_character.combatlabel.SwitchRows(active_character.row)
+	Selector(active_character.combatlabel.get_node("%Sprite2D").global_position)
 
 func SetCharaSplash(jobid):
 	
 	await get_tree().create_timer(0.2).timeout
-	$CharaSplash.set_texture(load(JobDict.JobSplash(jobid)))
+	var new_jobid = JobDict.JobTranslate(jobid)
+	$CharaSplash.set_texture(JobDict.JobSplash(new_jobid))
 	create_tween().tween_property($CharaSplash, "position", JobDict.JobSplashPOS(jobid), 0.2)
 	$CharaSplash.visible = true
 
@@ -423,23 +394,38 @@ func QueueAction(active_character: Entity, action_string: SkillActions, target =
 	%ActionQueue.queuedactions.append(action)
 	emit_signal("turn_selected")
 
-func Selector(pos):
-	var ac = Combat.active_character
-	var selector_offet = Vector2(0, -250)
-#	var tween
-	
-	#if tween != null: tween.kill()
-	
-	%Selector.position = pos + selector_offet
-	%Selector.visible = true
+func _move_selector_to(target: Vector2) -> void:
+	if selector_tween and selector_tween.is_running():
+		selector_tween.kill()
+	selector_tween = create_tween()
+	selector_tween.tween_property(%Selector, "position", target, 0.8)
 
-	while ac == Combat.active_character:
-		create_tween().tween_property(%Selector, "position",pos + selector_offet, 0.5)# + Vector2(120, -95), 0.5)
+
+func Selector(pos: Vector2) -> void:
+	selector_generation += 1
+	var generation = selector_generation
+	var ac = Combat.active_character
+
+	if selector_tween and selector_tween.is_running():
+		selector_tween.kill()
+
+	var offset = pos + Vector2(140, -100)
+	if ac.row == Entity.row_line.BACK:
+		offset = pos + Vector2(140, -50)
+
+	%Selector.visible = true
+	%Selector.position = offset
+
+	while generation == selector_generation and ac == Combat.active_character:
+		_move_selector_to(offset + Vector2(0, -20))
 		await get_tree().create_timer(0.5).timeout
 
-		if ac == Combat.active_character:
-			create_tween().tween_property(%Selector, "position",pos + selector_offet, 0.5)# + Vector2(120, -85), 0.5)
-			await get_tree().create_timer(0.5).timeout
+
+		if generation != selector_generation or ac != Combat.active_character:
+			break
+
+		_move_selector_to(offset)
+		await get_tree().create_timer(0.5).timeout
 
 func DeadLabel(target):
 	target["combatlabel"].set_modulate(dead_colour)

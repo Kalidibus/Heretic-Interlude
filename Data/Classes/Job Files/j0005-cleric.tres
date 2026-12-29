@@ -14,6 +14,8 @@ The party can safely soak massive damage with minimal fear while a Redeemer is p
 
 Their high focus on healing leaves them unable to contribute much to offense."
 job_splash_image = ExtResource("2_seuw3")
+battle_splash_position = Vector2(-405.065, -361.685)
+battle_splash_scale = Vector2(0.575, 0.575)
 job_skill_tree = ExtResource("1_gowij")
 stat_scaling = Dictionary[int, int]({
 0: 4,

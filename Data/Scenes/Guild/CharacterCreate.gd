@@ -109,7 +109,8 @@ func CharaDetails(user_selected_job: int) -> void:
 	#the value of "index" is the same as the job IDs defined in the job dictionary. This function compares against that for what it needs.
 	
 	#Set the splash image.
-	%CharaSplash.set_texture(load(JobDict.JobSplash(user_selected_job)))
+	var new_jobid = JobDict.JobTranslate(user_selected_job)
+	%CharaSplash.set_texture(JobDict.JobSplash(new_jobid))
 	
 	# Get the starting stats once and use them for the display.
 	var stats = JobDict.Starting_Stats(user_selected_job)

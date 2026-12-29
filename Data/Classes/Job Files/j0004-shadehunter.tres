@@ -14,6 +14,8 @@ The Strider vocation is an excellent addition to parties that need debuffing cap
 
 The Strider is less effective against units resistant to Burn or Poison."
 job_splash_image = ExtResource("2_xaosl")
+battle_splash_position = Vector2(-424.8, -635.03)
+battle_splash_scale = Vector2(0.535, 0.535)
 job_skill_tree = ExtResource("1_33ntx")
 stat_scaling = Dictionary[int, int]({
 0: 4,

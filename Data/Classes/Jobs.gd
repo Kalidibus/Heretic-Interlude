@@ -11,6 +11,8 @@ extends Resource
 
 @export_group("Assets")
 @export var job_splash_image: Texture2D
+@export var battle_splash_position: Vector2
+@export var battle_splash_scale: Vector2
 #@export var job_profile_image: Texture2D
 #@export var job_label_image: Texture2D
 @export var job_skill_tree: PackedScene

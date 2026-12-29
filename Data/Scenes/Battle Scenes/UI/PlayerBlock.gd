@@ -6,7 +6,7 @@ var charid
 
 var baseMaxHP
 var baseMaxMP
-var firstpos = false
+var firstround = true
 
 
 var animated_HP = 0
@@ -43,21 +43,11 @@ func UpdateStats(HP, MP):
 	%MP.text = "MP: " + str(MP) + "/" + str(baseMaxMP)
 
 func SwitchRows(row):
-	return
-	
 	if row == Entity.row_line.FRONT:
-		%Vanguardlabel.visible = true
-		%Readguardlabel.visible = false
-		if firstpos != true: 
-			%Sprite2D.position = Vector2(0,-150)
-			firstpos = true
-		else:
-			%Sprite2D.position = %Sprite2D.position + Vector2(0,-50)
+		offset_transform_position = Vector2(0,-50)
+		%VANLabel.visible = true
+		%REARLabel.visible = false
 	elif row == Entity.row_line.BACK:
-		%Vanguardlabel.visible = false
-		%Readguardlabel.visible = true
-		if firstpos != true: 
-			%Sprite2D.position = Vector2(0,-100)
-			firstpos = true
-		else:
-			%Sprite2D.position = %Sprite2D.position + Vector2(0,+50)
+		offset_transform_position = Vector2(0,0)
+		%VANLabel.visible = false
+		%REARLabel.visible = true

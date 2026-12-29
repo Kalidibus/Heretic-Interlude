@@ -14,6 +14,8 @@ The Fortress vocation excels at defending the party from physical attacks. Takin
 
 While the Fortresses' shields can protect against magic attacks to some degree, they are not as well suited for foes that deal elemental damage."
 job_splash_image = ExtResource("4_g2osc")
+battle_splash_position = Vector2(-405.065, -361.685)
+battle_splash_scale = Vector2(0.575, 0.575)
 job_skill_tree = ExtResource("3_vipt3")
 stat_scaling = Dictionary[int, int]({
 0: 5,
