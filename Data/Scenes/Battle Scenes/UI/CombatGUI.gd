@@ -141,7 +141,7 @@ func ConfirmTarget():
 func ReturnTarget() -> Node:
 	if state == states.TARGETTING_ENEMY:
 		if %Enemies.get_child(camera_target).dead == true:
-			camera_target += 1
+			TargettoRight()
 		return %Enemies.get_child(camera_target)
 	elif state == states.TARGETTING_ALLY:
 		return %Party.get_child(camera_target)
@@ -162,7 +162,7 @@ func MoveCamera(target: Entity):
 	if state == states.TARGETTING_ENEMY:
 		tween.tween_property(camera, "offset", target_offset, CAMERA_MOVE_SPEED)
 		tween.tween_property(camera, "zoom", camera_target_zoom_amount, CAMERA_MOVE_SPEED)
-
+	
 	#Add a red highlight when enemy selected
 	for n in %Enemies.get_children():
 		if n != target:
@@ -356,7 +356,8 @@ func AttackFocus():
 	%Attack.grab_focus()
 
 func TakeDamageGUI(target):
-	if target.enemy == false:Globals.camera.shake(160)
+	if target.enemy == false:
+		Globals.camera.shake(160)
 	
 	var count = 2
 	while count > 0:
@@ -368,7 +369,7 @@ func TakeDamageGUI(target):
 			await get_tree().create_timer(0.1).timeout
 		count -= 1
 	if target.stats[Entity.stat.HP] == 0: DeadLabel(target)
-
+	
 	
 func StatusLabels(target):
 	var count = 0
