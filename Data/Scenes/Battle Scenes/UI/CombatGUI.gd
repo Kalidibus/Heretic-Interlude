@@ -78,28 +78,40 @@ func StartTargeting(function : SkillActions):
 	MoveCamera(target)
 	
 func TargettoLeft():
-	if camera_target > 0:
+	if camera_target <= 0:
+		return
+
+	if state == states.TARGETTING_ENEMY:
+		var index = camera_target - 1
+		while index >= 0:
+			var enemy = %Enemies.get_child(index)
+			if not enemy.dead:
+				camera_target = index
+				MoveCamera(enemy)
+				return
+			index -= 1
+		return # No living enemy to the left.
+
+	if state == states.TARGETTING_ALLY:
 		camera_target -= 1
-		var target
-		if state == states.TARGETTING_ENEMY:
-			target = %Enemies.get_child(camera_target)
-		if state == states.TARGETTING_ALLY:
-			target = %Party.get_child(camera_target)
-		MoveCamera(target)
+		MoveCamera(%Party.get_child(camera_target))
 
 func TargettoRight():
-	var target
 	if state == states.TARGETTING_ENEMY:
-		if camera_target < %Enemies.get_child_count() -1:
-			camera_target += 1
-			target = %Enemies.get_child(camera_target)
-			MoveCamera(target)
+		var index = camera_target + 1
+		while index < %Enemies.get_child_count():
+			var enemy = %Enemies.get_child(index)
+			if not enemy.dead:
+				camera_target = index
+				MoveCamera(enemy)
+				return
+			index += 1
+		return # No living enemy to the right.
+
 	if state == states.TARGETTING_ALLY:
-		if camera_target < %Party.get_child_count() -1:
+		if camera_target < %Party.get_child_count() - 1:
 			camera_target += 1
-			target = %Party.get_child(camera_target)
-			print(camera_target)
-			MoveCamera(target)
+			MoveCamera(%Party.get_child(camera_target))
 
 func CancelTargeting():
 	state = states.START
@@ -128,6 +140,8 @@ func ConfirmTarget():
 	
 func ReturnTarget() -> Node:
 	if state == states.TARGETTING_ENEMY:
+		if %Enemies.get_child(camera_target).dead == true:
+			camera_target += 1
 		return %Enemies.get_child(camera_target)
 	elif state == states.TARGETTING_ALLY:
 		return %Party.get_child(camera_target)
@@ -135,6 +149,7 @@ func ReturnTarget() -> Node:
 		return null
 
 func MoveCamera(target: Entity):
+
 	var target_sprite = target.combatlabel.get_node("Sprite2D")
 	var camera: Camera2D = Globals.camera
 	var focus_point: Vector2 = target_sprite.global_position

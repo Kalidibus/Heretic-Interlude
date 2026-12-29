@@ -343,6 +343,7 @@ func dies():
 		await combatlabel.dissolve()
 		combatlabel.visible = false
 
+
 	else:
 		dead = true
 		status = []
