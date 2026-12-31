@@ -69,8 +69,10 @@ func BonusLoot() -> Dictionary:
 
 	for option: StringName in options:
 		if rng <= loot_table[option].y:
-			CharacterChanges.AddtoInventory(option, int(loot_table[option].x))
-			bonusloot[option] = loot_table[option].x
+			var inventoryitem = ItemDict.RollWeapon(option)
+			
+			CharacterChanges.AddtoInventory(inventoryitem, int(loot_table[option].x))
+			bonusloot[inventoryitem] = loot_table[option].x
 			break
 
 	return bonusloot
@@ -88,8 +90,15 @@ func ChestLoot() -> Dictionary:
 
 	for option: StringName in options:
 		if rng <= loot_table[option].y:
-			CharacterChanges.AddtoInventory(option, int(loot_table[option].x))
-			loot[option] = loot_table[option].x
+			var item
+			
+			if ItemDict.items_by_id.get(option).item_type == ItemClass.type.weapon:
+				item = ItemDict.RollWeapon(option)
+			else:
+				item = option
+
+			CharacterChanges.AddtoInventory(item, int(loot_table[option].x))
+			loot[item] = loot_table[option].x
 			break
 
 	return loot
@@ -103,7 +112,7 @@ func MiningLoot() -> Dictionary:
 	)
 
 	var loot: Dictionary = {}
-	
+
 	for n in Globals.RNG_range(1, Globals.MINING_ROLLS):
 		var rng = Globals.RNG()
 		for option: StringName in options:

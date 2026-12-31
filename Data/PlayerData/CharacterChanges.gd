@@ -6,9 +6,14 @@ func _ready() -> void:
 #Function receives the ID of character who's equipping an item, the slot, and the item ID.
 #Equips it and moves anything already in the slot to inventory space.
 #location is not the slot, it's roster / party
-func add_equipment(charid, add_eqp :StringName, location) -> void:
+func add_equipment(charid, add_eqp, location) -> void:
 	var character = PlayerData.get(location)[str(charid)]
-	var equipment_file = ItemDict.items_by_id.get(add_eqp)
+	var equipment_file: ItemClass 
+	
+	if add_eqp is Weapon:
+		equipment_file = ItemDict.items_by_id.get(add_eqp.item_id)
+	else:
+		equipment_file = ItemDict.items_by_id.get(add_eqp)
 	
 	if character["equipment"].get(equipment_file.item_slot) != null:
 		await remove_equipment(charid, character["equipment"].get(equipment_file.item_slot), location)
@@ -16,7 +21,7 @@ func add_equipment(charid, add_eqp :StringName, location) -> void:
 	RemovefromInventory(add_eqp, 1)
 	
 	#apply stat bonuses from gear to character in the party. 
-	if equipment_file.item_type == ItemClass.type.weapon:
+	if add_eqp is Weapon:
 		var stats: Dictionary[Entity.stat, int] = ItemDict.ReturnWeaponStatDict(add_eqp)
 		for i in stats:
 			character["stats"][i] += stats[i]
@@ -26,19 +31,28 @@ func add_equipment(charid, add_eqp :StringName, location) -> void:
 			character["stats"][n] += gear_stats[n]
 
 	#apply gear skills to character in the party.
-	var gear_skills: Dictionary = ItemDict.items_by_id.get(add_eqp).granted_ability_ids
+	var gear_skills: Dictionary
+	if add_eqp is Weapon:
+		gear_skills = ItemDict.items_by_id.get(add_eqp.item_id).granted_ability_ids
+	else:
+		gear_skills = ItemDict.items_by_id.get(add_eqp).granted_ability_ids
 	for skill_id in gear_skills:
 		await LearnSkill(character, skill_id, gear_skills[skill_id])
 
 func remove_equipment(charid, remove_eqp, location) -> void:
 	var character = PlayerData.get(location)[str(charid)]
-	var equipment_file = ItemDict.items_by_id.get(remove_eqp)
+	var equipment_file: ItemClass 
 	
-	character["equipment"].erase(ItemDict.items_by_id.get(remove_eqp).item_slot)
+	if remove_eqp is Weapon:
+		equipment_file = ItemDict.items_by_id.get(remove_eqp.item_id)
+	else:
+		equipment_file = ItemDict.items_by_id.get(remove_eqp)
+	
+	character["equipment"].erase(equipment_file.item_slot)
 	AddtoInventory(remove_eqp, 1)
 	
 	#remove stat bonuses from gear to character in the party. 
-	if equipment_file.item_type == ItemClass.type.weapon:
+	if remove_eqp is Weapon:
 		var stats: Dictionary[Entity.stat, int] = ItemDict.ReturnWeaponStatDict(remove_eqp)
 		for i in stats:
 			character["stats"][i] -= stats[i]
@@ -47,17 +61,21 @@ func remove_equipment(charid, remove_eqp, location) -> void:
 		for n in gear_stats:
 			character["stats"][n] -= gear_stats[n]
 	
-	var gear_skills: Dictionary = ItemDict.items_by_id.get(remove_eqp).granted_ability_ids
+	var gear_skills: Dictionary
+	if remove_eqp is Weapon:
+		gear_skills = ItemDict.items_by_id.get(remove_eqp.item_id).granted_ability_ids
+	else:
+		gear_skills = ItemDict.items_by_id.get(remove_eqp).granted_ability_ids
 	for n in gear_skills:
-		await RemoveSkill(character["char_id"], n, gear_skills[n])
+		RemoveSkill(character["char_id"], n, gear_skills[n])
 
-func AddtoInventory(item: StringName , qty: int) -> void:
+func AddtoInventory(item, qty: int) -> void:
 	if not PlayerData.inventory.has(item):
 		PlayerData.inventory[item] = qty
 	else:
 		PlayerData.inventory[item] += qty
 
-func RemovefromInventory(item: StringName , qty: int):
+func RemovefromInventory(item, qty: int):
 		if PlayerData.inventory.has(item):
 			PlayerData.inventory[item] = max(0, PlayerData.inventory[item] - qty)
 			if PlayerData.inventory[item] == 0:
@@ -77,7 +95,6 @@ func LoseXP(charid, xp):
 func LevelUpCheck(charid):
 	var xp = PlayerData.party[charid]["xp"]
 	var xpneeded = PlayerData.party[charid]["xpneeded"]
-	var level = PlayerData.party[charid]["level"]
 
 	if xp >= xpneeded:
 		LevelUp(charid)

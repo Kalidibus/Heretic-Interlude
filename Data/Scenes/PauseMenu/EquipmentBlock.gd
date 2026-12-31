@@ -2,7 +2,7 @@ extends MarginContainer
 
 var node_item
 var slot 
-var matching_items: Array[ItemClass] = []
+var matching_items: Array = []
 var charid
 
 signal equipment_changed
@@ -12,7 +12,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-func SetSkill(item : ItemClass, blank_slot : String = "BLANK"):
+func SetSkill(item, blank_slot : String = "BLANK"):
 	if item == null:
 		match blank_slot:
 			&"WEP1":
@@ -32,20 +32,30 @@ func SetSkill(item : ItemClass, blank_slot : String = "BLANK"):
 		%item_rarity.text = " - "
 		%item_description.text = " - "
 	else:
-		slot = item.item_slot
-	
-		%item_slot.text = str(ItemClass.slot.find_key(item.item_slot)).capitalize().replace("_", " ")
-		%item_name.text = item.item_name
-		%item_stats.text = format_stat_modifiers(item)
-		%item_rarity.text = str(ItemClass.rarity.find_key(item.item_rarity))
-		%item_description.text = item.description
+		if item is Weapon:
+			var itemfile = ItemDict.items_by_id.get(item.item_id)
+			slot = itemfile.item_slot
+			%item_slot.text = str(ItemClass.slot.find_key(itemfile.item_slot)).capitalize().replace("_", " ")
+			%item_name.text = item.item_name
+			%item_stats.text = format_stat_modifiers(item)
+			%item_rarity.text = str(ItemClass.rarity.find_key(itemfile.item_rarity))
+			%item_description.text = itemfile.description
+			
+		else:
+			slot = item.item_slot
+		
+			%item_slot.text = str(ItemClass.slot.find_key(item.item_slot)).capitalize().replace("_", " ")
+			%item_name.text = item.item_name
+			%item_stats.text = format_stat_modifiers(item)
+			%item_rarity.text = str(ItemClass.rarity.find_key(item.item_rarity))
+			%item_description.text = item.description
 
 
-func format_stat_modifiers(item: ItemClass) -> String:
+func format_stat_modifiers(item) -> String:
 	var parts: Array[String] = []
 	var stats
-	if item.item_type == ItemClass.type.weapon:
-		stats = ItemDict.ReturnWeaponStatDict(item.item_id)
+	if item is Weapon:
+		stats = ItemDict.ReturnWeaponStatDict(item)
 	else: 
 		stats = item.stat_modifiers
 	if stats.is_empty(): return "None"
@@ -68,14 +78,24 @@ func _on_eqp_button_pressed() -> void:
 	matching_items.clear()
 
 	for item in PlayerData.inventory:
-	
+		var file
+		if item is StringName:
+			file = ItemDict.items_by_id.get(item)
+			if file.item_slot != slot:
+				continue
+			var index := matching_items.size()
+			matching_items.append(file)
+			
+			item_popup.add_item(file.item_name, index)
+		if item is Weapon:
+			file = item
+			if slot != ItemClass.slot.main_hand:
+				continue
 
-		if ItemDict.items_by_id.get(item).item_slot != slot:
-			continue
-		var index := matching_items.size()
-		matching_items.append(ItemDict.items_by_id.get(item))
+			var index := matching_items.size()
+			matching_items.append(file)
 
-		item_popup.add_item(ItemDict.items_by_id.get(item).item_name, index)
+			item_popup.add_item(file.item_name, index)
 
 	if matching_items.is_empty():
 		item_popup.add_item("No other items to equip...", 0)
@@ -88,7 +108,7 @@ func _on_eqp_button_pressed() -> void:
 
 
 func _on_popup_menu_id_pressed(item_id: int) -> void:
-	var item: ItemClass = matching_items[item_id]
+	var item = matching_items[item_id]
 	CharacterChanges.add_equipment(charid, item.item_id, "party")
 	SetSkill(item)
 	equipment_changed.emit()

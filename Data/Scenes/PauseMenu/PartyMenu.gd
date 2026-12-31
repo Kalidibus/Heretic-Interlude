@@ -144,32 +144,41 @@ func FillCharInfo_Equip(current_char):
 	
 	
 	var equipment = PlayerData.GetEquipment(current_char)
-	
+
 	for n : int in equipment:
-		var item : ItemClass = ItemDict.items_by_id.get(equipment[n])
+		var item 
+		if equipment[n] is StringName:
+			item = ItemDict.items_by_id.get(equipment[n])
+		elif equipment[n] is Weapon:
+			item = equipment[n]
+
 		var equipnode = equip_node.instantiate()
 
 		equipnode.SetSkill(item)
 		equipnode.charid = current_char
 		equipnode.equipment_changed.connect(_on_equipment_changed)
 		
-		match item.item_slot:
-			ItemClass.slot.main_hand:
-				equipment_to_fill.erase(&"WEP1")
-				weapon_holder_node.add_child(equipnode)
-			ItemClass.slot.off_hand:
-				equipment_to_fill.erase(&"WEP2")
-				weapon_holder_node.add_child(equipnode)
-			ItemClass.slot.head:
-				equipment_to_fill.erase(&"HEAD")
-				armour_holder_node.add_child(equipnode)
-			ItemClass.slot.body:
-				equipment_to_fill.erase(&"BODY")
-				armour_holder_node.add_child(equipnode)
-			ItemClass.slot.footwear:
-				equipment_to_fill.erase(&"SHOES")
-				armour_holder_node.add_child(equipnode)
-			_: pass
+		if item == null: ## REALLY BAD FIX _ FIX LATER
+			equipment_to_fill.erase(&"WEP1")
+			weapon_holder_node.add_child(equipnode)
+		else:
+			match item.item_slot:
+				ItemClass.slot.main_hand:
+					equipment_to_fill.erase(&"WEP1")
+					weapon_holder_node.add_child(equipnode)
+				ItemClass.slot.off_hand:
+					equipment_to_fill.erase(&"WEP2")
+					weapon_holder_node.add_child(equipnode)
+				ItemClass.slot.head:
+					equipment_to_fill.erase(&"HEAD")
+					armour_holder_node.add_child(equipnode)
+				ItemClass.slot.body:
+					equipment_to_fill.erase(&"BODY")
+					armour_holder_node.add_child(equipnode)
+				ItemClass.slot.footwear:
+					equipment_to_fill.erase(&"SHOES")
+					armour_holder_node.add_child(equipnode)
+				_: pass
 				
 	for remaining_slots :StringName in equipment_to_fill:
 		var equipnode = equip_node.instantiate()

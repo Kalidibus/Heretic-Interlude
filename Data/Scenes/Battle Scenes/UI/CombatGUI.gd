@@ -206,7 +206,7 @@ func CreatePartyLabels(party):
 		#Set the Label Image
 		var image = pbox.get_node("%CharacterArt")
 		var jobid_newstyle = JobDict.JobTranslate(party[n]["job_id"])
-		print(image)
+
 		image.texture = JobDict.jobs_by_id.get(jobid_newstyle).job_splash_image
 		image.offset_transform_position = JobDict.jobs_by_id.get(jobid_newstyle).battle_splash_position
 		image.offset_transform_scale = JobDict.jobs_by_id.get(jobid_newstyle).battle_splash_scale

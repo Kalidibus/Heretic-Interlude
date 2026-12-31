@@ -19,12 +19,10 @@ func FillWeaponTypes():
 
 
 
-	for item_id: StringName in PlayerData.inventory:
-		var item: ItemClass = ItemDict.get_item(item_id)
-		if item != null \
-		and item.item_type == ItemClass.type.weapon \
-		and not weapon_subtypes.has(item.item_subtype):
-			weapon_subtypes.append(item.item_subtype)
+	for item in PlayerData.inventory:
+		if item is Weapon:
+			if not weapon_subtypes.has(item.weapontype):
+				weapon_subtypes.append(item.weapontype)
 
 	weapon_subtypes.sort_custom(func(a: int, b: int) -> bool:
 		var name_a := str(ItemClass.subtype.find_key(a))
@@ -54,14 +52,17 @@ func FillItems(subtype):
 	var count = 0
 	
 	for item in PlayerData.inventory:
-		var n = ItemDict.get_item(item)
+		if item is Weapon:
+			pass
+		else:
+			var n = ItemDict.items_by_id.get(item)
 
-		if n.item_subtype == subtype:
-			%Items.add_child(itemblock.instantiate())
-			%Items.get_child(count).get_node("%Name").text = n.item_name
-			%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
-			%Items.get_child(count).get_node("%Description").text = n.description
-			count += 1
+			if n.item_subtype == subtype:
+				%Items.add_child(itemblock.instantiate())
+				%Items.get_child(count).get_node("%Name").text = n.item_name
+				%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
+				%Items.get_child(count).get_node("%Description").text = n.description
+				count += 1
 	if count == 0:
 		label = Label.new()
 		$VBoxContainer.add_child(label)
@@ -72,13 +73,11 @@ func FillWeapons():
 	var count = 0
 	
 	for item in PlayerData.inventory:
-		var n = ItemDict.get_item(item)
-
-		if n.item_type == ItemClass.type.weapon:
+		if item is Weapon:
 			%Items.add_child(itemblock.instantiate())
-			%Items.get_child(count).get_node("%Name").text = n.item_name
+			%Items.get_child(count).get_node("%Name").text = item.item_name
 			%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
-			%Items.get_child(count).get_node("%Description").text = n.description
+			%Items.get_child(count).get_node("%Description").text = ItemDict.items_by_id.get(item.item_id).description
 			count += 1
 	if count == 0:
 		label = Label.new()

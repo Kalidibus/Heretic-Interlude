@@ -7,8 +7,8 @@
 script = ExtResource("2_3uyd6")
 item_id = &"w0003a"
 item_slot = 3
-item_name = "Simple Blade"
-description = "A blade forged using materials around Fundament. Simple and effective."
+item_name = "Simple"
+description = "Forged using materials around Fundament. Simple and effective."
 sell_value = 10
 total_weapon_damage = 6
 weapon_stat_spread = Array[int]([4, 6])

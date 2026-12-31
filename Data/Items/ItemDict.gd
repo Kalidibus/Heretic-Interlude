@@ -50,26 +50,25 @@ func get_item_name(id: StringName) -> ItemClass:
 	return items_by_id.get(id).item_name
 
 
-func RollWeapon(id: StringName) -> InventoryItem:
-	if items_by_id.get(id).type == ItemClass.type.weapon:
-		var new_wep = InventoryItem.new()
-		var rng = weapon_subtype_dictionary.keys().pick_random()
-		var subtype_name := String(ItemClass.subtype.find_key(rng)).replace("_", " ").capitalize()
-		
-		new_wep.item_name = items_by_id.get(id).item_name + " " + subtype_name
-		new_wep.item_id = id
-		new_wep.weapontype = rng
-		new_wep.stats = weapon_subtype_dictionary[rng]
-		
-		return new_wep
-	else:
-		var item = InventoryItem.new()
-		item.item_id = id
-		return item
+func RollWeapon(id: StringName) -> Weapon:
+	var new_wep = Weapon.new()
+	var rng = weapon_subtype_dictionary.keys().pick_random()
+	var subtype_name := String(ItemClass.subtype.find_key(rng)).replace("_", " ").capitalize()
+	
+	new_wep.item_name = items_by_id.get(id).item_name + " " + subtype_name
+	new_wep.item_id = id
+	new_wep.weapontype = rng
+	for n in weapon_subtype_dictionary[new_wep.weapontype]:
+		new_wep.stats.append(n)
+	return new_wep
 
-func ReturnWeaponStatDict(weapon: StringName) -> Dictionary[Entity.stat, int]:
-	var equipment_file = items_by_id.get(weapon)
-	var stats: Array[Entity.stat] = equipment_file.weapon_stat_spread
+
+
+
+
+func ReturnWeaponStatDict(weapon: Weapon) -> Dictionary[Entity.stat, int]:
+	var equipment_file = items_by_id.get(weapon.item_id)
+	var stats: Array = weapon_subtype_dictionary[weapon.weapontype]
 	var total: int = equipment_file.total_weapon_damage
 	var statdict: Dictionary[Entity.stat, int] = {}
 
@@ -77,9 +76,8 @@ func ReturnWeaponStatDict(weapon: StringName) -> Dictionary[Entity.stat, int]:
 		var base := total / stats.size()
 		var remainder := total % stats.size()
 
-		for i in stats.size():
-			var stat := stats[i]
+		for i  in stats.size():
+			var stat : Entity.stat= stats[i]
 			statdict[stat] = statdict.get(stat, 0) + base + (1 if i < remainder else 0)
 
-	print(statdict)
 	return statdict

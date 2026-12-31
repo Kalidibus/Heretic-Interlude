@@ -64,13 +64,13 @@ func on_player_approach() -> bool:
 			if choice == "left":
 				get_tree().change_scene_to_file("res://Scenes/Start.tscn")
 			else: 
-				print("stay")
+				pass
 		else:
 			var choice = await Globals.system_message_choice("Conclude Mission and depart?", "Depart", "Cancel")
 			if choice == "left":
 				get_tree().change_scene_to_file("res://Scenes/End of Combat/EndOfCombat.tscn")
 			else: 
-				print("stay")
+				pass
 		return true 
 	if has_pillar:
 		return true
@@ -80,15 +80,15 @@ func on_player_entered() -> bool: #include other logic here like gathering point
 		var loot :Dictionary = QuestManager.ChestLoot()
 		var lines := PackedStringArray()
 
-		for item_id in loot:
-			var item = ItemDict.items_by_id.get(item_id)
-			var qty = int(loot[item_id])
+		for item in loot:
+			
+			var qty = int(loot[item])
 			lines.append("%s (%s)" % [item.item_name, qty])
 			
-			if Globals.missionloot.has(item_id):
-				Globals.missionloot[item_id] += loot[item_id]
+			if Globals.missionloot.has(item):
+				Globals.missionloot[item] += loot[item]
 			else:
-				Globals.missionloot[item_id] = loot[item_id]
+				Globals.missionloot[item] = loot[item]
 			
 		Globals.system_message("Items Acquired:\n" + "\n".join(lines))
 		QuestManager.no_event[event_id] = true

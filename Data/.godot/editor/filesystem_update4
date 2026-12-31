@@ -1,4 +1,5 @@
-res://Scenes/Dungeon/PartyOverworldCard.tscn
+res://Scenes/PauseMenu/EquipmentBlock.gd
+res://Scenes/Dungeon/Cell Types/Chest.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -11,15 +12,9 @@ res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Assets/UI/Heretic_Battle_Theme.tres
-res://Items/Loot Tables/InventoryItem.gd
+res://Scenes/PauseMenu/PartyMenu.gd
+res://Scenes/Dungeon/Cell Types/Cell.gd
+res://Scenes/Battle Scenes/UI/CombatGUI.gd
 res://Items/ItemDict.gd
-res://Items/Items.gd
-res://Items/Item Files/Weapons/w0003d-simplewargauntlets.tres
+res://addons/yard/editor_only/classes/markdownlabel/markdownlabel.gd
 res://PlayerData/CharacterChanges.gd
-res://Scenes/PauseMenu/EquipmentBlock.tscn
-res://Scenes/PauseMenu/EquipmentBlock.gd
-res://Items/Item Files/Weapons/w0001-corrodedwep.tres
-res://Items/Item Files/Weapons/w0002-salvagedwep.tres
-res://Items/Item Files/Weapons/w0003a-simplesword.tres
-res://Items/Item Files/Weapons/w0003b-simplearcana.tres
-res://Items/Item Files/Weapons/w0003c-simplebow.tres

@@ -1080,7 +1080,7 @@ func _reset_escaped_chars(_text: String, code := false) -> String:
 func _debug(string: String) -> void:
 	if not _debug_mode:
 		return
-	print(string)
+
 
 
 func _denotes_fenced_code_block(line: String, character: String) -> bool:

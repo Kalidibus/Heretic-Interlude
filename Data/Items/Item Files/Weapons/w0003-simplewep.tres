@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemClass" format=3 uid="uid://dg0qxmgqn10yf"]
+
+[ext_resource type="Script" uid="uid://c3q3e5vlmw8sb" path="res://Skills/Skills.gd" id="1_pa1xq"]
+[ext_resource type="Script" uid="uid://cmthgiwuu1hpq" path="res://Items/Items.gd" id="2_6ftkp"]
+
+[resource]
+script = ExtResource("2_6ftkp")
+item_id = &"w0003"
+item_slot = 3
+item_name = "Simple"
+description = "Forged using materials around Fundament. Simple and effective."
+sell_value = 10
+total_weapon_damage = 6
+weapon_stat_spread = Array[int]([4, 6])
+metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

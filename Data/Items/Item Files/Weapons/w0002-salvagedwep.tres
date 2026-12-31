@@ -7,8 +7,8 @@
 script = ExtResource("2_mwqpm")
 item_id = &"w0002"
 item_slot = 3
-item_name = "Salvaged Blade"
-description = "A blade recovered amidst the detritus of the shattered 13th Wall. In poor shape, but it's initial forging was sturdy, and it will hold for a time."
+item_name = "Salvaged"
+description = "Recovered amidst the detritus of the shattered 13th Wall. In poor shape, but it's initial forging was sturdy, and it will hold for a time."
 sell_value = 2
 total_weapon_damage = 4
 weapon_stat_spread = Array[int]([12, 6])

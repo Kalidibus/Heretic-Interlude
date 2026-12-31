@@ -72,7 +72,14 @@ func CreateCharacter(name: String):
 	#give starting equipment
 	CharacterChanges.add_equipment(newcharid, &"h0001", "roster")
 	CharacterChanges.add_equipment(newcharid, &"b0001", "roster")
-	CharacterChanges.add_equipment(newcharid, &"w0001", "roster")
+	
+	var weapon = Weapon.new()
+	var file : ItemClass = ItemDict.items_by_id.get(&"w0001")
+	weapon.item_name = file.item_name
+	weapon.item_id = file.item_id
+
+	CharacterChanges.add_equipment(newcharid, weapon, "roster")
+	
 	CharacterChanges.AddtoInventory(&"c0005", 1)
 
 
