@@ -14,6 +14,8 @@ Dancer's are a potent addition to any party, especially those focused on physica
 
 They are less effective at bolstering the abilities of Casters."
 job_splash_image = ExtResource("2_siqil")
+dungeon_splash_position = Vector2(-686.255, -1045.575)
+dungeon_splash_scale = Vector2(0.21, 0.21)
 job_skill_tree = ExtResource("1_3wmly")
 stat_scaling = Dictionary[int, int]({
 0: 4,

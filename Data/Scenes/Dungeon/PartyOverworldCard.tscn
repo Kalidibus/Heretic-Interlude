@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dodg8jsjqnqns"]
+
+[ext_resource type="Texture2D" uid="uid://bn6pamxocupyu" path="res://Assets/Classes/Shade Hunter/Shade Hunter-splash.png" id="1_g7c07"]
+[ext_resource type="Texture2D" uid="uid://kjkgu7ewglrb" path="res://Assets/UI/partycard detailsflat.png" id="2_ahqej"]
+[ext_resource type="Texture2D" uid="uid://drac0yxtmd00b" path="res://Assets/UI/bar_under.png" id="3_rn5p5"]
+[ext_resource type="Texture2D" uid="uid://cnvglr0j77jl6" path="res://Assets/UI/HP_bar_progress.png" id="4_ymnrt"]
+[ext_resource type="Texture2D" uid="uid://daiq7i2a0xvoq" path="res://Assets/UI/MP_bar_progress.png" id="5_avq12"]
+
+[sub_resource type="Theme" id="Theme_ucgfd"]
+
+[node name="PartyOverworldCard" type="MarginContainer" unique_id=326002316]
+custom_minimum_size = Vector2(350, 250)
+custom_maximum_size = Vector2(350, 250)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1263880463]
+layout_mode = 2
+theme_override_constants/margin_left = 179
+theme_override_constants/margin_top = 57
+theme_override_constants/margin_right = 11
+theme_override_constants/margin_bottom = 54
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer3" unique_id=1153003673]
+clip_contents = true
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CharacterArt" type="TextureRect" parent="MarginContainer3/ColorRect" unique_id=489320069]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 990.0
+offset_bottom = 1234.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-482.915, -747.995)
+offset_transform_scale = Vector2(0.41, 0.41)
+texture = ExtResource("1_g7c07")
+stretch_mode = 5
+
+[node name="Sprite2D" type="TextureRect" parent="." unique_id=435512658]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("2_ahqej")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=683790735]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 176
+
+[node name="Stats" type="VBoxContainer" parent="MarginContainer2" unique_id=1997273338]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Name" type="Label" parent="MarginContainer2/Stats" unique_id=1564867532]
+unique_name_in_owner = true
+layout_mode = 2
+theme = SubResource("Theme_ucgfd")
+theme_override_font_sizes/font_size = 20
+text = "blahblah"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 22
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/Stats" unique_id=1889390366]
+layout_mode = 2
+
+[node name="HPBar" type="TextureProgressBar" parent="MarginContainer2/Stats/MarginContainer" unique_id=1755455911]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+value = 70.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_rn5p5")
+texture_progress = ExtResource("4_ymnrt")
+
+[node name="HP" type="Label" parent="MarginContainer2/Stats/MarginContainer" unique_id=1018679698]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_position = Vector2(180, 0)
+theme_override_font_sizes/font_size = 14
+text = "PH"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 22
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer2/Stats" unique_id=1130459268]
+layout_mode = 2
+
+[node name="MPBar" type="TextureProgressBar" parent="MarginContainer2/Stats/MarginContainer2" unique_id=326306364]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+value = 60.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_rn5p5")
+texture_progress = ExtResource("5_avq12")
+
+[node name="MP" type="Label" parent="MarginContainer2/Stats/MarginContainer2" unique_id=409768753]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "blah"
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 22

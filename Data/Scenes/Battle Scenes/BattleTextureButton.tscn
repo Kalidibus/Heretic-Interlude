@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bkcdjt3sacx8r"]
+
+[ext_resource type="Texture2D" uid="uid://c2xn56fbfewu3" path="res://Assets/UI/Button/button2.png" id="1_kjc06"]
+
+[node name="TextureButton" type="TextureButton" unique_id=2041976642]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+size_flags_horizontal = 17
+size_flags_vertical = 3
+texture_normal = ExtResource("1_kjc06")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1905451770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "ATTACK"
+horizontal_alignment = 1
+vertical_alignment = 1

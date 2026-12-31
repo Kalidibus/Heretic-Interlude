@@ -8,16 +8,22 @@ func _ready() -> void:
 #location is not the slot, it's roster / party
 func add_equipment(charid, add_eqp :StringName, location) -> void:
 	var character = PlayerData.get(location)[str(charid)]
+	var equipment_file = ItemDict.items_by_id.get(add_eqp)
 	
-	if character["equipment"].get(ItemDict.items_by_id.get(add_eqp).item_slot) != null:
-		await remove_equipment(charid, character["equipment"].get(ItemDict.items_by_id.get(add_eqp).item_slot), location)
-	character["equipment"][ItemDict.items_by_id.get(add_eqp).item_slot] = add_eqp
+	if character["equipment"].get(equipment_file.item_slot) != null:
+		await remove_equipment(charid, character["equipment"].get(equipment_file.item_slot), location)
+	character["equipment"][equipment_file.item_slot] = add_eqp
 	RemovefromInventory(add_eqp, 1)
 	
 	#apply stat bonuses from gear to character in the party. 
-	var gear_stats : Dictionary = ItemDict.items_by_id.get(add_eqp).stat_modifiers
-	for n in gear_stats:
-		character["stats"][n] += gear_stats[n]
+	if equipment_file.item_type == ItemClass.type.weapon:
+		var stats: Dictionary[Entity.stat, int] = ItemDict.ReturnWeaponStatDict(add_eqp)
+		for i in stats:
+			character["stats"][i] += stats[i]
+	else:
+		var gear_stats : Dictionary = equipment_file.stat_modifiers
+		for n in gear_stats:
+			character["stats"][n] += gear_stats[n]
 
 	#apply gear skills to character in the party.
 	var gear_skills: Dictionary = ItemDict.items_by_id.get(add_eqp).granted_ability_ids
@@ -26,13 +32,20 @@ func add_equipment(charid, add_eqp :StringName, location) -> void:
 
 func remove_equipment(charid, remove_eqp, location) -> void:
 	var character = PlayerData.get(location)[str(charid)]
+	var equipment_file = ItemDict.items_by_id.get(remove_eqp)
+	
 	character["equipment"].erase(ItemDict.items_by_id.get(remove_eqp).item_slot)
 	AddtoInventory(remove_eqp, 1)
 	
 	#remove stat bonuses from gear to character in the party. 
-	var gear_stats : Dictionary = ItemDict.items_by_id.get(remove_eqp).stat_modifiers
-	for n in gear_stats:
-		character["stats"][n] -= gear_stats[n]
+	if equipment_file.item_type == ItemClass.type.weapon:
+		var stats: Dictionary[Entity.stat, int] = ItemDict.ReturnWeaponStatDict(remove_eqp)
+		for i in stats:
+			character["stats"][i] -= stats[i]
+	else:
+		var gear_stats : Dictionary = equipment_file.stat_modifiers
+		for n in gear_stats:
+			character["stats"][n] -= gear_stats[n]
 	
 	var gear_skills: Dictionary = ItemDict.items_by_id.get(remove_eqp).granted_ability_ids
 	for n in gear_skills:

@@ -11,4 +11,6 @@ item_slot = 3
 item_name = "Corroded Stick"
 description = "A corroded chunk of metal that provides little to no use in combat, and will surely fail the user at the most critical moment."
 sell_value = 2
+total_weapon_damage = 2
+weapon_stat_spread = Array[int]([4, 6])
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

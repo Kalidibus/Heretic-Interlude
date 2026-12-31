@@ -1,4 +1,4 @@
-res://Scenes/Battle Scenes/Combat.tscn
+res://Scenes/Dungeon/PartyOverworldCard.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -10,15 +10,16 @@ res://Scenes/Dungeon/MiningPointMaterial.tres
 res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
-res://Classes/JobDictionary.gd
-res://Scenes/Battle Scenes/UI/CombatGUI.gd
-res://Scenes/Battle Scenes/UI/PlayerBlock.tscn
-res://Classes/Jobs.gd
-res://Classes/Job Files/j0005-cleric.tres
-res://Scenes/Guild/CharacterCreate.gd
-res://Classes/Job Files/j0003-bastardfist.tres
-res://Classes/Job Files/j0001-fortress.tres
-res://Classes/Job Files/j0002-felmage.tres
-res://Classes/Job Files/j0004-shadehunter.tres
-res://Scenes/Battle Scenes/Entity.gd
-res://Scenes/Battle Scenes/UI/Camera2D.gd
+res://Assets/UI/Heretic_Battle_Theme.tres
+res://Items/Loot Tables/InventoryItem.gd
+res://Items/ItemDict.gd
+res://Items/Items.gd
+res://Items/Item Files/Weapons/w0003d-simplewargauntlets.tres
+res://PlayerData/CharacterChanges.gd
+res://Scenes/PauseMenu/EquipmentBlock.tscn
+res://Scenes/PauseMenu/EquipmentBlock.gd
+res://Items/Item Files/Weapons/w0001-corrodedwep.tres
+res://Items/Item Files/Weapons/w0002-salvagedwep.tres
+res://Items/Item Files/Weapons/w0003a-simplesword.tres
+res://Items/Item Files/Weapons/w0003b-simplearcana.tres
+res://Items/Item Files/Weapons/w0003c-simplebow.tres

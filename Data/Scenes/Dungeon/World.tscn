@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cw6xq0knrcov3" path="res://Scenes/Dungeon/World.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dgfj21p534fww" path="res://Scenes/Dungeon/Player.tscn" id="3"]
-[ext_resource type="Texture2D" uid="uid://dhy1bjfiiqt5n" path="res://Assets/UI/PartyLabel.png" id="3_bwd65"]
 [ext_resource type="Environment" uid="uid://bhbapn6w4e7pi" path="res://Scenes/Dungeon/ARIDenvironment.tres" id="3_r8dcs"]
+[ext_resource type="PackedScene" uid="uid://dodg8jsjqnqns" path="res://Scenes/Dungeon/PartyOverworldCard.tscn" id="4_r8dcs"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_bdle7"]
 dof_blur_near_distance = 0.04
@@ -77,27 +77,27 @@ visible = false
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=2045145055]
-position = Vector2(387, 1003)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_bwd65")
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer" unique_id=1529752416]
+layout_mode = 2
+size_flags_horizontal = 4
 
-[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=938441606]
-position = Vector2(674.422, 1005.94)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_bwd65")
+[node name="PartyGUI" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=442412961]
+unique_name_in_owner = true
+layout_mode = 2
 
-[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=1075482123]
-position = Vector2(1561, 1001)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_bwd65")
+[node name="PartyOverworldCard" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer2/PartyGUI" unique_id=326002316 instance=ExtResource("4_r8dcs")]
+layout_mode = 2
 
-[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer" unique_id=2058606688]
-position = Vector2(1272, 999)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_bwd65")
+[node name="PartyOverworldCard2" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer2/PartyGUI" unique_id=257606349 instance=ExtResource("4_r8dcs")]
+layout_mode = 2
 
-[node name="Sprite2D5" type="Sprite2D" parent="CanvasLayer" unique_id=1644983214]
-position = Vector2(972, 1001)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_bwd65")
+[node name="PartyOverworldCard3" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer2/PartyGUI" unique_id=21625819 instance=ExtResource("4_r8dcs")]
+layout_mode = 2
+
+[node name="PartyOverworldCard4" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer2/PartyGUI" unique_id=508633791 instance=ExtResource("4_r8dcs")]
+visible = false
+layout_mode = 2
+
+[node name="PartyOverworldCard5" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer2/PartyGUI" unique_id=1865629199 instance=ExtResource("4_r8dcs")]
+visible = false
+layout_mode = 2

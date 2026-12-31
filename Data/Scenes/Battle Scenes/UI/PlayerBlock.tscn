@@ -6,8 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://cnvglr0j77jl6" path="res://Assets/UI/HP_bar_progress.png" id="4_ha8tl"]
 [ext_resource type="Texture2D" uid="uid://bn6pamxocupyu" path="res://Assets/Classes/Shade Hunter/Shade Hunter-splash.png" id="4_tywk4"]
 [ext_resource type="Texture2D" uid="uid://daiq7i2a0xvoq" path="res://Assets/UI/MP_bar_progress.png" id="5_j2kek"]
-[ext_resource type="Texture2D" uid="uid://bt6h2tc03pfo7" path="res://Assets/UI/Vanguard-label.png" id="6_f7g7u"]
-[ext_resource type="Texture2D" uid="uid://snrt3cxg6j71" path="res://Assets/UI/Rearguard-label.png" id="7_1hj5l"]
 
 [sub_resource type="Theme" id="1"]
 
@@ -28,20 +26,6 @@ script = ExtResource("1_t78d7")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 60
-
-[node name="Vanguardlabel" type="TextureRect" parent="." unique_id=1831368695]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-texture = ExtResource("6_f7g7u")
-expand_mode = 3
-
-[node name="Readguardlabel" type="TextureRect" parent="." unique_id=690296591]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-texture = ExtResource("7_1hj5l")
-expand_mode = 3
 
 [node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1315570910]
 layout_mode = 2

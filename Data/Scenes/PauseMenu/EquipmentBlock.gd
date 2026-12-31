@@ -43,15 +43,19 @@ func SetSkill(item : ItemClass, blank_slot : String = "BLANK"):
 
 func format_stat_modifiers(item: ItemClass) -> String:
 	var parts: Array[String] = []
+	var stats
+	if item.item_type == ItemClass.type.weapon:
+		stats = ItemDict.ReturnWeaponStatDict(item.item_id)
+	else: 
+		stats = item.stat_modifiers
+	if stats.is_empty(): return "None"
 	
-	if item.stat_modifiers.is_empty(): return "None"
-	
-	for stat in item.stat_modifiers:
+	for stat in stats:
 		var stat_name := str(Entity.stat.find_key(stat))
-		var value: int = item.stat_modifiers[stat]
-		var sign := "+" if value >= 0 else ""
+		var value: int = stats[stat]
+		var ysign := "+" if value >= 0 else ""
 
-		parts.append("%s (%s%s)" % [stat_name, sign, value])
+		parts.append("%s (%s%s)" % [stat_name, ysign, value])
 
 	return " / ".join(parts)
 

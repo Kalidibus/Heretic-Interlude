@@ -27,17 +27,20 @@ enum subtype {
 	blueprint = 18,
 	
 	#WEAPONS
-	sword = 0,
-	shield = 1,
-	axe = 2,
+	sword = 0, 
+	greatshield = 1, #Fortress - 3x DEF
+	arcana = 2, #Fel Mage - 3X INT
 	polearm = 3,
-	arcana = 4,
-	hammer = 5,
-	stave = 6,
+	reliquary = 4, #Cleric 2x FTH, 1x STR
+	greathammer = 5, #War Mage 2x INT, 2x STR
+	staff = 6, #Illusionist, 3X EVD
 	glaive = 7,
 	makeshift = 19,
-	bow = 20,
-	war_gauntlets = 21
+	bow = 20, #Strider, 2X DEX, 1X ACC
+	war_gauntlets = 21, #Bastard Fist, 2X STR, 1X SPD
+	chakram = 22, # Dancer, 2X ACC, 1X STR
+	katana = 23 #Samurai, 2X DEX, 1X SPD
+	
 }
 
 enum slot {
@@ -81,6 +84,9 @@ enum uses {
 
 # Use stat names as keys, such as &"FTH" or &"STR".
 @export var stat_modifiers: Dictionary[Entity.stat, int] = {}
+
+@export var total_weapon_damage: int = 10
+@export var weapon_stat_spread: Array [Entity.stat] = [Entity.stat.STR, Entity.stat.SPD, Entity.stat.DEX]
 
 # These are IDs for abilities/traits that your game code will resolve.
 @export var granted_ability_ids: Dictionary[SkillClass, int] = {}

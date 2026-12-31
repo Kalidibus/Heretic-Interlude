@@ -1,5 +1,8 @@
 extends Node3D
 
+@onready var partylabels = preload("res://Scenes/Dungeon/PartyOverworldCard.tscn")
+
+
 const Cells = preload("res://Scenes/Dungeon/Cell Types/Cell.tscn")
 const Pillar = preload("res://Scenes/Dungeon/Cell Types/Pillar.tscn")
 const Chest = preload("res://Scenes/Dungeon/Cell Types/Chest.tscn")
@@ -26,6 +29,7 @@ func _ready():
 		$Player.rotation = Globals.maprotation
 	
 	FillQuestGUI()
+	FillPartyGUI()
 
 
 func SetEnvironment() -> void:
@@ -126,3 +130,49 @@ func get_cell_at_world_position(world_position: Vector3) -> Node3D:
 			return cell
 
 	return null
+
+func FillPartyGUI():
+	for n in %PartyGUI.get_children():
+		n.queue_free()
+		
+	for n in PlayerData.party_order:
+		var character = PlayerData.party[n]
+		var pbox = partylabels.instantiate()
+		var stats = PlayerData.party[n]["stats"]
+		
+		var HP = stats[Entity.stat.HP]
+		var MP = stats[Entity.stat.MP]
+		var MaxHP = stats[Entity.stat.MAXHP]
+		var MaxMP = stats[Entity.stat.MAXMP]
+		
+		pbox.get_node("%Name").text = character["name"]
+		pbox.get_node("%HP").text = "HP: " + str(HP) + "/" + str(MaxHP)
+		pbox.get_node("%MP").text = "MP: " + str(MP) + "/" + str(MaxMP)
+		pbox.get_node("%HPBar").max_value = MaxHP
+		pbox.get_node("%HPBar").value = HP
+		pbox.get_node("%MPBar").max_value = MaxMP
+		pbox.get_node("%MPBar").value = MP
+		
+		
+		%PartyGUI.add_child(pbox)
+		
+		#var guy = party[n]
+		#var stat = guy["stats"]
+		#
+		##Tie the label node and party member together for UI updates. 
+		#guy["combatlabel"] = pbox
+		##Update Stats on the Label
+		#pbox.SetStats(guy["name"], stat[Entity.stat.HP], stat[Entity.stat.MP], stat[Entity.stat.MAXHP], stat[Entity.stat.MAXMP])
+
+		var image = pbox.get_node("%CharacterArt")
+		var jobid_newstyle = JobDict.JobTranslate(character["job_id"])
+
+		image.texture = JobDict.jobs_by_id.get(jobid_newstyle).job_splash_image
+		image.offset_transform_position = JobDict.jobs_by_id.get(jobid_newstyle).dungeon_splash_position
+		image.offset_transform_scale = JobDict.jobs_by_id.get(jobid_newstyle).dungeon_splash_scale
+		#
+		#%PlayerGUI.add_child(pbox)
+		##Confirm label placement is correct based on Row setting.
+		#if party[n]["row"] == Entity.row_line.FRONT:
+		#	pbox.SwitchRows(party[n]["row"])
+		#pbox.charid = n

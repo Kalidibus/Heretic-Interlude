@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://cy7gajyjealnj"]
 
 [ext_resource type="Script" uid="uid://82lrgedn8b6c" path="res://Scenes/Battle Scenes/UI/EnemyBlock.gd" id="1_4vpv7"]
-[ext_resource type="Texture2D" uid="uid://b1pcikwd2kr5" path="res://Assets/UI/label_HP_bg.png" id="2_21yq0"]
+[ext_resource type="Texture2D" uid="uid://itna0keedlxv" path="res://Assets/UI/Panel/common enemy panel.png" id="3_5cwed"]
 [ext_resource type="Texture2D" uid="uid://drac0yxtmd00b" path="res://Assets/UI/bar_under.png" id="3_i02w3"]
 [ext_resource type="Texture2D" uid="uid://cnvglr0j77jl6" path="res://Assets/UI/HP_bar_progress.png" id="4_or51w"]
 [ext_resource type="Texture2D" uid="uid://cusf4o2au6ajy" path="res://Assets/Enemies/Plyon.png" id="6_uj5ik"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tkibp"]
+texture = ExtResource("3_5cwed")
 
 [node name="EnemyLabel" type="HBoxContainer" unique_id=1942432233]
 offset_right = 200.0
@@ -13,7 +16,7 @@ script = ExtResource("1_4vpv7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1594169457]
 unique_name_in_owner = true
-position = Vector2(97, 374)
+position = Vector2(129, 369.00003)
 scale = Vector2(0.244346, 0.244346)
 texture = ExtResource("6_uj5ik")
 
@@ -21,33 +24,50 @@ texture = ExtResource("6_uj5ik")
 
 [node name="BG" type="NinePatchRect" parent="." unique_id=354109881]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 40)
+visible = false
+custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
-texture = ExtResource("2_21yq0")
+texture = ExtResource("3_5cwed")
+patch_margin_left = 154
+patch_margin_top = 112
+patch_margin_right = 417
+patch_margin_bottom = 93
 
-[node name="Stats" type="VBoxContainer" parent="BG" unique_id=1624557061]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 15.0
-offset_right = 165.0
-offset_bottom = 100.0
-
-[node name="Name" type="Label" parent="BG/Stats" unique_id=853622893]
-unique_name_in_owner = true
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=370852843]
 layout_mode = 2
 
-[node name="HPbar" type="TextureProgressBar" parent="BG/Stats" unique_id=936403024]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 10)
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=2137440774]
+custom_minimum_size = Vector2(250, 80)
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_tkibp")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=2113315817]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 18
+
+[node name="Stats" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=1624557061]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Name" type="Label" parent="MarginContainer/MarginContainer/Stats" unique_id=853622893]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ENEMY"
+horizontal_alignment = 1
+
+[node name="HPbar" type="TextureProgressBar" parent="MarginContainer/MarginContainer/Stats" unique_id=936403024]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(168.48, 10)
+layout_mode = 2
+size_flags_vertical = 4
 value = 100.0
 nine_patch_stretch = true
 texture_under = ExtResource("3_i02w3")
 texture_progress = ExtResource("4_or51w")
 
-[node name="StatusContainer" type="HBoxContainer" parent="BG/Stats" unique_id=867411514]
+[node name="StatusContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/Stats" unique_id=867411514]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0

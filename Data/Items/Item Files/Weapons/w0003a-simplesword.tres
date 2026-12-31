@@ -10,8 +10,6 @@ item_slot = 3
 item_name = "Simple Blade"
 description = "A blade forged using materials around Fundament. Simple and effective."
 sell_value = 10
-stat_modifiers = Dictionary[int, int]({
-4: 3,
-6: 3
-})
+total_weapon_damage = 6
+weapon_stat_spread = Array[int]([4, 6])
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

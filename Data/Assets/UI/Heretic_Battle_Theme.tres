@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3 uid="uid://cdeujysy23rfy"]
+
+[ext_resource type="AudioStream" uid="uid://bgnp2cevh47gb" path="res://addons/kenney_ui_audio/click3.wav" id="1_pfr4c"]
+[ext_resource type="AudioStream" uid="uid://cjwx0ty1xd7by" path="res://addons/kenney_ui_audio/click1.wav" id="2_00ucd"]
+[ext_resource type="StyleBox" uid="uid://j05g3bfgwo3e" path="res://Assets/UI/Button/Disabled_Button_Battle.tres" id="3_pfr4c"]
+[ext_resource type="StyleBox" uid="uid://dwkruu6us7bm6" path="res://Assets/UI/Button/Focus_Button_Battle.tres" id="4_00ucd"]
+[ext_resource type="StyleBox" uid="uid://44lvlbcwv3jl" path="res://Assets/UI/Button/Normal_Button_Battle.tres" id="5_tkibp"]
+[ext_resource type="Texture2D" uid="uid://wkjmabn004h7" path="res://Assets/UI/Button/button.png" id="6_00ucd"]
+[ext_resource type="Texture2D" uid="uid://dt3452l5jvuex" path="res://Assets/UI/Panel/battle log panel.png" id="7_00ucd"]
+[ext_resource type="StyleBox" uid="uid://c5n473klf8oug" path="res://Assets/UI/Panel/System_Panel.tres" id="7_fs5t6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pfr4c"]
+texture = ExtResource("6_00ucd")
+modulate_color = Color(0.2368, 0.45856008, 0.64, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ss1kx"]
+texture = ExtResource("7_00ucd")
+
+[resource]
+Button/sounds/focus_sound = ExtResource("1_pfr4c")
+Button/sounds/pressed_sound = ExtResource("2_00ucd")
+Button/styles/disabled = ExtResource("3_pfr4c")
+Button/styles/focus = ExtResource("4_00ucd")
+Button/styles/hover = ExtResource("4_00ucd")
+Button/styles/normal = ExtResource("5_tkibp")
+Button/styles/pressed = SubResource("StyleBoxTexture_pfr4c")
+Panel/styles/panel = SubResource("StyleBoxTexture_ss1kx")
+PopupPanel/styles/panel = ExtResource("7_fs5t6")

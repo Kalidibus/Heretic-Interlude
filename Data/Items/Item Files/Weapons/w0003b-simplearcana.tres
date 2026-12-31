@@ -11,8 +11,6 @@ item_slot = 3
 item_name = "Simple Arcana"
 description = "An Arcana constructed using materials around Fundament. Simple and effective."
 sell_value = 10
-stat_modifiers = Dictionary[int, int]({
-8: 3,
-9: 3
-})
+total_weapon_damage = 6
+weapon_stat_spread = Array[int]([8, 9])
 metadata/_custom_type_script = "uid://cmthgiwuu1hpq"

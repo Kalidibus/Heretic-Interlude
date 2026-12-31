@@ -16,6 +16,8 @@ However Fel Mage's lack much in the way of defenses, and must be protected."
 job_splash_image = ExtResource("2_d308e")
 battle_splash_position = Vector2(-347.625, -452.455)
 battle_splash_scale = Vector2(0.46, 0.46)
+dungeon_splash_position = Vector2(-387.81, -573.91)
+dungeon_splash_scale = Vector2(0.36, 0.36)
 job_skill_tree = ExtResource("1_trf81")
 stat_scaling = Dictionary[int, int]({
 0: 2,

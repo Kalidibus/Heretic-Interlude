@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://b07nf64syp5nn"]
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b07nf64syp5nn"]
 
 [ext_resource type="Texture2D" uid="uid://cns46s3vqu18r" path="res://Assets/UI/Button/panel-029.png" id="1_ykqjl"]
 

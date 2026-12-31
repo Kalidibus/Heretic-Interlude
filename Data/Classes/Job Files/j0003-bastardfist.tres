@@ -16,6 +16,7 @@ Their buffs often come at a cost however, granting incredible damage at the cost
 job_splash_image = ExtResource("2_lfaj5")
 battle_splash_position = Vector2(-511.59, -179.16)
 battle_splash_scale = Vector2(0.65, 0.65)
+dungeon_splash_position = Vector2(-505.93, -396.495)
 job_skill_tree = ExtResource("1_kte6i")
 stat_scaling = Dictionary[int, int]({
 0: 4,
