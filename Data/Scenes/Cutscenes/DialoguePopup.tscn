@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://dnw5dv6u7lnq0"]
+
+[ext_resource type="Script" uid="uid://tgvprj8k54wc" path="res://Scenes/Cutscenes/DialoguePopup.gd" id="1_amexo"]
+[ext_resource type="Theme" uid="uid://cdeujysy23rfy" path="res://Assets/UI/Heretic_Battle_Theme.tres" id="1_wxqja"]
+[ext_resource type="Texture2D" uid="uid://1s5kagy5rbqi" path="res://Assets/Classes/Bastard Fist/Bastard Fist-splash.png" id="2_b1ndo"]
+[ext_resource type="Theme" uid="uid://dny0ibmsfjqu5" path="res://Assets/UI/Heretic_Theme.tres" id="4_ylx0c"]
+
+[node name="DialoguePopup" type="CanvasLayer" unique_id=1165836458]
+script = ExtResource("1_amexo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2034333446]
+unique_name_in_owner = true
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.15, 0.23529412)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2099751211]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 77
+theme_override_constants/margin_bottom = 70
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=1325532363]
+visible = false
+custom_minimum_size = Vector2(0, 380)
+custom_maximum_size = Vector2(-1, 380)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 19
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 60
+
+[node name="Panel" type="Panel" parent="MarginContainer/MarginContainer" unique_id=750944823]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="BattleLogPanel" type="Panel" parent="MarginContainer" unique_id=630409693]
+show_behind_parent = true
+custom_minimum_size = Vector2(0, 400)
+custom_maximum_size = Vector2(-1, 400)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme = ExtResource("1_wxqja")
+
+[node name="NameTag" type="MarginContainer" parent="MarginContainer/BattleLogPanel" unique_id=589653756]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -680.0
+offset_right = 1920.0
+offset_bottom = 400.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 654
+theme_override_constants/margin_right = 1623
+theme_override_constants/margin_bottom = 354
+
+[node name="Panel" type="Panel" parent="MarginContainer/BattleLogPanel/NameTag" unique_id=183224056]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="MarginContainer/BattleLogPanel/NameTag/Panel" unique_id=1026732244]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 33
+text = "NPC NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Main" type="MarginContainer" parent="MarginContainer/BattleLogPanel" unique_id=188444736]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 70
+theme_override_constants/margin_bottom = 40
+
+[node name="Dialogue" type="RichTextLabel" parent="MarginContainer/BattleLogPanel/Main" unique_id=1770926559]
+unique_name_in_owner = true
+z_index = 5
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "A sick inverse of life permeated this place, upended from the natural progression and order that dictates existence as you know to be right and natural. Stale and sick with an emmission of decay from monocellular organisms whose time had come and gone millennia ago, the floor crunches underneath your boots with the dust of their piling bodies. Undetectable in the singular, but accumulating in layers such that the impression was given of wading through an endless mire of corpses you could not see nor feel.
+
+The lowest floors are that of [ARID]. Death and progenation. Primordial and simple Lamentations have gathered here, according to their natural hierarchy. The distant sounds of their prostrations to those above can be heard in their un-tongue, and your sortie readies for the inevitable clash of iron against heredital flesh and stone."
+scroll_following = true
+minimum_font_size = 16
+maximum_font_size = 26
+
+[node name="NPC-Sprite" type="TextureRect" parent="MarginContainer" unique_id=1615073425]
+unique_name_in_owner = true
+z_index = -1
+custom_maximum_size = Vector2(1000, 1080)
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+texture = ExtResource("2_b1ndo")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1660251991]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme = ExtResource("4_ylx0c")
+text = "CONTINUE"
+
+[connection signal="pressed" from="MarginContainer/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Cutscene" format=3 uid="uid://0bt5wqrjlk75"]
+
+[ext_resource type="Script" uid="uid://blxic0eqrgif8" path="res://Scenes/Cutscenes/CutsceneResource.gd" id="1_30gjp"]
+
+[resource]
+script = ExtResource("1_30gjp")
+cutscene_id = &"cs0002-ARIDentrance"
+cutscene_type = 1
+lines = Array[String](["If the area surrounding the Malachin Towers felt bereft of life, still and silent, it was once inside that you realized a threshold had been crossed. A sick inverse of life permeated this place, upended from the natural progression and order that dictates existence as you know to be right and natural. Stale and sick with an emmission of decay from monocellular organisms whose time had come and gone millennia ago, the floor crunches underneath your boots with the dust of their piling bodies. Undetectable in the singular, but accumulating in layers such that the impression was given of wading through an endless mire of corpses you could not see nor feel.", "The lowest floors are that of [ARID]. Death and progenation. Primordial and simple Lamentations have gathered here, according to their natural hierarchy. The distant sounds of their prostrations to those above can be heard in their un-tongue, and your sortie readies for the inevitable clash of iron against heredital flesh and stone."])
+metadata/_custom_type_script = "uid://blxic0eqrgif8"

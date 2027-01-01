@@ -115,7 +115,7 @@ func _on_inn_pressed() -> void:
 
 
 func _on_button_3_pressed() -> void:
-	print(Globals.RNG())
+	CutsceneDict.PlayDialogueCutscene(&"cs0002-ARIDentrance")
 
 
 func _on_button_4_pressed() -> void:

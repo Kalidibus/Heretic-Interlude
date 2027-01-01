@@ -1,30 +1,33 @@
 extends Control
 
-const DIALOGUE_SPEED = 0.04
-const NEW_LINE_SPEED = 1
 
 var TRANSITIONING: bool = false
 
 var dialogue_label: Label
-@onready var blackscreen_cutscene: PackedScene = preload("res://Scenes/Cutscenes/WhiteTextBlackBackground.tscn")
+
+
 var screen: Node = null
 
 func _ready() -> void:
-	screen = blackscreen_cutscene.instantiate() #this will be controlled later
+	if Globals.FIRST_BOOT:
+		PlayBlackScreenCutscene(&"cs0001-opening")
+
+func PlayBlackScreenCutscene(cutscene_id: StringName):
+	screen = CutsceneDict.blackscreen_cutscene.instantiate() #this will be controlled later
 	add_child(screen)
 	dialogue_label = screen.get_node("%Dialogue")
 	
-	for line :String in Get_Lines():
+	for line :String in Get_Lines(cutscene_id):
 		await show_dialogue(line)
-		await get_tree().create_timer(NEW_LINE_SPEED).timeout
+		await get_tree().create_timer(CutsceneDict.NEW_LINE_SPEED).timeout
 	
 	var animation = screen.get_node("%AnimationPlayer")
 	animation.play("fade_out")
 	await animation.animation_finished
 	get_tree().change_scene_to_file("res://Scenes/Start.tscn")
 	
-func Get_Lines():
-	return CutsceneDict.cutscenes_by_id.get(&"c001-opening").lines
+func Get_Lines(cutscene_id: StringName):
+	return CutsceneDict.cutscenes_by_id.get(cutscene_id).lines
 	
 func show_dialogue(message: String) -> void:
 	dialogue_label.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
@@ -33,7 +36,7 @@ func show_dialogue(message: String) -> void:
 
 	for i in range(message.length()):
 		dialogue_label.visible_characters = i + 1
-		await get_tree().create_timer(DIALOGUE_SPEED).timeout
+		await get_tree().create_timer(CutsceneDict.BLACKSCREEN_DIALOGUE_SPEED).timeout
 
 func _unhandled_input(event: InputEvent) -> void:
 	if TRANSITIONING == true:

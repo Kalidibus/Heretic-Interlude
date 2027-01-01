@@ -1,7 +1,8 @@
 extends Node
 
+
 enum zones {ARID1 = 0, ARID2 = 1, ARID3 = 2, DEPTHS1 = 3, DEPTHS2 = 4, DEPTHS3 = 5 }
-enum quest {TITLE, DESC, NEEDED_TEXT, NEEDED_QTY}
+enum quest {TITLE, DESC, NEEDED_TEXT, NEEDED_QTY, PREREQUISITE}
 
 enum quest_type {NONE, COMPLETE, EXTERMINATE_1, EXTERMINATE_3, EXTERMINATE_5, ASSISSINATE_MAW}
 
@@ -28,6 +29,8 @@ var quest_dictionary : Dictionary = {
 	}
 	
 var quest_progress: int = 0
+
+
 
 func ReturnQuestInfo():
 	return quest_dictionary[active_quest]

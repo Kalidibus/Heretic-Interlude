@@ -23,6 +23,7 @@ func _ready():
 	Globals.player_state = &"DUNGEON"
 	SetEnvironment() 
 	generate_map()
+
 	
 	if Globals.mappos != null:
 		$Player.position = Globals.mappos
@@ -30,7 +31,8 @@ func _ready():
 	
 	FillQuestGUI()
 	FillPartyGUI()
-
+	await get_tree().create_timer(1).timeout
+	CutsceneDict.CheckforCutscene()
 
 func SetEnvironment() -> void:
 		match QuestManager.current_zone:

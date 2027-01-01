@@ -21,3 +21,16 @@ res://Scenes/Start.gd
 res://Scenes/Dungeon/Cell Types/Cell.gd
 res://Scenes/Quest Selection/QuestSelect.gd
 res://Scenes/Global System/quest_manager.gd
+res://Scenes/Quest Selection/QuestSelect.tscn
+res://PlayerData/PlayerData.gd
+res://DialoguePopup.tscn
+res://Scenes/Cutscenes/DialoguePopup.tscn
+res://Scenes/Cutscenes/DialoguePopup.gd
+res://Scenes/Cutscenes/Cutscenes.tscn
+res://Scenes/Cutscenes/CutsceneResource.gd
+res://Scenes/Cutscenes/CutsceneDict.gd
+res://Scenes/Cutscenes/Cutscenes.gd
+res://Scenes/Boot.tscn
+res://Scenes/Cutscenes/Scene Files/Opening/cs0001-opening.tres
+res://Scenes/Cutscenes/Scene Files/Opening/cs0002-ARIDentrance.tres
+res://Scenes/Dungeon/World.gd
