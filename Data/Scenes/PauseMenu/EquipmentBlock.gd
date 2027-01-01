@@ -109,6 +109,10 @@ func _on_eqp_button_pressed() -> void:
 
 func _on_popup_menu_id_pressed(item_id: int) -> void:
 	var item = matching_items[item_id]
-	CharacterChanges.add_equipment(charid, item.item_id, "party")
+	
+	if item is Weapon:
+		CharacterChanges.add_equipment(charid, item, "party")
+	else:
+		CharacterChanges.add_equipment(charid, item.item_id, "party")
 	SetSkill(item)
 	equipment_changed.emit()

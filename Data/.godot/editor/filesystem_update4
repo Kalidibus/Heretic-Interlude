@@ -18,3 +18,5 @@ res://Scenes/Battle Scenes/UI/CombatGUI.gd
 res://Items/ItemDict.gd
 res://addons/yard/editor_only/classes/markdownlabel/markdownlabel.gd
 res://PlayerData/CharacterChanges.gd
+res://Scenes/PauseMenu/ItemMenu.tscn
+res://Scenes/PauseMenu/ItemMenu.gd

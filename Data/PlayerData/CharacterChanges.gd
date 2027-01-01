@@ -9,7 +9,7 @@ func _ready() -> void:
 func add_equipment(charid, add_eqp, location) -> void:
 	var character = PlayerData.get(location)[str(charid)]
 	var equipment_file: ItemClass 
-	
+	print("added eqp" + str(add_eqp))
 	if add_eqp is Weapon:
 		equipment_file = ItemDict.items_by_id.get(add_eqp.item_id)
 	else:
@@ -23,6 +23,7 @@ func add_equipment(charid, add_eqp, location) -> void:
 	#apply stat bonuses from gear to character in the party. 
 	if add_eqp is Weapon:
 		var stats: Dictionary[Entity.stat, int] = ItemDict.ReturnWeaponStatDict(add_eqp)
+		print(stats)
 		for i in stats:
 			character["stats"][i] += stats[i]
 	else:
@@ -54,6 +55,7 @@ func remove_equipment(charid, remove_eqp, location) -> void:
 	#remove stat bonuses from gear to character in the party. 
 	if remove_eqp is Weapon:
 		var stats: Dictionary[Entity.stat, int] = ItemDict.ReturnWeaponStatDict(remove_eqp)
+		print(stats)
 		for i in stats:
 			character["stats"][i] -= stats[i]
 	else:

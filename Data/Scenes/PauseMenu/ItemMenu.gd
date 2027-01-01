@@ -53,7 +53,13 @@ func FillItems(subtype):
 	
 	for item in PlayerData.inventory:
 		if item is Weapon:
-			pass
+			if item.weapontype == subtype:
+				var n = ItemDict.items_by_id.get(item.item_id)
+				%Items.add_child(itemblock.instantiate())
+				%Items.get_child(count).get_node("%Name").text = item.item_name
+				%Items.get_child(count).get_node("%Qty").text = str(PlayerData.GetInvItemQty(item))
+				%Items.get_child(count).get_node("%Description").text = n.description
+				count += 1
 		else:
 			var n = ItemDict.items_by_id.get(item)
 
