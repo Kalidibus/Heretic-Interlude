@@ -11,9 +11,10 @@ loot_table = Dictionary[StringName, Vector2]({
 &"bp0001b-dancer": Vector2(1, 96),
 &"bp0001c-dancer": Vector2(1, 98),
 &"c0000": Vector2(40, 10),
-&"w0003a": Vector2(1, 30),
-&"w0003b": Vector2(1, 50),
-&"w0003c": Vector2(1, 70),
-&"w0003d": Vector2(1, 90)
+&"c0001": Vector2(3, 20),
+&"c0002": Vector2(3, 30),
+&"c0003": Vector2(3, 40),
+&"c0004": Vector2(3, 50),
+&"w0003": Vector2(1, 90)
 })
 metadata/_custom_type_script = "uid://dqet065rh3ygg"

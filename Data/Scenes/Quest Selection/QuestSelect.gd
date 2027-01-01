@@ -21,7 +21,7 @@ func _on_depths_1_pressed() -> void:
 
 func _on_arid_1_pressed() -> void:
 	QuestManager.current_zone = QuestManager.zones.ARID1
-	QuestManager.StartNewQuest(QuestManager.quest_type.EXTERMINATE_3)
+	QuestManager.StartNewQuest(QuestManager.quest_type.EXTERMINATE_1)
 	QuestManager.quest_level_mod = 0
 
 	

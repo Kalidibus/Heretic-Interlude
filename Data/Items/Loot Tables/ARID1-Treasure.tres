@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_hfjmw")
-loot_table_id = &"ARID1-Treasurebak"
+loot_table_id = &"ARID1-Treasure"
 loot_table = Dictionary[StringName, Vector2]({
 &"b0002": Vector2(1, 30),
 &"bp0001a-dancer": Vector2(1, 92.5),

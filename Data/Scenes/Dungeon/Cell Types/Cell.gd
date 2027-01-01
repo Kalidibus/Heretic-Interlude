@@ -81,9 +81,13 @@ func on_player_entered() -> bool: #include other logic here like gathering point
 		var lines := PackedStringArray()
 
 		for item in loot:
-			
 			var qty = int(loot[item])
-			lines.append("%s (%s)" % [item.item_name, qty])
+			if item is Weapon:
+				lines.append("%s (%s)" % [item.item_name, qty])
+			else:
+				lines.append("%s (%s)" % [ItemDict.items_by_id.get(item).item_name, qty])
+
+			
 			
 			if Globals.missionloot.has(item):
 				Globals.missionloot[item] += loot[item]

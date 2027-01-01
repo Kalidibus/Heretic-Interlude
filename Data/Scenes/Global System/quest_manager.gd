@@ -69,7 +69,11 @@ func BonusLoot() -> Dictionary:
 
 	for option: StringName in options:
 		if rng <= loot_table[option].y:
-			var inventoryitem = ItemDict.RollWeapon(option)
+			var inventoryitem
+			if ItemDict.items_by_id.get(option).item_type == ItemClass.type.weapon:
+				inventoryitem = ItemDict.RollWeapon(option)
+			else:
+				inventoryitem = option
 			
 			CharacterChanges.AddtoInventory(inventoryitem, int(loot_table[option].x))
 			bonusloot[inventoryitem] = loot_table[option].x

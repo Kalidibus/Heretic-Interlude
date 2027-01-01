@@ -1,5 +1,5 @@
-res://Scenes/PauseMenu/EquipmentBlock.gd
-res://Scenes/Dungeon/Cell Types/Chest.tscn
+res://Registries/LootTableRegistry.tres
+res://Scenes/PauseMenu/ItemMenu.tscn
 res://Assets/UI/Heretic_Theme.tres
 res://Shaders/breathing.gdshader
 res://Shaders/dissolve.gdshader
@@ -12,11 +12,12 @@ res://Scenes/Dungeon/DungeonMapTileset.tres
 res://Shaders/Pulse.gdshader
 res://Shaders/Vignette.gdshader
 res://Assets/UI/Heretic_Battle_Theme.tres
-res://Scenes/PauseMenu/PartyMenu.gd
+res://Items/Loot Tables/ARID1-Treasure.tres
+res://Items/Loot Tables/ARID1-EndofMission.tres
+res://Scenes/Global System/Globals.gd
+res://Scenes/End of Combat/EndofCombat.gd
+res://Scenes/Start.tscn
+res://Scenes/Start.gd
 res://Scenes/Dungeon/Cell Types/Cell.gd
-res://Scenes/Battle Scenes/UI/CombatGUI.gd
-res://Items/ItemDict.gd
-res://addons/yard/editor_only/classes/markdownlabel/markdownlabel.gd
-res://PlayerData/CharacterChanges.gd
-res://Scenes/PauseMenu/ItemMenu.tscn
-res://Scenes/PauseMenu/ItemMenu.gd
+res://Scenes/Quest Selection/QuestSelect.gd
+res://Scenes/Global System/quest_manager.gd

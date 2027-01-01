@@ -201,18 +201,29 @@ func CheckifMissionEnd():
 			return ItemDict.items_by_id.get(a).item_rarity > ItemDict.items_by_id.get(b).item_rarity
 		)
 
-		for item_id: StringName in sorted_items:
-			var item: ItemClass = ItemDict.get_item(item_id)
-			var item_name: String = item.item_name if item != null else str(item_id)
+		for item_id in sorted_items:
+			var item
+			var item_name: String
+			var rarity: ItemClass.rarity
+			
+			if item_id is StringName:
+				item = ItemDict.get_item(item_id)
+				item_name = ItemDict.get_item(item_id).item_name
+				rarity = item.item_rarity
+			elif item_id is Weapon:
+				item = item_id
+				item_name = ItemDict.get_item(item_id.item_id).item_name
+				rarity = ItemDict.get_item(item_id.item_id).item_rarity
+				
 			var label = Label.new()
 			label.text = "%s x%d" % [item_name, bonus_loot[item_id]]
 			
 			#assign colour based on item rarity
-			if item.item_rarity == ItemClass.rarity.uncommon:
+			if rarity == ItemClass.rarity.uncommon:
 				label.add_theme_color_override("font_color", UNCOMMON_ITEM_COLOUR)
-			elif item.item_rarity == ItemClass.rarity.rare:
+			elif rarity == ItemClass.rarity.rare:
 				label.add_theme_color_override("font_color", RARE_ITEM_COLOUR)
-			elif item.item_rarity == ItemClass.rarity.legendary:
+			elif rarity == ItemClass.rarity.legendary:
 				label.add_theme_color_override("font_color", LEGENDARY_ITEM_COLOUR)
 		
 			%BonusLootContainer.add_child(label)
